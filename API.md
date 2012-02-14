@@ -1,0 +1,84 @@
+<table>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+/excursions/134-viaje-por-donana
+</td>
+<td>
+HTML page with the embeded excursion and the ViSH framework (logo, session data, etc.)
+</td>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+/excursions/134-viaje-por-donana.json
+</td>
+<td>
+JSON with the excursion data (id, name, slides..)
+</td>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+/excursions/134-viaje-por-donana.full
+</td>
+<td>
+The excursion in fullscreen without the ViSH framework
+</td>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+/slides/30-lince
+</td>
+<td>
+The HTML of the slide, within the ViSH framework
+</td>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+/slides/30-lince.json
+</td>
+<td>
+JSON with the slide data (id, title, etc.)
+</td>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+/slides/30,314,20,7,14.json
+</td>
+<td>
+JSON of a set of transparences, identified by their ID
+</td>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+/search?query=lince&type=slide
+</td>
+<td>
+Search in ViSH resources. The `query` parameter includes the search string. The `type` parameter filters by content type
+</td>
+</tr>
+</table>
