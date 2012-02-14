@@ -9,7 +9,7 @@
 GET
 </td>
 <td>
-/excursions/134-viaje-por-donana
+<tt>/excursions/134-viaje-por-donana</tt>
 </td>
 <td>
 HTML page with the embeded excursion and the ViSH framework (logo, session data, etc.)
@@ -20,7 +20,7 @@ HTML page with the embeded excursion and the ViSH framework (logo, session data,
 GET
 </td>
 <td>
-/excursions/134-viaje-por-donana.json
+<tt>/excursions/134-viaje-por-donana.json</tt>
 </td>
 <td>
 JSON with the excursion data (id, name, slides..)
@@ -31,7 +31,7 @@ JSON with the excursion data (id, name, slides..)
 GET
 </td>
 <td>
-/excursions/134-viaje-por-donana.full
+<tt>/excursions/134-viaje-por-donana.full</tt>
 </td>
 <td>
 The excursion in fullscreen without the ViSH framework
@@ -42,7 +42,7 @@ The excursion in fullscreen without the ViSH framework
 GET
 </td>
 <td>
-/slides/30-lince
+<tt>/slides/30-lince</tt>
 </td>
 <td>
 The HTML of the slide, within the ViSH framework
@@ -53,7 +53,7 @@ The HTML of the slide, within the ViSH framework
 GET
 </td>
 <td>
-/slides/30-lince.json
+<tt>/slides/30-lince.json</tt>
 </td>
 <td>
 JSON with the slide data (id, title, etc.)
@@ -64,7 +64,7 @@ JSON with the slide data (id, title, etc.)
 GET
 </td>
 <td>
-/slides/30,314,20,7,14.json
+<tt>/slides/30,314,20,7,14.json</tt>
 </td>
 <td>
 JSON of a set of transparences, identified by their ID
@@ -75,7 +75,7 @@ JSON of a set of transparences, identified by their ID
 GET
 </td>
 <td>
-/search?query=lince&type=slide
+<tt>/search?query=lince&type=slide</tt>
 </td>
 <td>
 Search in ViSH resources. The `query` parameter includes the search string. The `type` parameter filters by content type
