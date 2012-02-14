@@ -1,1 +1,1 @@
-Welcome to the vish wiki!
+[[API]]
