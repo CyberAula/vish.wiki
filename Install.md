@@ -5,7 +5,8 @@
  1. <a href="#requirements">Previous requirements </a>
  2. <a href="#development_install">Installation for development</a>
      1. <a href="#database">Database with MySQL</a>
-     2. <a href="#development_server">Development server</a>
+     2. <a href="#populate">Populate the database with random data</a>
+     3. <a href="#development_server">Development server</a>
 
 **********************************************************************
 
@@ -107,6 +108,15 @@ Copy the file /config/database.yml.example to config/database.yml and edit it to
 database: vish_development and change to the user that we have configured (either root or your user).
 
 &nbsp;  
+
+##<a name="populate">Populate the database with random data</a>
+
+Populate the database with the following command:
+<table cellspacing="5" frame="border"><tr><td><b>
+  rake db:migrate
+</b></td></tr><tr><td><b>
+   rake db:populate
+</b></td></tr></table>
 
 ##<a name="development_server">Server for development</a>
 
