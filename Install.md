@@ -4,9 +4,10 @@
 
  1. <a href="#requirements">Previous requirements </a>
  2. <a href="#development_install">Installation for development</a>
-     1. <a href="#database">Database with MySQL</a>
-     2. <a href="#populate">Populate the database with random data</a>
-     3. <a href="#development_server">Development server</a>
+     1. <a href="#packages">Required packages</a>
+     2. <a href="#database">Database with MySQL</a>
+     3. <a href="#populate">Populate the database with random data</a>
+     4. <a href="#development_server">Development server</a>
 
 **********************************************************************
 
@@ -67,7 +68,7 @@ Now we enter in the folder VISH and exec the following commands:
 
 &nbsp;    
 
-##<a name="packabes">Required packages</a>
+##<a name="packages">Required packages</a>
 
 The following packages should be installed. They provide development headers for rubygems
 
