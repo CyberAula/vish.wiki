@@ -67,6 +67,14 @@ Now we enter in the folder VISH and exec the following commands:
 
 &nbsp;    
 
+##<a name="packabes">Required packages</a>
+
+The following packages should be installed. They provide development headers for rubygems
+
+<table cellspacing="5" frame="border"><tr><td><b>
+  sudo apt-get install libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev
+</b></td></tr></table>
+
 ##<a name="database">Database with MySQL</a>
 
 First of all we install mysql and the Ruby library for it.
