@@ -11,18 +11,23 @@
 ## <a name="q1">What formats are supported in VISH and in e-Excursions?</a>
 
 Almost any format is supported in VISH. 
+
 Every user (either a scientist or a teacher) can upload their files and use the files uploaded by any other user to create their e-Excursions.
+
 For example:
-Photos and images (in jpeg, jpg, gif, png, ...)
-Videos (in avi, mpeg, H264, ...)
-Text
-Applets
-Flash objects (games, videos, applications, ...)
-Files (pdf, ppt, doc, ...)
+
+* Photos and images (in jpeg, jpg, gif, png, ...).
+* Videos (in avi, mpeg, H264, ...).
+* Text.
+* Applets.
+* Flash objects (games, videos, applications, ...).
+* Files (pdf, ppt, doc, ...).
 
 ## <a name="q2"> What kind of content is recommended to add to VISH platform? </a>
 As e-Excursions are presentations in slides. The recommended contents to use are those that are more visual.
+
 Like photos or images, videos, text and flash objects.
+
 
 
 
