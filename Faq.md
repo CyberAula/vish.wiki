@@ -22,11 +22,12 @@ For example:
 * Applets.
 * Flash objects (games, videos, applications, ...).
 * Files (pdf, ppt, doc, ...).
+* Streaming objects (either flash or applets).
 
 ## <a name="q2"> What kind of content is recommended to add to VISH platform? </a>
 As e-Excursions are presentations in slides. The recommended contents to use are those that are more visual.
 
-Like photos or images, videos, text and flash objects.
+Like photos or images, videos, text and flash or streaming objects.
 
 
 
