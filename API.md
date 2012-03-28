@@ -39,6 +39,15 @@ GET
 The excursion in fullscreen without the ViSH framework
 </td>
 </tr>
+</table>
+
+# Slides
+<table>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
 <tr>
 <td>
 GET
@@ -71,6 +80,53 @@ GET
 <td>
 JSON of a set of transparences, identified by their ID
 </td>
+</tr>
+</table>
+
+
+# Images
+<table>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Params</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+<tt>/pictures.json?q=lince</tt>
+</td>
+<td>
+</td>
+<td>
+Search the word "lince" in the image pool. Returns the json object of the matching images
+</td>
+</tr>
+<tr>
+<td>
+POST
+</td>
+<td>
+<tt>/documents.json</tt>
+</td>
+<td>
+document[file]=<data>&document[title]=lince&document[description]=description
+</td>
+<td>
+Create a new image from file. Returns the json of the new object
+</td>
+</tr>
+</table>
+
+# Global search
+<table>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
 </tr>
 <tr>
 <td>
