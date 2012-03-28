@@ -97,9 +97,10 @@ JSON of a set of transparences, identified by their ID
 GET
 </td>
 <td>
-<tt>/pictures.json?q=lince</tt>
+<tt>/pictures.json</tt>
 </td>
 <td>
+q=lince
 </td>
 <td>
 Search the word "lince" in the image pool. Returns the json object of the matching images
