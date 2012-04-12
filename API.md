@@ -97,10 +97,10 @@ JSON of a set of transparences, identified by their ID
 GET
 </td>
 <td>
-<tt>/pictures.json</tt>
+<tt>/search.json</tt>
 </td>
 <td>
-q=lince
+q=lince&type=picture
 </td>
 <td>
 Search the word "lince" in the image pool. Returns the json object of the matching images
@@ -134,7 +134,7 @@ Create a new image from file. Returns the json of the new object
 GET
 </td>
 <td>
-<tt>/search?query=lince&type=slide</tt>
+<tt>/search?q=lince&type=slide</tt>
 </td>
 <td>
 Search in ViSH resources. The `query` parameter includes the search string. The `type` parameter filters by content type
