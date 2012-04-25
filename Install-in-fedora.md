@@ -122,6 +122,7 @@ database: vish_development and change to the user that we have configured (eithe
 Populate the database with the following command:
 <table cellspacing="5" frame="border"><tr><td><b>
 rake db:schema:load  (the first time you install VISH)
+</b></td></tr><tr><td><b>
   rake db:migrate 
 
 </b></td></tr><tr><td><b>
@@ -136,4 +137,3 @@ Start the server executing:
 </b></td></tr></table>
 
 Check that it is working with a browser (Firefox or Chrome) open <a href="http://localhost:3000">http://localhost:3000</a>. 
-
