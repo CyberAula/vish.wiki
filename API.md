@@ -1,3 +1,24 @@
+# Home
+
+<table>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+<tr>
+<td>
+GET
+</td>
+<td>
+<tt>/home.json</tt>
+</td>
+<td>
+JSON with basic information about the logged user (name, etc.)
+</td>
+</tr>
+</table>
+
 # Excursions
 
 <table>
