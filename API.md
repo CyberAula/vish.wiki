@@ -136,8 +136,10 @@ POST
 <tt>/documents.json</tt>
 </td>
 <td>
-document[file]=<data>&document[title]=lince&
-document[description]=description&document[tag_list]=one,two
+document[file]=<data>&
+document[title]=lince&
+document[description]=description&
+document[tag_list]=one,two
 </td>
 <td>
 Create a new image from file. Returns the json of the new object
