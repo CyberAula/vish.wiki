@@ -23,11 +23,23 @@ Check the socket your MySQL database uses, on some OS X 10.8 installations it is
 The installation assumes you run your rails applications from a directory called **~/rails**. The vish application will live in **~/rails/vish**.
 
 ## Clone the Github Repository and install Gems
+
     $ cd ~/rails
     $ git clone git clone https://github.com/ging/vish.git 
     $ cd vish
     $ bundle
 
+## Create Databases
+
+### Create First Database and vish User
+    
+    $ mysql -u root -p
+    (enter password)
+    mysql> create database vish_development;
+    mysql> grant all privileges on vish_development.* to user vish@localhost identified by "" with grant option;
+    
+### Create Remaining 3 Databases
+    
 
 
 
