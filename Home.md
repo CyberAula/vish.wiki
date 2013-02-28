@@ -1,4 +1,5 @@
 * [[Install]]
 * [[Install in fedora]]
+* [[Install on OS X 10.8 with MySQL]]
 * [[API]]
 * [[FAQ]]
