@@ -5,12 +5,13 @@ This guide assumes you have a Github account, a Rails development environment co
 The Vish application will be loaded with the development and test environments built. The Vish application connects to an external system, called **recsys**. The **recsys** system will be faked using a sql script, but two additional MySQL databases are required. 
 
 ## Database Names
-Suggested database owner account: vish
-Development:
+Suggested database owner account: **vish**
+
+### Development
 vish_development
 vish_recsys_development
 
-Test:
+### Test
 vish_test
 vish_recsys_test
 
