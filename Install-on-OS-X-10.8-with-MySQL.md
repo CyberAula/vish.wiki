@@ -40,9 +40,82 @@ The installation assumes you run your rails applications from a directory called
     
 ### Create Remaining 3 Databases
     
+    mysql> create database vish_test;
+    mysql> create database vish_recsys_development;
+    mysql> create database vish_recsys_test;
+    mysql> grant all privileges on vish_test.* to user vish with grant option;
+    mysql> grant all privileges on vish_recsys_development.* to user vish with grant option;
+    mysql> grant all privileges on vish_recsys_test.* to user vish with grant option;
+    mysql> quit;
+
+## Configure Database Connectivity
+
+    $ cd ~/rails/vish
+    $ cp config/database.yml.example database.yml
+    $ vi config/database/yml
+
+### Update database.yml
+
+Edit the file so it looks like this:
+
+    development:
+      adapter: mysql2
+      database: vish_development
+      encoding: utf8
+      username: vish
+      password:
+      socket: /var/mysql/mysql.sock
+
+    recsys_development:
+      adapter: mysql2
+      database: vish_recsys_development
+      encoding: utf8
+      username: vish
+      password:
+      socket: /var/mysql/mysql.sock
+
+    test:
+      adapter: mysql2
+      database: vish_test
+      username: vish
+      password:
+      socket: /var/mysql/mysql.sock
+
+    recsys_test:
+      adapter: mysql2
+      database: vish_recsys_test
+      username: vish
+      password:
+      socket: /var/mysql/mysql.sock
 
 
+## Build and Populate the Databases
 
+### vish_development
+
+    $ cd ~/rails/vish
+    $ rake db:schema:load
+    $ rake db:migrate
+    $ rake db:populate
+
+### Build the dummy Structures in the recsys Databases
+
+    $ cd ~/rails/vish
+    $ mysql vish_recsys_development -u vish < db/recsys_db.sql
+    $ mysql vish_recsys_test -u vish < db/recsys_db.sql
+
+## Run Tests and Start Server
+
+### Start Server
+    $ cd ~/rails/vish
+    $ rails s
+    (point your browser to 0.0.0.0:3000)
+
+### Run Tests
+    $ cd ~/rails/vish
+    $ rake
+    
+    
 
 
 
