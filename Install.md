@@ -38,7 +38,7 @@ And accept the default name that it proposes and do not introduce password (if y
 In /home/USER/.ssh we will have two files: id_rsa and id_rsa.pub.
 Now we have to add the public key (the one in id_rsa.pub) to our Github account.
 In our account: Condiguration->SSH public keys -> add another public key
-For more information we can check the github guide a href="http://help.github.com/linux-key-setup/ "> Generating SSH keys (Linux) </a>. 
+For more information we can check the github guide <a href="http://help.github.com/linux-key-setup/ "> Generating SSH keys (Linux) </a>. 
 
 To check that it has been added correctly:
  
