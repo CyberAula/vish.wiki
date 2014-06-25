@@ -127,7 +127,7 @@ First of all:
 cp config/application_config.yml.example config/application_config.yml
 </b></td></tr><tr><td><b>
 cp config/database.yml.example config/database.yml
-</b></td></tr><tr><td><b>
+</b></td></tr></table>
 
 Populate the database with the following command:
 <table cellspacing="5" frame="border"><tr><td><b>
