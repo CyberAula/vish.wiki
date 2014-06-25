@@ -122,8 +122,12 @@ database: vish_development and change to the user that we have configured (eithe
 
 ##<a name="populate">Populate the database with random data</a>
 
+First of all:
+cp config/application_config.yml.example config/application_config.yml
+
 Populate the database with the following command:
 <table cellspacing="5" frame="border"><tr><td><b>
+
 rake db:schema:load  (the first time you install VISH)
 </b></td></tr><tr><td><b>
   rake db:migrate 
