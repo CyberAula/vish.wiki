@@ -129,6 +129,8 @@ cp config/application_config.yml.example config/application_config.yml
 cp config/database.yml.example config/database.yml
 </b></td></tr></table>
 
+Install search motor for Vish:
+
 <table cellspacing="5" frame="border"><tr><td><b>
 sudo apt-get install sphinxsearch
 </b></td></tr><tr><td><b>
@@ -153,6 +155,8 @@ rake db:schema:load  (the first time you install VISH)
 Start the server executing:
 <table cellspacing="5" frame="border"><tr><td><b>
    rails server
+</b></td></tr><tr><td><b>
+rake ts:start
 </b></td></tr></table>
 
 Check that it is working with a browser (Firefox or Chrome) open <a href="http://localhost:3000">http://localhost:3000</a>. 
