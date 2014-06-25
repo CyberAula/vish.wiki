@@ -130,6 +130,8 @@ cp config/database.yml.example config/database.yml
 </b></td></tr></table>
 
 sudo apt-get install sphinxsearch
+rake ts:index
+rake ts:config
 
 Populate the database with the following command:
 <table cellspacing="5" frame="border"><tr><td><b>
