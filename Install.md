@@ -56,8 +56,14 @@ To download the source code from git we go to the directory where we want to hav
   git clone https://github.com/ging/vish.git
 </b></td></tr></table>
 
-<table cellspacing="10" frame="border"><tr><td><b>
-sudo apt-get install ruby1.9.1-dev
+&nbsp;    
+
+##<a name="packages">Required packages</a>
+
+The following packages should be installed. They provide development headers for rubygems
+
+<table cellspacing="5" frame="border"><tr><td><b>
+  sudo apt-get install ruby1.9.1-dev libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev
 </b></td></tr></table>
 
 Now we enter in the folder VISH and exec the following commands:
@@ -70,15 +76,7 @@ Now we enter in the folder VISH and exec the following commands:
   bundle install
 </b></td></tr></table>
 
-&nbsp;    
 
-##<a name="packages">Required packages</a>
-
-The following packages should be installed. They provide development headers for rubygems
-
-<table cellspacing="5" frame="border"><tr><td><b>
-  sudo apt-get install libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev
-</b></td></tr></table>
 
 ##<a name="database">Database with MySQL</a>
 
