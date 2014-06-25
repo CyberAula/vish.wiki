@@ -56,6 +56,10 @@ To download the source code from git we go to the directory where we want to hav
   git clone https://github.com/ging/vish.git
 </b></td></tr></table>
 
+<table cellspacing="10" frame="border"><tr><td><b>
+sudo apt-get install ruby1.9.1-dev
+</b></td></tr></table>
+
 Now we enter in the folder VISH and exec the following commands:
 
 <table cellspacing="10" frame="border"><tr><td><b>
