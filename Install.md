@@ -122,7 +122,7 @@ database: vish_development and change to the user that we have configured (eithe
 
 ##<a name="populate">Populate the database with random data</a>
 
-First of all:
+First of all, we load schemas for application database:
 <table cellspacing="5" frame="border"><tr><td><b>
 cp config/application_config.yml.example config/application_config.yml
 </b></td></tr><tr><td><b>
