@@ -129,6 +129,8 @@ cp config/application_config.yml.example config/application_config.yml
 cp config/database.yml.example config/database.yml
 </b></td></tr></table>
 
+sudo apt-get install sphinxsearch
+
 Populate the database with the following command:
 <table cellspacing="5" frame="border"><tr><td><b>
 
