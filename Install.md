@@ -124,6 +124,7 @@ database: vish_development and change to the user that we have configured (eithe
 
 First of all:
 cp config/application_config.yml.example config/application_config.yml
+cp config/database.yml.example config/database.yml
 
 Populate the database with the following command:
 <table cellspacing="5" frame="border"><tr><td><b>
