@@ -148,6 +148,8 @@ rake db:schema:load  (the first time you install VISH)
 
 </b></td></tr><tr><td><b>
    rake db:populate
+</b></td></tr><tr><td><b>
+bundle exec rake ts:rebuild
 </b></td></tr></table>
 
 ##<a name="development_server">Server for development</a>
