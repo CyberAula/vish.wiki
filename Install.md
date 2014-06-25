@@ -53,7 +53,7 @@ If it is correctly added, this command will print a message "You've successfully
 To download the source code from git we go to the directory where we want to have VISH and we execute the command:
 
 <table cellspacing="10" frame="border"><tr><td><b>
-  git clone https://github.com/ging/global3.git
+  git clone https://github.com/ging/vish.git
 </b></td></tr></table>
 
 Now we enter in the folder VISH and exec the following commands:
