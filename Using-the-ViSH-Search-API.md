@@ -67,11 +67,11 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 
 | Query        | Description        | 
 |:-------------:|:-------------:|
-| _/apis/search? q=biology&type=Excursion,Picture&n=100_ | Search for _Excursions_ and _Pictures_ related to _biology_. Return the first _100_ results.  |
-| _/apis/search? q=biology&n=100&sort_by=popularity_ | Search the 100 most popular resources related to biology. Remember that _Resource_ is the default type. |
-| _/apis/search? q=biology,chemistry,maths&type=Excursion&language=es&n=100&sort_by=creation_ | Search the 100 latest Excursions created, that are in Spanish and are related to biology, chemistry or maths. |
-| _/apis/search? startDate=1-12-2013&endDate=31-12-2013&qualityThreshold=4_ | Search for the resources created during December 2013 with a minimum quality score value of 4. |
-| _/apis/search? type=User&sort_by=popularity&n=3_ | Get the 3 most popular users in the ViSH instance. |
+| _/apis/search?q=biology&type=Excursion,Picture&n=100_ | Search for _Excursions_ and _Pictures_ related to _biology_. Return the first _100_ results.  |
+| _/apis/search?q=biology&n=100&sort_by=popularity_ | Search the 100 most popular resources related to biology. Remember that _Resource_ is the default type. |
+| _/apis/search?q=biology,chemistry,maths &type=Excursion&language=es&n=100&sort_by=creation_ | Search the 100 latest Excursions created, that are in Spanish and are related to biology, chemistry or maths. |
+| _/apis/search?startDate=1-12-2013&endDate=31-12-2013&qualityThreshold=4_ | Search for the resources created during December 2013 with a minimum quality score value of 4. |
+| _/apis/search?type=User&sort_by=popularity&n=3_ | Get the 3 most popular users in the ViSH instance. |
 
 
 &nbsp;   
