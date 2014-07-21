@@ -9,8 +9,10 @@ The ViSH Search API is a REST API for allowing cross-domain searches in a ViSH i
 ## What can be searched?
 ## 
 
+The ViSH Search API allows to search for different types of resources. Only the _public_ resources are indexed by the ViSH search engine.
+
 | Entity        | type          | Description |
-| ------------- |:-------------:| ----- |
+|:-------------:|:-------------:|:-----|
 | **Resource**      | _Resource_ | Search for any type of resource. This is the **default type**. Covers the following entities: 'Excursion', 'Link','Embed','SCORM Package','Web application','Picture','Video','Audio', 'Office document', 'Flash Object' and 'ZIP file'.|
 | Excursion      | _Excursion_ | Interactive HTML5 presentations created using the ViSH Editor e-Learning authoring tool ([https://github.com/ging/vish_editor](https://github.com/ging/vish_editor)). |
 | Link      | _Link_ | Links to external resources. |
@@ -23,3 +25,57 @@ The ViSH Search API is a REST API for allowing cross-domain searches in a ViSH i
 | Office document | _Officedoc_ | Covers text documents (.doc, .docx, .odt), slideshows (.ppt, .pttx) and PDF files.  |
 | Flash Object | _SWF_ | Flash objects in SWF format.  |
 | ZIP file | _Zipfile_ | Files in ZIP format.  |
+
+&nbsp;   
+Besides resources, more entities can be searched through the ViSH Search API. Only the public information of these entities is available.
+
+| Entity        | type          | Description |
+|:-------------:|:-------------:|:-----|
+| User | _User_ | Users of the ViSH instance.  |
+| Event | _Event_ | Scheduled events.  |
+| Category | _Category_ | Collections of resources.  |
+
+&nbsp;   
+
+## 
+## How to build a query
+## 
+
+The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instance http://vishub.org, the ViSH Search API is available at **http://vishub.org/apis/search** . Several options (or search params) are available to perform the searches.
+
+
+| Param        | Description        | Default Value |  Value example |
+|:-------------:|:-------------:|:-----:|:-----:|
+| _type_ | Search only for entities of that type.  | _Resource_ | _Excursion,Scormfile_ |
+| _startDate_ | Search only for entities created after _startDate_.  | _-_ | _2-5-2014_ |
+| _endDate_ | Search only for entities created before _endDate_.  | _-_ | _2-5-2014_ |
+| _language_ | Search only for resources in that language.  | _-_ | _en_ |
+| _qualityThreshold_ | Search resources rated higher than _qualityThreshold_ in a 0-10 scale. Non-evaluated resources have a preliminary quality score value of 5.  | _-_ | _7_ |
+
+
+&nbsp;   
+
+## 
+## Query examples
+## 
+
+The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instance http://vishub.org, the ViSH Search API is available at **http://vishub.org/apis/search** . Several options (or search params) are available to perform the searches.
+
+
+| Param        | Description        | Default Value |  Value example |
+|:-------------:|:-------------:|:-----:|:-----:|
+| _type_ | Search only for entities of that type.  | _Resource_ | _Excursion,Scormfile_ |
+
+
+&nbsp;   
+
+## 
+## Understanding the Search Results
+## 
+
+The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instance http://vishub.org, the ViSH Search API is available at **http://vishub.org/apis/search** . Several options (or search params) are available to perform the searches.
+
+
+| Param        | Description        | Default Value |  Value example |
+|:-------------:|:-------------:|:-----:|:-----:|
+| _type_ | Search only for entities of that type.  | _Resource_ | _Excursion,Scormfile_ |
