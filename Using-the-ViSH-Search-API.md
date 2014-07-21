@@ -85,7 +85,7 @@ The data available for each type of entity are different. However, some fields a
 
 | Field        | General description        | Value example | Example description | Available |
 |:-------------:|:-------------:|:-----:|:-----------:|:----:|
-| _id_ | The global identifier of the entity.  | _Excursion:560@vishub.org_ | Identifies the _Excursion_ with local id _560_ of the ViSH instance or node _vishub.org_ | All entities |
+| _id_ | The global identifier of the entity.  | _Excursion:560@<br>vishub.org_ | Identifies the _Excursion_ with local id _560_ of the ViSH instance or node _vishub.org_ | All entities |
 | _type_ | The type of entity.  | _Excursion_ | The entity is a _Excursion_ | All entities |
 | _created_at_ | Date of creation.  | _24-11-2013_ | The entity was created on _24-11-2013_ | All entities |
 | _title_ | The title of the entity (the name for users).  | _The Higgs Particle_ | - | All entities |
