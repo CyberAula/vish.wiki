@@ -94,10 +94,10 @@ The data available for each type of entity are different. However, some fields a
 | _url_ | Absolute URL to access the entity in the ViSH instance.  | _http://vishub.org/<br>excursions/560_ | All entities |
 | _url_full_ | Absolute URL to access the content of the resource. The resource can be displayed in external websites by embedding this URL via iframe.  | _http://vishub.org/<br>excursions/560.full_ | Only available for resources provided in web-ready formats such as Excursions, SCORM Packages, Web Applications or Pictures among others. |
 | _file_url_ | Absolute URL to access the resource file. This URL allow to download the resource.  | _http://vishub.org/<br>excursions/560.scorm_ | Only available for downloadable resources. Excursions can be downloaded in SCORM format. |
-| _author_ | The author or owner name of the entity.  | _Margarett Klocko_ | - | All entities but User |
+| _author_ | The author or owner name of the entity.  | _Margarett Klocko_ | All entities but User |
 | _author<br>_profile_url_ | The profile URL in the ViSH instance of the author of the entity.  | _http://vishub.org/<br>users/margarett-klocko_ | All entities but User |
 | _language_ | Language of the entity. It should be a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | _en_ | Any entity (resource, user, ...) with a specified language. |
-| _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/<br>pictures/2731.jpeg_ | Can be used to draw the search results. | Excursions and Users at this time. Resources in the future. |
+| _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/<br>pictures/2731.jpeg_ | Excursions and Users at this time. Resources in the future. |
 | _visit_count_ | The number of visits.  | _1891_ | All entities but User |
 | _like_count_ | The number of likes/favorites given by the users in the ViSH instance.  | _126_ | All entities but User |
 | _download_count_ | The number of downloads of the resource.  | _2_ | All downloadable resources. |
