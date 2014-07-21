@@ -103,8 +103,8 @@ The data available for each type of entity are different. However, some fields a
 | _download_count_ | The number of downloads of the resource.  | _2_ | All downloadable resources. |
 | _occupation_ | The occupation or area of expertise of a user.  | _Education_ | User |
 | _loModel_ | Learning Object Model. Internal structure of the resource. Allows to break down the resource (Learning Object) in other Learning Objects with lower granularity. Include additional metadata as well. See [ViSH Editor wiki](https://github.com/ging/vish_editor/wiki/Introduction-to-Vish-Editor-Presentations-structure) for more info. | _{JSON object}_ | Excursion |
-| _reviewers_<br>__qscore_ | Rating given by reviewers in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance.  | _6.8_ | All resources evaluated by reviewers |
-| _users_<br>__qscore_ | Rating given by users of the ViSH instance in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance. | _8.3_ | All resources evaluated by users |
+| _reviewers<br>_qscore_ | Rating given by reviewers in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance.  | _6.8_ | All resources evaluated by reviewers |
+| _users<br>_qscore_ | Rating given by users of the ViSH instance in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance. | _8.3_ | All resources evaluated by users |
 | _start_date_ | Start date of a Event. | _11-02-2014 08:45_ | Event. |
 | _end_date_ | End date of a Event. | _11-02-2014 10:45_ | Event. |
 | _streaming_ | Boolean that indicates if the Event provides a streaming. | _true_ | Event |
