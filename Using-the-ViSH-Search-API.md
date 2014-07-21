@@ -100,13 +100,13 @@ The data available for each type of entity are different. However, some fields a
 | _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/<br>pictures/2731.jpeg_ | Excursions and Users at this time. Resources in the future. |
 | _visit_count_ | The number of visits.  | _1891_ | All entities but User |
 | _like_count_ | The number of likes/favorites given by the users in the ViSH instance.  | _126_ | All entities but User |
-| _download_count_ | The number of downloads of the resource.  | _2_ | All downloadable resources. |
+| _download_count_ | The number of downloads of the resource.  | _2_ | All downloadable resources |
 | _occupation_ | The occupation or area of expertise of a user.  | _Education_ | User |
 | _loModel_ | Learning Object Model. Internal structure of the resource. Allows to break down the resource (Learning Object) in other Learning Objects with lower granularity. Include additional metadata as well. See [ViSH Editor wiki](https://github.com/ging/vish_editor/wiki/Introduction-to-Vish-Editor-Presentations-structure) for more info. | _{JSON object}_ | Excursion |
 | _reviewers<br>_qscore_ | Rating given by reviewers in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance.  | _6.8_ | All resources evaluated by reviewers |
 | _users<br>_qscore_ | Rating given by users of the ViSH instance in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance. | _8.3_ | All resources evaluated by users |
-| _start_date_ | Start date of a Event. | _11-02-2014 08:45_ | Event. |
-| _end_date_ | End date of a Event. | _11-02-2014 10:45_ | Event. |
+| _start_date_ | Start date of a Event. | _11-02-2014 08:45_ | Event |
+| _end_date_ | End date of a Event. | _11-02-2014 10:45_ | Event |
 | _streaming_ | Boolean that indicates if the Event provides a streaming. | _true_ | Event |
 | _embed_ | Embed tag to insert the streaming of an event. | _\<embed\><br>...<br>\</embed\>_ | Events with streaming |
 | _sources_ | Additional sources for multimedia resources. Include the conversions to HTML5 formats performed by the ViSH instance. | _[{"type":"video/webm", "src":"http://vishub.org<br>/videos/86.webm"} , {"type":"video/mp4", "src":"http://vishub.org/<br>videos/86.mp4"}]_ | Video and Audio |
