@@ -95,6 +95,5 @@ The data available for each type of entity are different. However, some fields a
 | _url_full_ | Absolute URL to access the content of the resource. The resource can be displayed in external websites by embedding this URL via iframe.  | _http://vishub.org/ excursions/560.full_ | - | Only available for resources provided in web-ready formats such as Excursions, SCORM Packages, Web Applications or Pictures among others. |
 | _file_url_ | Absolute URL to access the resource file. This URL allow to download the resource.  | _http://vishub.org/ excursions/560.scorm_ | - | Only available for downloadable resources. Excursions can be downloaded in SCORM format. |
 | _author_ | The author or owner name of the entity.  | _Margarett Klocko_ | - | All entities but User. |
-| _author_ profile_url_ | The profile URL in the ViSH instance of the author of the entity.  | _http://vishub.org/ users/margarett-klocko_ | - | All entities but User. |
+| _author_ profile_url_ | The profile URL in the ViSH instance of the author of the entity.  | _http://vishub.org/<br>users/margarett-klocko_ | - | All entities but User. |
 | _language_ | Language of the entity.  | _en_ | It should be a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | Any entity (resource, user, ...) with a specified language. |
-
