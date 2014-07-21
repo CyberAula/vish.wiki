@@ -80,9 +80,15 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 ## Understanding the Search Results
 ## 
 
-The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instance http://vishub.org, the ViSH Search API is available at **http://vishub.org/apis/search** . Several options (or search params) are available to perform the searches.
+Search results are delivered in JSON format. The JSON object is an array containing all the results found.
+The data available for each type of entity are different. However, some fields are common to all or several entities. The following table summarizes the main fields that can be encountered in a search result.
 
-
-| Param        | Description        | Default Value |  Value example |
-|:-------------:|:-------------:|:-----:|:-----:|
-| _type_ | Search only for entities of that type.  | _Resource_ | _Excursion,Scormfile_ |
+| Field        | General description        | Value example | Example description | Available |
+|:-------------:|:-------------:|:-----:|:-----------:|:----:|
+| _id_ | The global identifier of the entity.  | _Excursion:560@vishub.org_ | Identifies the _Excursion_ with local id _560_ of the ViSH instance or node _vishub.org_ | All entities |
+| _type_ | The type of entity.  | _Excursion_ | The entity is a _Excursion_ | All entities |
+| _created_at_ | Date of creation.  | _24-11-2013_ | The entity was created on _24-11-2013_ | All entities |
+| _title_ | The title of the entity (the name for users).  | _The Higgs Particle_ | - | All entities |
+| _description_ | A description of the entity.  | _A brief history of Higgs particle discovery through ideas and experiments_ | - | All entities |
+| _tags_ | A list of keywords or tags of the entity.  | _["Physics","Higgs","CERN","LHC"]_ | Some tags are used to catalog the resources. See the [ViSH catalogue](http://vishub.org/catalogue) for more info. | All entities |
+| _url_ | Absolute URL to access the entity in the ViSH instance.  | _http://vishub.org/excursions/560_ | - | All entities |
