@@ -49,7 +49,7 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 | _type_ | Search only for entities of that type.  | _Resource_ | _Excursion,Scormfile_ |
 | _startDate_ | Search only for entities created after _startDate_.  | _-_ | _2-5-2014_ |
 | _endDate_ | Search only for entities created before _endDate_.  | _-_ | _2-5-2014_ |
-| _language_ | Search only for resources in that language.  | _-_ | _en_ |
+| _language_ | Search resources by language. The param _language_ represents a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | _-_ | _en_ |
 | _qualityThreshold_ | Search resources rated higher than _qualityThreshold_ in a 0-10 scale. Non-evaluated resources have a preliminary quality score value of 5.  | _-_ | _7_ |
 
 
