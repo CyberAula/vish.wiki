@@ -69,7 +69,7 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 |:-------------:|:-------------:|
 | _/apis/search?q=biology&type=Excursion,Picture&n=100_ | Search for _Excursions_ and _Pictures_ related to _biology_. Return the first _100_ results.  |
 | _/apis/search?q=biology&n=100&sort_by=popularity_ | Search the 100 most popular resources related to biology. Remember that _Resource_ is the default type. |
-| _/apis/search?q=biology,chemistry,maths &type=Excursion&language=es&n=100&sort_by=creation_ | Search the 100 latest Excursions created, that are in Spanish and are related to biology, chemistry or maths. |
+| _/apis/search?q=biology,chemistry,maths<br>&type=Excursion&language=es&n=100&sort_by=creation_ | Search the 100 latest Excursions created, that are in Spanish and are related to biology, chemistry or maths. |
 | _/apis/search?startDate=1-12-2013&endDate=31-12-2013&qualityThreshold=4_ | Search for the resources created during December 2013 with a minimum quality score value of 4. Return the first 20 results. |
 | _/apis/search?type=User&sort_by=popularity&n=3_ | Get the 3 most popular users in the ViSH instance. |
 
@@ -91,9 +91,10 @@ The data available for each type of entity are different. However, some fields a
 | _title_ | The title of the entity (the name for users).  | _The Higgs Particle_ | - | All entities |
 | _description_ | A description of the entity.  | _A brief history of Higgs particle discovery through ideas and experiments_ | - | All entities |
 | _tags_ | A list of keywords or tags of the entity.  | _["Physics", "Higgs", "CERN", "LHC"]_ | Some tags are used to catalog the resources. See the [ViSH catalogue](http://vishub.org/catalogue) for more info. | All entities |
-| _url_ | Absolute URL to access the entity in the ViSH instance.  | _http://vishub.org/ excursions/560_ | - | All entities |
-| _url_full_ | Absolute URL to access the content of the resource. The resource can be displayed in external websites by embedding this URL via iframe.  | _http://vishub.org/ excursions/560.full_ | - | Only available for resources provided in web-ready formats such as Excursions, SCORM Packages, Web Applications or Pictures among others. |
-| _file_url_ | Absolute URL to access the resource file. This URL allow to download the resource.  | _http://vishub.org/ excursions/560.scorm_ | - | Only available for downloadable resources. Excursions can be downloaded in SCORM format. |
+| _url_ | Absolute URL to access the entity in the ViSH instance.  | _http://vishub.org/<br>excursions/560_ | - | All entities |
+| _url_full_ | Absolute URL to access the content of the resource. The resource can be displayed in external websites by embedding this URL via iframe.  | _http://vishub.org/<br>excursions/560.full_ | - | Only available for resources provided in web-ready formats such as Excursions, SCORM Packages, Web Applications or Pictures among others. |
+| _file_url_ | Absolute URL to access the resource file. This URL allow to download the resource.  | _http://vishub.org/<br>excursions/560.scorm_ | - | Only available for downloadable resources. Excursions can be downloaded in SCORM format. |
 | _author_ | The author or owner name of the entity.  | _Margarett Klocko_ | - | All entities but User. |
 | _author_ profile_url_ | The profile URL in the ViSH instance of the author of the entity.  | _http://vishub.org/<br>users/margarett-klocko_ | - | All entities but User. |
 | _language_ | Language of the entity.  | _en_ | It should be a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | Any entity (resource, user, ...) with a specified language. |
+| _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/pictures/2731.jpeg_ | Can be used to draw the search results. | Excursions and Users at this time. Resources in the future. |
