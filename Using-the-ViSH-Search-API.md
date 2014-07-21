@@ -90,7 +90,7 @@ The data available for each type of entity are different. However, some fields a
 | _created_at_ | Date of creation.  | _24-11-2013_ | The entity was created on _24-11-2013_ | All entities |
 | _title_ | The title of the entity (the name for users).  | _The Higgs Particle_ | - | All entities |
 | _description_ | A description of the entity.  | _A brief history of Higgs particle discovery through ideas and experiments_ | - | All entities |
-| _tags_ | A list of keywords or tags of the entity.  | _["Physics","Higgs","CERN","LHC"]_ | Some tags are used to catalog the resources. See the [ViSH catalogue](http://vishub.org/catalogue) for more info. | All entities |
+| _tags_ | A list of keywords or tags of the entity.  | _["Physics", "Higgs", "CERN", "LHC"]_ | Some tags are used to catalog the resources. See the [ViSH catalogue](http://vishub.org/catalogue) for more info. | All entities |
 | _url_ | Absolute URL to access the entity in the ViSH instance.  | _http://vishub.org/ excursions/560_ | - | All entities |
 | _url_full_ | Absolute URL to access the content of the resource. The resource can be displayed in external websites by embedding this URL via iframe.  | _http://vishub.org/ excursions/560.full_ | - | Only available for resources provided in web-ready formats such as Excursions, SCORM Packages, Web Applications or Pictures among others. |
 | _file_url_ | Absolute URL to access the resource file. This URL allow to download the resource.  | _http://vishub.org/ excursions/560.scorm_ | - | Only available for downloadable resources. Excursions can be downloaded in SCORM format. |
