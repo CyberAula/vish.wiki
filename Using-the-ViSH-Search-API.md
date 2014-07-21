@@ -46,7 +46,10 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 
 | Param        | Description        | Default Value |  Value example |
 |:-------------:|:-------------:|:-----:|:-----:|
-| _type_ | Search only for entities of that type.  | _Resource_ | _Excursion,Scormfile_ |
+| _n_ | Maximum number of results.  | _20_ | _100_ |
+| _q_ | Keywords or search terms to perform the query. If it is not provided the search engine will return all items.  | _-_ | _biology_ |
+| _sort_by_ | Allows to sort the search results. If it is not provided the search engine will sort the results by relevance. The following options are available: _'ranking'_ (combination of popularity and quality) , _'popularity'_ (based on usage statistics like the visit, like or download count), _'modification'_ (date of modification), _'creation'_ (date of creation), _'visits'_ (frequency of visits), _'favorites'_ (likes received in the platform) and _'quality'_ (quality ratings given by users and reviewers).  | _-_ | _ranking_ |
+| _type_ | Search only for entities of the type _type_ (look at the previous section to see what type of entities can be searched).  | _Resource_ | _Excursion,Scormfile_ |
 | _startDate_ | Search only for entities created after _startDate_.  | _-_ | _2-5-2014_ |
 | _endDate_ | Search only for entities created before _endDate_.  | _-_ | _2-5-2014_ |
 | _language_ | Search resources by language. The param _language_ represents a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | _-_ | _en_ |
@@ -59,12 +62,12 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 ## Query examples
 ## 
 
-The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instance http://vishub.org, the ViSH Search API is available at **http://vishub.org/apis/search** . Several options (or search params) are available to perform the searches.
+The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instance http://vishub.org, the ViSH Search API is available at **http://vishub.org/apis/search** . Next, some API usage examples are provided.
 
 
-| Param        | Description        | Default Value |  Value example |
-|:-------------:|:-------------:|:-----:|:-----:|
-| _type_ | Search only for entities of that type.  | _Resource_ | _Excursion,Scormfile_ |
+| Query        | Description        | 
+|:-------------:|:-------------:|
+| _type_ | Search only for entities of that type.  |
 
 
 &nbsp;   
