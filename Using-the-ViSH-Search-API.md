@@ -109,5 +109,4 @@ The data available for each type of entity are different. However, some fields a
 | _end_date_ | End date of a Event. | _11-02-2014 10:45_ | Event. |
 | _streaming_ | Boolean that indicates if the Event provides a streaming. | _true_ | Event |
 | _embed_ | Embed tag to insert the streaming of an event. | _\<embed\><br>...<br>\</embed\>_ | Events with streaming |
-| _sources_ | Additional sources for multimedia resources. Include the conversions to HTML5 formats performed by the ViSH instance. | _[{"type":"video/webm", "src":"http://vishub.org/videos/86.webm"} , {"type":"video/mp4", "src":"http://vishub.org/videos/86.mp4"}]_ | Video and Audio |
-
+| _sources_ | Additional sources for multimedia resources. Include the conversions to HTML5 formats performed by the ViSH instance. | _[{"type":"video/webm", "src":"http://vishub.org<br>/videos/86.webm"} , {"type":"video/mp4", "src":"http://vishub.org/<br>videos/86.mp4"}]_ | Video and Audio |
