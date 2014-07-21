@@ -108,7 +108,7 @@ The data available for each type of entity are different. However, some fields a
 | _start_date_ | Start date of a Event. | _11-02-2014 08:45_ | - | Event. |
 | _end_date_ | End date of a Event. | _11-02-2014 10:45_ | - | Event. |
 | _streaming_ | Boolean that indicates if the Event provides a streaming. | _true_ | - | Event |
-| _embed_ | Embed tag to insert the streaming of an event. | _<embed>...</embed>_ | - | Events with streaming |
+| _embed_ | Embed tag to insert the streaming of an event. | _\<embed\>...\</embed\>_ | - | Events with streaming |
 
 
 
