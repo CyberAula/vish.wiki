@@ -23,7 +23,7 @@ The ViSH Search API allows to search for different types of resources. Only the 
 | Video | _Video_ | Video files. Including their conversions to HTML5 formats.    |
 | Audio | _Audio_ | Audio files. Including their conversions to HTML5 formats.    |
 | Office document | _Officedoc_ | Covers text documents (.doc, .docx, .odt), slideshows (.ppt, .pttx) and PDF files.  |
-| Flash Object | _SWF_ | Flash objects in SWF format.  |
+| Flash Object | _Swf_ | Flash objects in SWF format.  |
 | ZIP file | _Zipfile_ | Files in ZIP format.  |
 
 &nbsp;   
