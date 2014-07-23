@@ -23,7 +23,7 @@ The ViSH Search API allows to search for different types of resources. Only the 
 | Video | _Video_ | Video files. Including their conversions to HTML5 formats.    |
 | Audio | _Audio_ | Audio files. Including their conversions to HTML5 formats.    |
 | Office document | _Officedoc_ | Covers text documents (.doc, .docx, .odt), slideshows (.ppt, .pttx) and PDF files.  |
-| Flash Object | _SWF_ | Flash objects in SWF format.  |
+| Flash Object | _Swf_ | Flash objects in SWF format.  |
 | ZIP file | _Zipfile_ | Files in ZIP format.  |
 
 &nbsp;   
@@ -80,35 +80,45 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 ## Understanding the Search Results
 ## 
 
-Search results are delivered in JSON format. The JSON object is an array containing all the results found.
+Search results are delivered in JSON format. The delivered JSON object is an array containing all the results found.
 The data available for each type of entity are different. However, some fields are common to all or several entities. The following table summarizes the main fields that can be encountered in a search result.
 
-| Field        | General description        | Value example | Example description | Available |
-|:-------------:|:-------------:|:-----:|:-----------:|:----:|
-| _id_ | The global identifier of the entity.  | _Excursion:560@<br>vishub.org_ | Identifies the _Excursion_ with local id _560_ of the ViSH instance or node _vishub.org_ | All entities |
-| _type_ | The type of entity.  | _Excursion_ | The entity is a _Excursion_ | All entities |
-| _created_at_ | Date of creation.  | _24-11-2013_ | The entity was created on _24-11-2013_ | All entities |
+| Field | General description | Value example | Availability |
+|:-------------:|:-------------:|:-----:|:-----------:|
+| _id_ | The global identifier of the entity. The attached example identifies the _Excursion_ with local id _560_ of the ViSH instance or node _vishub.org_ . | _Excursion:560@<br>vishub.org_ | All entities |
+| _type_ | The type of entity.  | _Excursion_ | All entities |
+| _created_at_ | Date of creation.  | _24-11-2013_ | All entities |
 | _title_ | The title of the entity (the name for users).  | _The Higgs Particle_ | - | All entities |
-| _description_ | A description of the entity.  | _A brief history of Higgs particle discovery through ideas and experiments_ | - | All entities |
-| _tags_ | A list of keywords or tags of the entity.  | _["Physics", "Higgs", "CERN", "LHC"]_ | Some tags are used to catalog the resources. See the [ViSH catalogue](http://vishub.org/catalogue) for more info. | All entities |
-| _url_ | Absolute URL to access the entity in the ViSH instance.  | _http://vishub.org/<br>excursions/560_ | - | All entities |
-| _url_full_ | Absolute URL to access the content of the resource. The resource can be displayed in external websites by embedding this URL via iframe.  | _http://vishub.org/<br>excursions/560.full_ | - | Only available for resources provided in web-ready formats such as Excursions, SCORM Packages, Web Applications or Pictures among others. |
-| _file_url_ | Absolute URL to access the resource file. This URL allow to download the resource.  | _http://vishub.org/<br>excursions/560.scorm_ | - | Only available for downloadable resources. Excursions can be downloaded in SCORM format. |
-| _author_ | The author or owner name of the entity.  | _Margarett Klocko_ | - | All entities but User |
-| _author<br>_profile_url_ | The profile URL in the ViSH instance of the author of the entity.  | _http://vishub.org/<br>users/margarett-klocko_ | - | All entities but User |
-| _language_ | Language of the entity.  | _en_ | It should be a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | Any entity (resource, user, ...) with a specified language. |
-| _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/<br>pictures/2731.jpeg_ | Can be used to draw the search results. | Excursions and Users at this time. Resources in the future. |
-| _visit_count_ | The number of visits.  | _1891_ | - | All entities but User |
-| _like_count_ | The number of likes/favorites given by the users in the ViSH instance.  | _126_ | - | All entities but User |
-| _download_count_ | The number of downloads of the resource.  | _2_ | - | All downloadable resources. |
-| _occupation_ | The occupation or area of expertise of a user.  | _Education_ | - | User |
-| _loModel_ | Learning Object Model. Internal structure of the resource. Allows to break down the resource (Learning Object) in other Learning Objects with lower granularity. Include additional metadata as well. See [ViSH Editor wiki](https://github.com/ging/vish_editor/wiki/Introduction-to-Vish-Editor-Presentations-structure) for more info. | _{JSON object}_ | . | Excursion |
-| _reviewers_<br>qscore_ | Rating given by reviewers in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance.  | _6.8_ | - | All resources evaluated by reviewers |
-| _users_<br>qscore_ | Rating given by users of the ViSH instance in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance. | _8.3_ | - | All resources evaluated by users |
-| _start_date_ | Start date of a Event. | _11-02-2014 08:45_ | - | Event. |
-| _end_date_ | End date of a Event. | _11-02-2014 10:45_ | - | Event. |
-| _streaming_ | Boolean that indicates if the Event provides a streaming. | _true_ | - | Event |
-| _embed_ | Embed tag to insert the streaming of an event. | _\<embed\><br>...<br>\</embed\>_ | - | Events with streaming |
+| _description_ | A description of the entity.  | _A brief history of Higgs particle discovery through ideas and experiments_ | All entities |
+| _tags_ | A list of keywords or tags of the entity. Some tags are used to catalog the resources. See the [ViSH catalogue](http://vishub.org/catalogue) for more info. | _["Physics", "Higgs", "CERN", "LHC"]_ | All entities |
+| _url_ | Absolute URL to access the entity in the ViSH instance.  | _http://vishub.org/<br>excursions/560_ | All entities |
+| _url_full_ | Absolute URL to access the content of the resource. The resource can be displayed in external websites by embedding this URL via iframe.  | _http://vishub.org/<br>excursions/560.full_ | Only available for resources provided in web-ready formats such as Excursions, SCORM Packages, Web Applications or Pictures among others. |
+| _file_url_ | Absolute URL to access the resource file. This URL allow to download the resource.  | _http://vishub.org/<br>excursions/560.scorm_ | Only available for downloadable resources. Excursions can be downloaded in SCORM format. |
+| _author_ | The author or owner name of the entity.  | _Margarett Klocko_ | All entities but User |
+| _author<br>_profile_url_ | The profile URL in the ViSH instance of the author of the entity.  | _http://vishub.org/<br>users/margarett-klocko_ | All entities but User |
+| _language_ | Language of the entity. It should be a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | _en_ | Any entity (resource, user, ...) with a specified language. |
+| _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/<br>pictures/2731.jpeg_ | Excursions and Users at this time. Resources in the future. |
+| _visit_count_ | The number of visits.  | _1891_ | All entities but User |
+| _like_count_ | The number of likes/favorites given by the users in the ViSH instance.  | _126_ | All entities but User |
+| _download_count_ | The number of downloads of the resource.  | _2_ | All downloadable resources |
+| _occupation_ | The occupation or area of expertise of a user.  | _Education_ | User |
+| _loModel_ | Learning Object Model. Internal structure of the resource. Allows to break down the resource (Learning Object) in other Learning Objects with lower granularity. Include additional metadata as well. See [ViSH Editor wiki](https://github.com/ging/vish_editor/wiki/Introduction-to-Vish-Editor-Presentations-structure) for more info. | _{JSON object}_ | Excursion |
+| _reviewers<br>_qscore_ | Rating given by reviewers in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance.  | _6.8_ | All resources evaluated by reviewers |
+| _users<br>_qscore_ | Rating given by users of the ViSH instance in a 0-10 scale. The used quality metrics depends on the criteria and configuration of the specific ViSH instance. | _8.3_ | All resources evaluated by users |
+| _start_date_ | Start date of a Event. | _11-02-2014 08:45_ | Event |
+| _end_date_ | End date of a Event. | _11-02-2014 10:45_ | Event |
+| _streaming_ | Boolean that indicates if the Event provides a streaming. | _true_ | Event |
+| _embed_ | Embed tag to insert the streaming of an event. | _\<embed\><br>...<br>\</embed\>_ | Events with streaming |
+| _sources_ | Additional sources for multimedia resources. Include the conversions to HTML5 formats performed by the ViSH instance. | _[{"type":"video/webm", "src":"http://vishub.org<br>/videos/86.webm"} , {"type":"video/mp4", "src":"http://vishub.org/<br>videos/86.mp4"}]_ | Video and Audio |
 
 
+&nbsp;   
 
+## 
+## Web Application Example
+## 
+
+The ViSH platform provides a simple web application as an example of usage of the ViSH Search API. This web application consists in a HTML file with some JavaScript and CSS code. It is available on the ViSH repository at http://github.com/ging/vish/tree/master/extras/searchApp . This application allows to search on several ViSH instances using the filters and search options explained in this document using a simple UI (User Interface). To try it, just open the _search.html_ file with a web browser. This application has been developed to orientate and help third-party applications to use the ViSH Search API.
+&nbsp;  
+
+[[/images/ViSHSearchAPI_webapp.png]]  
