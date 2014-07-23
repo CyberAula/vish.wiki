@@ -110,3 +110,12 @@ The data available for each type of entity are different. However, some fields a
 | _streaming_ | Boolean that indicates if the Event provides a streaming. | _true_ | Event |
 | _embed_ | Embed tag to insert the streaming of an event. | _\<embed\><br>...<br>\</embed\>_ | Events with streaming |
 | _sources_ | Additional sources for multimedia resources. Include the conversions to HTML5 formats performed by the ViSH instance. | _[{"type":"video/webm", "src":"http://vishub.org<br>/videos/86.webm"} , {"type":"video/mp4", "src":"http://vishub.org/<br>videos/86.mp4"}]_ | Video and Audio |
+
+
+&nbsp;   
+
+## 
+## Web Application Example
+## 
+
+The ViSH platform provides a simple web application as an example of usage of the ViSH Search API. This web application consists in a HTML file with some JavaScript and CSS code. It is available on the ViSH repository at http://github.com/ging/vish/tree/master/extras/searchApp . This application allows to search on several ViSH instances using the filters and search options explained in this document using a simple UI (User Interface). This application has been developed to orientate and help third-party applications to use the ViSH Search API.
