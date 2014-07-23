@@ -119,3 +119,6 @@ The data available for each type of entity are different. However, some fields a
 ## 
 
 The ViSH platform provides a simple web application as an example of usage of the ViSH Search API. This web application consists in a HTML file with some JavaScript and CSS code. It is available on the ViSH repository at http://github.com/ging/vish/tree/master/extras/searchApp . This application allows to search on several ViSH instances using the filters and search options explained in this document using a simple UI (User Interface). To try it, just open the _search.html_ file with a web browser. This application has been developed to orientate and help third-party applications to use the ViSH Search API.
+&nbsp;  
+
+[[/images/ViSHSearchAPI_webapp.png]]  
