@@ -46,8 +46,10 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 
 | Param        | Description        | Default Value |  Value example |
 |:-------------:|:-------------:|:-----:|:-----:|
-| _n_ | Maximum number of results.  | _20_ | _100_ |
+| _n_ | Maximum number of results. The maximum value allowed for this param is _200_ and the minimum _1_. When pagination is active (i.e. when the search option _page_ is present), this param specifies the number of results per page. | _20_ | _100_ |
 | _q_ | Keywords or search terms to perform the query. If it is not provided the search engine will return all items.  | _-_ | _biology_ |
+| _id_ | Identifier of the resource to be retrieved. When this option is present, the rest of the search options are ignored. The API will retrieve only if present the resource with the identifier _id_ . | _-_ | _Link:42@vishub.org_ |
+| _page_ | This option is used to perform searches with pagination. The value of _page_ will be the page to be requested. In this case the option _n_ will specify the results per page. The maximum number of results when using pagination is limited to 5000. | _-_ | _1_ |
 | _sort_by_ | Allows to sort the search results. If it is not provided the search engine will sort the results by relevance. The following options are available: _'ranking'_ (combination of popularity and quality) , _'popularity'_ (based on usage statistics like the visit, like or download count), _'modification'_ (date of modification), _'creation'_ (date of creation), _'visits'_ (frequency of visits), _'favorites'_ (likes received in the platform) and _'quality'_ (quality ratings given by users and reviewers).  | _-_ | _ranking_ |
 | _type_ | Search only for entities of the type _type_ (look at the previous section to see what type of entities can be searched).  | _Resource_ | _Excursion,Scormfile_ |
 | _startDate_ | Search only for entities created after _startDate_.  | _-_ | _2-5-2014_ |
@@ -72,6 +74,7 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 | _/apis/search?q=biology,chemistry,maths<br>&type=Excursion&language=es&n=100&sort_by=creation_ | Search the 100 latest Excursions created, that are in Spanish and are related to biology, chemistry or maths. |
 | _/apis/search?startDate=1-12-2013&endDate=31-12-2013&qualityThreshold=4_ | Search for the resources created during December 2013 with a minimum quality score value of 4. Return the first 20 results. |
 | _/apis/search?type=User&sort_by=popularity&n=3_ | Get the 3 most popular users in the ViSH instance. |
+| _/apis/search?id=Excursion:400@vishub.org_ | Retrieve the entity with the universal idientifier "Excursion:400@vishub.org". If the entity is not present in the ViSH instance, it will return an empty object. |
 
 
 &nbsp;   
