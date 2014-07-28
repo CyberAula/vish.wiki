@@ -76,6 +76,23 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 | _/apis/search?type=User&sort_by=popularity&n=3_ | Get the 3 most popular users in the ViSH instance. |
 | _/apis/search?id=Excursion:400@vishub.org_ | Retrieve the entity with the universal identifier "Excursion:400@vishub.org". If the entity is not present in the ViSH instance, it will return an empty object. |
 
+&nbsp;   
+
+## 
+## Understanding the Search Results
+## 
+
+Search results are delivered in JSON format. The delivered JSON object has several fields together with an array which contains all the results found. The following table lists all these fields:
+
+| Field | General description |
+|:-------------:|:-------------:|
+| _total_results_ | The total number of matches. |
+| _total_results_delivered_ | The total number of results delivered in the current response. |
+| _total_pages_ | Number of pages available. Only provided when pagination is active. |
+| _page_ | The index of the current page. Only provided when pagination is active. |
+| _results_per_page_ | The number of results per page. Only provided when pagination is active. |
+| _results_ | An array containing all the results found. The following section explains it in detail. |
+
 
 &nbsp;   
 
@@ -83,8 +100,8 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 ## Understanding the Search Results
 ## 
 
-Search results are delivered in JSON format. The delivered JSON object is an array containing all the results found.
-The data available for each type of entity are different. However, some fields are common to all or several entities. The following table summarizes the main fields that can be encountered in a search result.
+The _results_ field in the search results provided by the ViSH Search API is an array containing all the results found. Each result is a JSON object representing a ViSH entity.
+The data available for each type of entity are different. However, some fields are common to all or several entities. The following table summarizes the main fields that can be encountered in the search results.
 
 | Field | General description | Value example | Availability |
 |:-------------:|:-------------:|:-----:|:-----------:|
