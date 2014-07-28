@@ -79,7 +79,7 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 &nbsp;   
 
 ## 
-## Understanding the Search Results
+## Search Results Information
 ## 
 
 Search results are delivered in JSON format. The delivered JSON object has several fields together with an array which contains all the results found. The following table lists all these fields:
