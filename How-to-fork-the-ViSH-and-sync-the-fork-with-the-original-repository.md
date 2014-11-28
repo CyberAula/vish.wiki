@@ -6,24 +6,25 @@ and
 
 1. Go to the ViSH repository https://github.com/ging/vish , and fork it with your GitHub user using the web interface.
 
-2. Open a terminal and clone the fork in your working directory.
+2. Open a terminal and clone the fork in your working directory.  
 **git clone git@github.com:agordillo/vish.git**
 
-3. Enter in the fork and add a remote pointing to the original ViSH repository.
+3. Enter in the fork and add a remote pointing to the original ViSH repository.  
 **cd vish/**
 **git remote add upstream https://github.com/ging/vish.git**
 
-Fetch changes from ging/vish:
-git fetch upstream
-From https://github.com/ging/vish
- * [new branch]      master     -> upstream/master
- * [new branch]      otherBranch -> upstream/otherBranch
+4. Fetch changes from ging/vish:  
+**git fetch upstream**  
+  
+From https://github.com/ging/vish  
+[new branch]      master     -> upstream/master  
+[new branch]      otherBranch -> upstream/otherBranch  
 
-Now, we have all the updates in upstream/#{branchName}
-The stable version is in **upstream/master**
+Now, we have all the updates in upstream/#{branchName}.  
+The stable version is in **upstream/master**.
 
-4. Go to your local master branch (if you are not)
+5. Go to your local master branch (if you are not)  
 **git checkout master**
 
-5. And finally, merge the changes from upstream/master into your local master branch. This brings your fork's master branch into sync with the upstream repository, without losing your local changes.
+6. And finally, merge the changes from upstream/master into your local master branch. This brings your fork's master branch into sync with the upstream repository, without losing your local changes.  
 **git merge upstream/master**
