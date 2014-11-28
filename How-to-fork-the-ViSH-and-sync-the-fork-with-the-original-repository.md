@@ -10,7 +10,7 @@ and
 **git clone git@github.com:agordillo/vish.git**
 
 3. Enter in the fork and add a remote pointing to the original ViSH repository.  
-**cd vish/**
+**cd vish/**  
 **git remote add upstream https://github.com/ging/vish.git**
 
 4. Fetch changes from ging/vish:  
