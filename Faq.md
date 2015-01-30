@@ -1,4 +1,4 @@
-# Frequently asked questions
+# Frequently Asked Questions
 
 
  1. <a href="#q1"> What formats are supported in VISH and in e-Excursions? </a>
