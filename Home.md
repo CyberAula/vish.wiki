@@ -1,5 +1,13 @@
-* [[Install]]
-* [[Install in fedora]]
-* [[Install on OS X 10.8 with MySQL]]
-* [[API]]
+# ViSH
+
+ViSH is an open source e-Learning platform developed in **Ruby on Rails** focused on the creation, sharing and distribution of learning resources and educational activities. 
+
+# Documentation  
+
+* [[VISH Installation]]
+* [How to deploy ViSH](https://github.com/ging/vish/wiki/Deployment)
+* [How to fork the ViSH](https://github.com/ging/vish/wiki/How-to-fork-the-ViSH-and-sync-the-fork-with-the-original-repository)
+* [[VISH Editor Installation]]
+* [ViSH Search API](https://github.com/ging/vish/wiki/Using-the-ViSH-Search-API)
+* [[Related projects]]
 * [[FAQ]]
