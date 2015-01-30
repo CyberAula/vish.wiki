@@ -1,8 +1,7 @@
 # VISH Installation
 
-> Steps to install VISH Ubuntu. 
-
  1. <a href="#requirements">Previous requirements </a>
+     1. <a href="#sshkeys">Generate SSH keys for GitHub</a>
  2. <a href="#development_install">Installation for development</a>
      1. <a href="#packages">Required packages</a>
      2. <a href="#database">Database with MySQL</a>
@@ -14,47 +13,49 @@
 
 ## <a name="requirements">Previous requirements</a>
 
-A computer with Ubuntu installed and internet connection.
+* A computer with:
+  * **Ubuntu 14.04** (also works with Ubuntu 12.04)
+  * Internet connection  
 
-Install ruby  and git:
+Install **ruby**  and **git**:
 
-<table cellspacing="10" frame="border"><tr><td><b>
- sudo apt-get install ruby git-core
-</b></td></tr></table>
+```bash
+sudo apt-get install ruby git-core
+```
 
+## <a name="sshkeys">Generate SSH keys for GitHub</a>  
+
+To access to GitHub repositories via git you need to generate public and private keys. If you have already generated SSH keys for Github, you can skip this step.   
+To generate the ssh keys, you can check the [official github guide](https://help.github.com/articles/generating-ssh-keys/), or follow the next instructions.  
+
+Execute the following command:
+
+```bash
+ssh-keygen
+```
+Accept the default name it proposes and do not introduce password (if you introduce one you will have to introduce it every time you access the repository).
+
+In /home/_{your_user}_/.ssh there will be two files: id_rsa and id_rsa.pub.  
+Now you have to add the public key (the one in id_rsa.pub) to your GitHub account.  
+To do that, go to _Settings -> SSH keys -> Add SSH Key_ in your account, and save your public key.  
+
+To check that it has been added correctly execute the following command:  
+```bash
+ssh git@github.com
+```  
+If everything works fine, this command will print a message like "You've successfully authenticated".  
+
+&nbsp;    
 &nbsp;    
 
 ## <a name="development_install">Installation for development</a>
 
-First of all we download the code of VISH.
-To access the repository via git we need to generate public and private keys. We execute the following command:
+First off, you have to download the source code from git.  
+Go to your workspace folder and execute the following command to clone the ViSH repository:  
 
-<table cellspacing="10" frame="border"><tr><td><b>
-  ssh-keygen
-</b></td></tr></table>
-
-And accept the default name that it proposes and do not introduce password (if you introduce one you will have to introduce it every time you access the repository)
-
-In /home/USER/.ssh we will have two files: id_rsa and id_rsa.pub.
-Now we have to add the public key (the one in id_rsa.pub) to our Github account.
-In our account: Condiguration->SSH public keys -> add another public key
-For more information we can check the github guide <a href="http://help.github.com/linux-key-setup/ "> Generating SSH keys (Linux) </a>. 
-
-To check that it has been added correctly:
- 
-<table cellspacing="10" frame="border"><tr><td><b>
-  ssh git@github.com
-</b></td></tr></table>
-
-If it is correctly added, this command will print a message "You've successfully authenticated".  
-
-&nbsp;    
-
-To download the source code from git we go to the directory where we want to have VISH and we execute the command:
-
-<table cellspacing="10" frame="border"><tr><td><b>
-  git clone https://github.com/ging/vish.git
-</b></td></tr></table>
+```bash
+git clone https://github.com/ging/vish.git
+```  
 
 &nbsp;    
 
