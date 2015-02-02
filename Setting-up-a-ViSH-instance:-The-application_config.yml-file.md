@@ -2,7 +2,33 @@ The **application_config.yml** file allows to specify several settings for a ViS
 According to the [installation instructions](https://github.com/ging/vish/wiki/ViSH-Installation), this file should be placed in /config/application_config.yml.  
 This document explains the different options that can be specified in the application_config.yml file and how to fill it.  
 
+The file contains two main blocks of settings: "development" and "production".  
+The settings inside the development block will only be applied when the rails environment is development, while the production settings will be used when the rails environment is production.   
+  
+
+In the following table, all the possible settings are described:   
 
 
-
+| Key           | Description |
+|:-------------:|:-------------|
+| domain      | The domain of the ViSH application. It's used to build absolute paths. Example of possible values: localhost:3000, vishub.org, ... |
+| test_domain      | This value can be 'true' or 'false'. If true the ViSH application is considered to be for development purposes. Among other things, this value prevents the application to send mails to the users. For local or testing applications, it's strongly recommended to set this param to true.  |
+| code_domain | If this var is specified, ViSH will provide the web applications uploaded by the users (Webapps, SCORM Packages, etc.) from the specified domain. This is done due to security reasons. If this var is not specified, web applications will be treated as the rest of resources. If the code_domain is set up, the 'code_path' option should be also specified. |
+| code_path      | This var should be specified only if code_domain is set up. It indicates the path of the folder where the web applications should be stored in the server.   |
+| no_reply_mail      | The email address that will be displayed  on the mails sent by the server on which a response is not expected |
+| main_mail      | The contact email address. Should be a valid email.  |
+| models     | Settings about the models (ViSH entities) that will be used in the application. Check each subkey for details.  |
+| models[available]     | An array with the name of the models that will be available in the application (eg: ["Excursion","Resource","Category","Event","Workshop"]).  For instance, if 'Workshop' is not included in the array, the ViSH application will not provide Workshops. The different type of resources that will be available are specified in the models[resources] key. The model 'User' is always available. |
+| models[resources]     | An array with the name of the resources that will be available in the application (eg: ["Document","Webapp","Scormfile","Link","Embed", "Writing"] ). If the "Resource" name is not included in models[available], no resource will be available regardless the ones specified on this key.  |
+| models[home]     | Determine the models that will be displayed on the home page.  |
+| models[catalogue]     | Determine the models that will be displayed on the catalogue. For instance, with a value of 'calogue: ["Excursion","Webapp"]', excursions (interactive presentations) and web applications will be displayed on the catalogue. |
+| services     | An array with the name of the services that will be available in the application (eg: ["ARS","Catalogue","ASearch", "MediaConversion"] ). The next subkeys describes each available service.  |
+| services["ARS"] | Audience Response System. This service allows to launch quizzes (created with the ViSH Editor tool) and get instant feedback from the audience. The results are displayed using charts and graphs and can be stored in the ViSH.  |
+| services["Catalogue"]    | Enable the catalogue of resources.  |
+| services["ASearch"]    | Advanced Search. Allows to search for ViSH entities specifiying different options, criteria and filters. It also allow users to perform federated searches, to look for entities in other ViSH instances.  |
+| services["MediaConversion"] | The MediaConversion service allows to automatically convert multimedia files (audio and videos) to HTML5 compliant formats. This way, any multimedia file will be displayed directly on the web browser and in all devices. To use this service some additional installation steps are needed. [This tutorial](https://github.com/ging/vish/wiki/Set-up-the-Media-Conversion-service) explains how to set up this service. |
+| advanced_search  | Configuration of the Advanced Search service. This key is only used when "ASearch" is included in the services key. |
+| advanced_search[instances] | Specify the ViSH instances to look for with the federated search. |
+| languages     | Available languages in the platform. Possible options: ["en", "es", "de", "nl", "hu", "fr"]. The default language is "en" (English). This language should be always included.  |
+| register_policy     | Possible values: "REGISTER ONLY", "INVITATION_ONLY" and "HYBRID". REGISTER ONLY: users can register freely in the ViSH platform, invitations are disabled. INVITATION_ONLY: users cannot freely register in the ViSH platform, they can only register by invitation. HYBRID: users can register freely in the platform and also they can invite other users. |
 
