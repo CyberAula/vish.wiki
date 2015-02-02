@@ -4,7 +4,9 @@
      1. <a href="#sshkeys">Generate SSH keys for GitHub</a>
  2. <a href="#development_install">Installation for development</a>
      1. <a href="#packages">Required packages</a>
-     2. <a href="#database">Database with MySQL</a>
+     2. <a href="#database">Database</a>
+         1. <a href="#database_mysql">MySQL</a>
+         2. <a href="#database_postgresql">PostgreSQL</a>
      3. <a href="#populate">Populate the database with random data</a>
      4. <a href="#development_server">Development server</a>
 
@@ -61,65 +63,82 @@ git clone https://github.com/ging/vish.git
 
 ##<a name="packages">Required packages</a>
 
-The following packages should be installed. They provide development headers for rubygems
+The following packages should be installed.  
+```bash
+sudo apt-get install ruby1.9.1-dev libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev
+```
 
-<table cellspacing="5" frame="border"><tr><td><b>
-  sudo apt-get install ruby1.9.1-dev libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev
-</b></td></tr></table>
+Now enter in the folder VISH and execute the following commands:  
+```bash
+cd vish  
+gem install bundler  
+bundle install
+```  
 
-Now we enter in the folder VISH and exec the following commands:
-
-<table cellspacing="10" frame="border"><tr><td><b>
-  cd vish
-</b></td></tr><tr><td><b>
-  gem install bundler
-</b></td></tr></b></td></tr><tr><td><b>
-  bundle install
-</b></td></tr></table>
-
-
-
-##<a name="database">Database with MySQL</a>
-
-First of all we install mysql and the Ruby library for it.
-
-<table cellspacing="5" frame="border"><tr><td><b>
-  sudo apt-get install mysql-server libdbd-mysql-ruby
-</b></td></tr></table>
- 
-Enter in mysql:
-
-<table cellspacing="5" frame="border"><tr><td><b>
-  mysql -u root -p (pedirá la passwd de root que tenemos en la base de datos)
-</b></td></tr></table>
-
-To create the database for development (vish_development)
+##<a name="database">Database</a>
+You can use either MySQL or PostgreSQL to set up the database.  
+Just follow the instructions of the corresponding section: <a href="#database_mysql">Database with MySQL</a> or <a href="#database_postgresql">Database with PostgreSQL</a>.  
 
 
-<table cellspacing="5" frame="border"><tr><td><b>
-   create database vish_development;
-</b></td></tr></table>
+##<a name="database_mysql">Database with MySQL</a>
 
+First off, you should install mysql and the mysql ruby library.
+
+```bash
+sudo apt-get install mysql-server libdbd-mysql-ruby
+```  
+
+Enter in mysql:  
+```bash
+mysql -u root -p (pedirá la password de root que tenemos en la base de datos)
+```
+
+To create the database for development (vish_development) execute the following sentences in the mysql console:  
+
+```bash
+create database vish_development;
+```
+  
 If we do not use the root user we will have to give access rights for the user that will access the database. Replacing "user" by your user:
 
-
-<table cellspacing="5" frame="border"><tr><td><b>
-   <p> grant all privileges on vish_development.* </p>
-   <p> to "user"@"localhost" </p>
-   <p> identified by "" </p>
-   <p> with grant option; </p>
-</b></td></tr></table>
+```bash
+grant all privileges on vish_development.*
+to "user"@"localhost"
+identified by ""
+with grant option;
+```  
 
 Exit mysql
-
-<table cellspacing="5" frame="border"><tr><td><b>
-   quit;
-</b></td></tr></table>
+```bash
+quit;
+``` 
  
-Copy the file /config/database.yml.example to config/database.yml and edit it to fit our configuration,  
-database: vish_development and change to the user that we have configured (either root or your user).
+Copy the file **/config/database.yml.example** to config/database.yml.  
+
+```bash
+cp config/application_config.yml.example config/application_config.yml
+``` 
+
+The config/application_config.yml file will look like this:  
+
+```xml
+development:
+  adapter: mysql2
+  database: vish_development
+  encoding: utf8
+  username: root
+  password:
+  socket: /var/run/mysqld/mysqld.sock
+```   
+Now, edit the file to fit your configuration.  
+Check that the username corresponds to the user that you have configured (either root or your user) and enter the password (if any).  
 
 &nbsp;  
+
+##<a name="database_postgresql">Database with PostgreSQL</a>  
+TODO...
+
+&nbsp; 
 
 ##<a name="populate">Populate the database with random data</a>
 
