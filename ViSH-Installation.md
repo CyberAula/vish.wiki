@@ -10,7 +10,7 @@
          3. <a href="#database_migrations">Setting up</a>
      3. <a href="#set_up_vish">Set up the ViSH instance</a>
      4. <a href="#search_engine">Install the search engine</a>
-     5. <a href="#populate">Populate the database with random data</a>
+     5. <a href="#populate">Populate the database</a>
      6. <a href="#development_server">Start server</a>
 
 **********************************************************************
@@ -256,11 +256,23 @@ b) bundle exec rake ts:start (just start)
 &nbsp;  
 
 
-##<a name="populate">Populate the database with random data</a>
+##<a name="populate">Populate the database</a>
+  
+You must execute the following command in order to populate the database with essential data. 
+
+```bash
+bundle exec rake db:install
+```  
+
+After this, your local ViSH instance will be ready for development.  
+The database will be almost empty. It will only store two users: a 'demo' user and one administrator.  
+The crendentials for the demo user will be: email 'demo@vishub.org'  and password 'demonstration'.  
+The credentials for the admin user will be: email 'admin@vishub.org' and password 'demonstration'.  
+
+Optionally, you may populate the database with random data by executing the following command:  
 
 ```bash
  bundle exec rake db:populate
- bundle exec rake ts:rebuild
 ```  
 
 
@@ -278,6 +290,7 @@ rails s
 
 Check that it is working with a web browser (preferably Firefox or Chrome).  
 Open <a href="http://localhost:3000">http://localhost:3000</a>.  
+Remember that you can log in using the 'demo' user (email 'demo@vishub.org' and password 'demonstration').
   
 
 [[/images/ViSHFrontpage_min.png]]  
