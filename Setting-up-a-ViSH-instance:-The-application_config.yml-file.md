@@ -32,3 +32,41 @@ In the following table, all the possible settings are described:
 | advanced_search  | Configuration of the Advanced Search service. This key is only used when "ASearch" is included in the services key. |
 | advanced_search [instances] | Specify the ViSH instances to look for with the federated search. |
 
+
+&nbsp;  
+
+
+More settings related to specific services can be included in the **application_config.yml** file.  
+If these options are not indicated the ViSH application will operate without any troubles, but some services will not be available.  
+Some of this additional settings are described in this same page, while others are tackle in the page corresponding to the service to which they are related.  
+
+
+# ViSH Services
+
+ 1. <a href="#language_detection">Automatic Language Detection</a>
+ 2. <a href="#sound_cloud">Sound Cloud</a>
+ 3. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform">Learning Object Evaluation Platform</a>
+ 4. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Tracking-System">How to set up the Tracking System</a>
+
+**********************************************************************
+
+
+## <a name="language_detection">Automatic Language Detection</a>
+ViSH can automatically detect resources language if the user don't specifies it. To do that, ViSH uses the service provided by http://detectlanguage.com. To enable this service, add the following param to the application_config.yml file.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+| languageDetectionAPIKEY      | API Key from http://detectlanguage.com to allow automatic language detection.|
+
+
+&nbsp;  
+
+
+## <a name="sound_cloud">SoundCloud</a>
+Enable SoundCloud in the ViSH Editor authoring tool. This way, users will be able to search for resources in SoundCloud and add them to their interactive presentations (excursions). To enable this service, you should get an API key from https://developers.soundcloud.com and include the following param in the application_config.yml file.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+| soundCloudAPIKEY      | API Key from https://developers.soundcloud.com.|  
+
+
