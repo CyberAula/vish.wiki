@@ -98,7 +98,7 @@ sudo apt-get install mysql-server libdbd-mysql-ruby
 
 Enter in mysql:  
 ```bash
-mysql -u root -p (pedirá la password de root que tenemos en la base de datos)
+mysql -u root -p (it will ask for the root password of the database)
 ```
 
 To create the database for development (vish_development) execute the following sentences in the mysql console:  
@@ -281,4 +281,3 @@ Open <a href="http://localhost:3000">http://localhost:3000</a>.
   
 
 [[/images/ViSHFrontpage_min.png]]  
-
