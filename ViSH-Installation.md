@@ -5,8 +5,8 @@
  2. <a href="#development_install">Installation for development</a>
      1. <a href="#packages">Required packages</a>
      2. <a href="#database">Database</a>
-         1. <a href="#database_mysql">MySQL</a>
-         2. <a href="#database_postgresql">PostgreSQL</a>
+         1. <a href="#database_mysql">MySQL</a>  
+         2. <a href="#database_postgresql">PostgreSQL</a>  
      3. <a href="#populate">Populate the database with random data</a>
      4. <a href="#development_server">Development server</a>
 
@@ -135,10 +135,52 @@ Check that the username corresponds to the user that you have configured (either
 
 &nbsp;  
 
-##<a name="database_postgresql">Database with PostgreSQL</a>  
-TODO...
+##<a name="database_postgresql">Database with PostgreSQL</a>
+First off, you have to install postgreSQL:  
 
-&nbsp; 
+```bash
+sudo apt-get install postgresql postgresql-contrib
+```  
+
+After that, you should create the database:  
+```bash
+sudo -u postgres createdb vish_development
+``` 
+
+Then, you have to create a user in the postgreSQL console. To create a user 'postgres' with password 'password' execute the following commands:  
+```bash
+sudo -u postgres psql (to enter in the postgreSQL console)  
+CREATE USER postgres WITH PASSWORD password;
+``` 
+
+Now, execute the following command in the postgreSQL console to make your user superuser. This way, the 'postgres' user will have access rights to the databases.  
+```bash
+ALTER USER postgres WITH superuser;
+\q (exit from postgreSQL console)
+``` 
+
+Copy the file **/config/database.yml.example** to config/database.yml.  
+
+```bash
+cp config/application_config.yml.example config/application_config.yml
+``` 
+
+Comment the block preceded by the line '# MySQL setup (default)' and uncomment the block preceded by the line '# PostgreSQL setup'. The config/application_config.yml file should look like this:  
+
+```xml
+development:
+ adapter: postgresql
+ encoding: unicode
+ host: localhost
+ username: postgres
+ password: #{password}
+ database: vish_development
+ pool: 5
+```   
+Now, edit the file to fit your configuration.  
+Check that the username corresponds to the user that you have configured in the postgreSQL console and enter the password.  
+
+&nbsp;  
 
 ##<a name="populate">Populate the database with random data</a>
 
