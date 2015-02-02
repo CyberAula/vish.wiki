@@ -7,7 +7,7 @@
      2. <a href="#database">Database</a>
          1. <a href="#database_mysql">MySQL</a>
          2. <a href="#database_postgresql">PostgreSQL</a>
-         3. <a href="#database_migrations">Migrations</a>
+         3. <a href="#database_migrations">Setting up</a>
      3. <a href="#set_up_vish">Set up the ViSH instance</a>
      4. <a href="#search_engine">Install the search engine</a>
      5. <a href="#populate">Populate the database with random data</a>
@@ -76,15 +76,16 @@ Now enter in the folder VISH and execute the following commands:
 cd vish  
 gem install bundler  
 bundle install
-```  
-
-
+```   
+ 
+ 
 &nbsp;   
-
-
+  
+  
 ##<a name="database">Database</a>
 You can use either MySQL or PostgreSQL to set up the database.  
 Just follow the instructions of the corresponding section: <a href="#database_mysql">Database with MySQL</a> or <a href="#database_postgresql">Database with PostgreSQL</a>.  
+After that, remember to read the '<a href="#database_migrations">Set up the database</a>' section.  
 
 
 ##<a name="database_mysql">Database with MySQL</a>
@@ -139,8 +140,7 @@ development:
 ```   
 Now, edit the file to fit your configuration.  
 Check that the username corresponds to the user that you have configured (either root or your user) and enter the password (if any).  
-  
-  
+
 ##<a name="database_postgresql">Database with PostgreSQL</a>
 First off, you have to install postgreSQL:  
 
@@ -187,7 +187,7 @@ Now, edit the file to fit your configuration.
 Check that the username corresponds to the user that you have configured in the postgreSQL console and enter the password.  
 
 
-##<a name="database_migrations">Set up</a>
+##<a name="database_migrations">Set up the database</a>
 Load the database scheme and apply the database migrations executing the following commands:  
 
 ```bash
@@ -251,6 +251,9 @@ Finally, to initiate the search engine execute one of the followings commands:
 a) bundle exec rake ts:rebuild (stop, index and start)
 b) bundle exec rake ts:start (just start)
 ``` 
+
+
+&nbsp;  
 
 
 ##<a name="populate">Populate the database with random data</a>
