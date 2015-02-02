@@ -276,5 +276,9 @@ bundle exec rake ts:rebuild
 rails s
 ```  
 
-Check that it is working with a web browser (preferably Firefox or Chrome). Open <a href="http://localhost:3000">http://localhost:3000</a>.  
+Check that it is working with a web browser (preferably Firefox or Chrome).  
+Open <a href="http://localhost:3000">http://localhost:3000</a>.  
+  
+
+[[/images/ViSHFrontpage_min.png]]  
 
