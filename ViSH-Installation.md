@@ -5,10 +5,13 @@
  2. <a href="#development_install">Installation for development</a>
      1. <a href="#packages">Required packages</a>
      2. <a href="#database">Database</a>
-         1. <a href="#database_mysql">MySQL</a>  
-         2. <a href="#database_postgresql">PostgreSQL</a>  
-     3. <a href="#populate">Populate the database with random data</a>
-     4. <a href="#development_server">Development server</a>
+         1. <a href="#database_mysql">MySQL</a>
+         2. <a href="#database_postgresql">PostgreSQL</a>
+         3. <a href="#database_migrations">Migrations</a>
+     3. <a href="#set_up_vish">Set up the ViSH instance</a>
+     4. <a href="#search_engine">Install the search engine</a>
+     5. <a href="#populate">Populate the database with random data</a>
+     6. <a href="#development_server">Start server</a>
 
 **********************************************************************
 
@@ -75,6 +78,10 @@ gem install bundler
 bundle install
 ```  
 
+
+&nbsp;   
+
+
 ##<a name="database">Database</a>
 You can use either MySQL or PostgreSQL to set up the database.  
 Just follow the instructions of the corresponding section: <a href="#database_mysql">Database with MySQL</a> or <a href="#database_postgresql">Database with PostgreSQL</a>.  
@@ -116,10 +123,10 @@ quit;
 Copy the file **/config/database.yml.example** to config/database.yml.  
 
 ```bash
-cp config/application_config.yml.example config/application_config.yml
+cp config/database.yml.example config/database.yml
 ``` 
 
-The config/application_config.yml file will look like this:  
+The config/database.yml file will look like this:  
 
 ```xml
 development:
@@ -132,9 +139,8 @@ development:
 ```   
 Now, edit the file to fit your configuration.  
 Check that the username corresponds to the user that you have configured (either root or your user) and enter the password (if any).  
-
-&nbsp;  
-
+  
+  
 ##<a name="database_postgresql">Database with PostgreSQL</a>
 First off, you have to install postgreSQL:  
 
@@ -162,10 +168,10 @@ ALTER USER postgres WITH superuser;
 Copy the file **/config/database.yml.example** to config/database.yml.  
 
 ```bash
-cp config/application_config.yml.example config/application_config.yml
+cp config/database.yml.example config/database.yml
 ``` 
 
-Comment the block preceded by the line '# MySQL setup (default)' and uncomment the block preceded by the line '# PostgreSQL setup'. The config/application_config.yml file should look like this:  
+Comment the block preceded by the line '# MySQL setup (default)' and uncomment the block preceded by the line '# PostgreSQL setup'. The config/database.yml file should look like this:  
 
 ```xml
 development:
@@ -180,47 +186,92 @@ development:
 Now, edit the file to fit your configuration.  
 Check that the username corresponds to the user that you have configured in the postgreSQL console and enter the password.  
 
+
+##<a name="database_migrations">Set up</a>
+Load the database scheme and apply the database migrations executing the following commands:  
+
+```bash
+bundle exec rake db:schema:load
+bundle exec rake db:migrate
+```  
+
 &nbsp;  
+
+
+##<a name="set_up_vish">Set up the ViSH instance</a>
+To start the ViSH application you need to set up the ViSH instance.  
+First off, you must copy the file **/config/application_config.yml.example** to config/application_config.yml.  
+
+```bash
+cp config/application_config.yml.example config/application_config.yml
+``` 
+
+This file will look something like this:  
+
+```xml
+development:
+  domain: "localhost:3000"
+  test_domain: true
+  no_reply_mail: "no-reply@vishub.org"
+  main_mail: "virtual.science.hub@gmail.com"
+  models:
+    available: ["Excursion","Resource","Category","Event","Workshop"]
+    resources: ["Document","Webapp","Scormfile","Link","Embed", "Writing"]
+    home: ["Excursion"]
+    catalogue: ["Excursion"]
+  services: ["ARS","Catalogue","Competitions2013","ASearch", "MediaConversion"]
+  languages: ["en", "es", "de", "nl", "hu", "fr"]
+  register_policy: "REGISTER_ONLY"   #this can be 'REGISTER_ONLY', 'INVITATION_ONLY' or 'HYBRID'
+  advanced_search:
+    instances: ["http://vishub.org"]
+```  
+
+To set up a ViSH instance for development, this configuration should be enough and no changes should be needed.  
+If you are interested in the different options that can be specified in the application_config.yml file to customize and set up a ViSH instance, you can check the [Setting up a ViSH instance](https://github.com/ging/vish/wiki/Setting-up-a-ViSH-instance:-The-application_config.yml-file) section.  
+ 
+
+&nbsp;   
+
+
+##<a name="search_engine">Install the search engine</a>  
+ViSH uses [Sphinx](http://sphinxsearch.com/) as search engine. Before start the ViSH application, we need to install it.  
+
+```bash
+sudo apt-get install sphinxsearch
+``` 
+
+To set up the Sphinx configuration execute the following commands in the ViSH folder:  
+```bash
+bundle exec rake ts:index
+bundle exec rake ts:config
+``` 
+
+Finally, to initiate the search engine execute one of the followings commands:  
+```bash
+a) bundle exec rake ts:rebuild (stop, index and start)
+b) bundle exec rake ts:start (just start)
+``` 
+
 
 ##<a name="populate">Populate the database with random data</a>
 
-First of all, we load schemas for application database:
-<table cellspacing="5" frame="border"><tr><td><b>
-cp config/application_config.yml.example config/application_config.yml
-</b></td></tr><tr><td><b>
-cp config/database.yml.example config/database.yml
-</b></td></tr></table>
+```bash
+ bundle exec rake db:populate
+ bundle exec rake ts:rebuild
+```  
 
-Install search motor for Vish:
 
-<table cellspacing="5" frame="border"><tr><td><b>
-sudo apt-get install sphinxsearch
-</b></td></tr><tr><td><b>
-rake ts:index
-</b></td></tr><tr><td><b>
-rake ts:config
-</b></td></tr></table>
+&nbsp;  
 
-Populate the database with the following command:
-<table cellspacing="5" frame="border"><tr><td><b>
 
-rake db:schema:load  (the first time you install VISH)
-</b></td></tr><tr><td><b>
-  rake db:migrate 
+##<a name="development_server">Start local server for development</a>
 
-</b></td></tr><tr><td><b>
-   rake db:populate
-</b></td></tr><tr><td><b>
+Start the server executing:  
+
+```bash
 bundle exec rake ts:rebuild
-</b></td></tr></table>
+rails s
+```  
 
-##<a name="development_server">Server for development</a>
+Check that it is working with a web browser (preferably Firefox or Chrome). Open <a href="http://localhost:3000">http://localhost:3000</a>.  
 
-Start the server executing:
-<table cellspacing="5" frame="border"><tr><td><b>
-   rails server
-</b></td></tr><tr><td><b>
-rake ts:start
-</b></td></tr></table>
-
-Check that it is working with a browser (Firefox or Chrome) open <a href="http://localhost:3000">http://localhost:3000</a>. 
