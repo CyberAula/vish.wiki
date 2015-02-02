@@ -17,7 +17,7 @@ In the following table, all the possible settings are described:
 | code_path      | This var should be specified only if code_domain is set up. It indicates the path of the folder where the web applications should be stored in the server.   |
 | no_reply_mail      | The email address that will be displayed  on the mails sent by the server on which a response is not expected. |
 | main_mail      | The contact email address. Should be a valid email.  |
-| mail      | Configuration of the mail sender in ViSH. Allows to set up ActionMailer. Default mail[type] is "SMTP", but "SENDMAIL" is also accepted. The different settings are described in the [ActionMailer documentation](http://api.rubyonrails.org/classes/ActionMailer/Base.html).  |
+| mail      | Configuration of the mail sender in ViSH. Allows to set up ActionMailer. Default mail[type] is "SMTP", but "SENDMAIL" is also accepted. The different configuration options are described in the [ActionMailer documentation](http://api.rubyonrails.org/classes/ActionMailer/Base.html).  |
 | languages     | Available languages in the platform. Possible options: ["en", "es", "de", "nl", "hu", "fr"]. The default language is "en" (English). This language should be always included.  |
 | register_policy     | Possible values: "REGISTER ONLY", "INVITATION_ONLY" and "HYBRID". REGISTER ONLY: users can register freely in the ViSH platform, invitations are disabled. INVITATION_ONLY: users cannot freely register in the ViSH platform, they can only register by invitation. HYBRID: users can register freely in the platform and also they can invite other users. |
 | models     | Settings about the models (ViSH entities) that will be used in the application. Check each subkey for details.  |
