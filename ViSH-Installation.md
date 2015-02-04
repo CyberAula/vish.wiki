@@ -294,3 +294,9 @@ Remember that you can log in using the 'demo' user (email 'demo@vishub.org' and 
   
 
 [[/images/ViSHFrontpage_min.png]]  
+
+The above command will start a server with only one thread. If you want to start a ViSH server in development with several threads you can use the following command:  
+```bash
+bundle exec unicorn -p 3000 -c config/unicorn.rb
+```  
+By default this will start a server with 3 threads, but you can change the quantity through the _WEB_CONCURRENCY_ environment variable, or by modifying directly the config/unicorn.rb file.  
