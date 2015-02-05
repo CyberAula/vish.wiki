@@ -11,6 +11,7 @@ ViSH is an open source e-Learning platform developed in **Ruby on Rails** focuse
 * [[VISH Editor Installation]]
 * [How to set up the Search service](https://github.com/ging/vish/wiki/ViSH-Installation#search_engine)
 * [How to set up the Media Conversion service](https://github.com/ging/vish/wiki/Set-up-the-Media-Conversion-service)
+* [How to set up the Learning Object Evaluation Platform](https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform)
 * [ViSH Search API](https://github.com/ging/vish/wiki/Using-the-ViSH-Search-API)
 * [[Related projects]]
 * [[FAQ]]
