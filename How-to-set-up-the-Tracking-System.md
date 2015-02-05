@@ -18,7 +18,7 @@ For a external application to store data on the TS of a ViSH instance, both the 
     * User activity in the interactive presentations (tracked and sent by the external application ViSH Editor).
     * Data regarding the generation and acceptance of recommendations. 
     
-Developers are free to use the TS (using the [REST API](https://github.com/ging/vish/blob/master/app/controllers/tracking_system_entries_controller.rb) or directly from the Ruby on Rails through the [TrackingSystemEntry](https://github.com/ging/vish/blob/master/app/models/tracking_system_entry.rb) model) to track new data.  
+Developers are free to use the TS (using the [REST API](https://github.com/ging/vish/blob/master/app/controllers/tracking_system_entries_controller.rb) or directly from Ruby on Rails through the [TrackingSystemEntry](https://github.com/ging/vish/blob/master/app/models/tracking_system_entry.rb) model) to track new data.  
 
   
 # Analytics  
