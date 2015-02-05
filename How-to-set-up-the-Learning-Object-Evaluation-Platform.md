@@ -15,6 +15,7 @@ This section explains how to set up ViSH to use a LOEP platform in order to prov
 
 1. <a href="#loep_use">Use an already deployed LOEP instance</a>
 2. <a href="#loep_install">Set up a new LOEP instance</a>
+3. <a href="#sync">Synchronization</a>
 
 
 ## <a name="loep_use">Use an already deployed LOEP instance</a>
@@ -39,14 +40,41 @@ This section explains how to set up ViSH to use a LOEP platform in order to prov
   The auth_token should be the 'Authentication Token' copied on the step 4.  
   Repository name is an informative value to be stored in LOEP. You can choose the name you desired.  
 
-6. Restart the server
-```bash
-  rails s
-```
+6. Migrate existing resources to the LOEP platform
 
-  
+  If you have set up a LOEP platform for a ViSH application that had resources (that is, a non empty ViSH   instance), you need to register these resources. Otherwise, these resources will not be able to be   evaluated (an error message will be displayed if a user tries to do it).  
+  To register the resources of a ViSH application into a LOEP platform, execute the following command after configure the ViSH to use the desired LOEP instance:
+  ```bash
+  bundle exec rake loep:registerLOs
+  ```  
+
+7. Restart the server
+  ```bash
+  rails s
+  ```
 
 ## <a name="loep_install">Set up a new LOEP instance</a>
 
 To set up a new LOEP instance follow the installation instructions of the [LOEP wiki](https://github.com/agordillo/LOEP/wiki).  
 Once the new LOEP instance has been succesfully deployed, you should follow the the instructions of the <a href="#loep_use">Use an already deployed LOEP instance</a> section.  
+
+
+## <a name="sync">Synchronization</a>
+
+ViSH and LOEP servers need to be synchronized. This is done automatically as long as both servers are operative. However, if one server goes down additional steps may be needed to keep the synchronization.  
+The following commands should be helpful on this occasions:  
+
+```bash
+  bundle exec rake loep:registerLOs
+```  
+Register the new resources of the ViSH platform into the LOEP platform.  
+
+```bash
+  bundle exec rake loep:getAllMetrics
+```  
+Send the quality metrics from the LOEP platform to the ViSH platform.  
+
+
+
+
+
