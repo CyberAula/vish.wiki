@@ -39,3 +39,10 @@ rails s
 ``` 
 
 
+# ViSH and VISH Editor versions  
+
+For ViSH Editor to properly work on ViSH, is necessary to use compatible versions of ViSH and ViSH Editor, since the code of the server side is provided by the ViSH repository and the code of the client side is provided by the ViSH Editor repository.  
+
+The lastest versions (master branch) of https://github.com/ging/vish and https://github.com/ging/vish_editor should be compatible among them. Nevertheless, this version of the tool may not be stable and have some bug.  
+
+In this page https://github.com/ging/vish/releases are included the available releases of ViSH. In each release, the ViSH Editor version used is specified. The versions of the ViSH Editor repository are listed [here](https://github.com/ging/vish_editor/releases). Thereby, its always possible to find a compatible ViSH Editor version for a specific release of ViSH.
