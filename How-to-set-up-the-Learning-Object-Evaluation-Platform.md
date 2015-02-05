@@ -56,7 +56,7 @@ This section explains how to set up ViSH to use a LOEP platform in order to prov
 ## <a name="loep_install">Set up a new LOEP instance</a>
 
 To set up a new LOEP instance follow the installation instructions of the [LOEP wiki](https://github.com/agordillo/LOEP/wiki).  
-Once the new LOEP instance has been succesfully deployed, you should follow the the instructions of the <a href="#loep_use">Use an already deployed LOEP instance</a> section.  
+Once the new LOEP instance has been succesfully deployed, you should follow the instructions of the <a href="#loep_use">Use an already deployed LOEP instance</a> section.  
 
 
 ## <a name="sync">Synchronization</a>
