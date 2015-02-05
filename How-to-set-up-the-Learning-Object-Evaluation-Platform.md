@@ -1,3 +1,14 @@
+This section explains how to set up ViSH to use a Learning Object Evaluation Platform in order to provide evaluation, quality metrics and additional services.  
+
+1. <a href="#intro">Introduction</a>
+2. <a href="#loep_use">Use an already deployed LOEP instance</a>
+3. <a href="#loep_install">Set up a new LOEP instance</a>
+4. <a href="#sync">Synchronization</a>
+5. <a href="#settings">Additional Settings</a>
+
+
+## <a name="intro">Introduction</a>
+
 LOEP (Learning Object Evaluation Platform) is a web platform which aims to facilitate the evaluation of educational resources. It is also open source and the code is available [here](https://github.com/agordillo/LOEP).  
 
 * A LOEP instance can be used in a ViSH application to:
@@ -10,12 +21,6 @@ LOEP (Learning Object Evaluation Platform) is a web platform which aims to facil
     * Improve the original metrics used by ViSH to generate the views.
   * Generate automatic alerts for resources with low quality (customizable).
   * Resource filtering feature based on quality (customizable).
-
-This section explains how to set up ViSH to use a LOEP platform in order to provide evaluation and quality metric services.  
-
-1. <a href="#loep_use">Use an already deployed LOEP instance</a>
-2. <a href="#loep_install">Set up a new LOEP instance</a>
-3. <a href="#sync">Synchronization</a>
 
 
 ## <a name="loep_use">Use an already deployed LOEP instance</a>
@@ -75,6 +80,10 @@ Register the new resources of the ViSH platform into the LOEP platform.
 Send the quality metrics from the LOEP platform to the ViSH platform.  
 
 
+## <a name="settings">Additional Settings</a>
 
+Some additional settings can be specified in the application_config.yml file.
 
-
+| Key           | Description |
+|:-------------:|:-------------|
+| qualityThreshold[create_report]      | Allows to automatically generate reports when a resource is rated below the specified threshold. The report will appear on the admin panel together with the spam and error reports. This option is disabled by default. |
