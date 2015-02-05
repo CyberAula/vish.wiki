@@ -1,4 +1,4 @@
-# VISH Installation
+# ViSH Installation
 
  1. <a href="#requirements">Previous requirements </a>
      1. <a href="#sshkeys">Generate SSH keys for GitHub</a>
@@ -71,7 +71,7 @@ The following packages should be installed.
 sudo apt-get install ruby1.9.1-dev libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev
 ```
 
-Now enter in the folder VISH and execute the following commands:  
+Now enter in the folder ViSH and execute the following commands:  
 ```bash
 cd vish  
 gem install bundler  
