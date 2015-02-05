@@ -62,7 +62,7 @@ Once the new LOEP instance has been succesfully deployed, you should follow the 
 ## <a name="sync">Synchronization</a>
 
 ViSH and LOEP servers need to be synchronized. This is done automatically as long as both servers are operative. However, if one server goes down additional steps may be needed to keep the synchronization.  
-The following commands should be helpful on this occasions:  
+The following commands should be helpful on these occasions:  
 
 ```bash
   bundle exec rake loep:registerLOs
