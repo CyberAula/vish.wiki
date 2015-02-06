@@ -2,6 +2,7 @@ This section explains how to set up ViSH to provide the Media Conversion service
 
 1. <a href="#intro">Introduction</a>
 2. <a href="#installation">Installation</a>
+3. <a href="#enabling">Enabling</a>
 
 
 ## <a name="intro">Introduction</a>
@@ -77,3 +78,19 @@ Killed worker with PID 9246
 ```
 
 
+&nbsp;  
+
+
+## <a name="enabling">Enabling</a>
+
+After properly install all the requirements of the Media Conversion service, you should enable the service in the application_config.yml file.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+| services      | Be sure that the string 'MediaConversion' is included in this array. |
+
+
+Restart the server.
+```bash
+rails s
+```
