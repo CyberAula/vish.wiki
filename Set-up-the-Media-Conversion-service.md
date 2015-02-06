@@ -3,6 +3,7 @@ This section explains how to set up ViSH to provide the Media Conversion service
 1. <a href="#intro">Introduction</a>
 2. <a href="#installation">Installation</a>
 3. <a href="#enabling">Enabling</a>
+4. <a href="#ui">User Interface</a>
 
 
 ## <a name="intro">Introduction</a>
@@ -58,7 +59,9 @@ There is a task `rake workers:start`, which creates 3 workers for '*' queue. You
 
 For instance, to launch one worker execute the following command:  
 ```bash
-bundle exec rake workers:start COUNT=1 QUEUE=* 
+$ bundle exec rake workers:start COUNT=1 QUEUE=* 
+
+=== Launching 1 worker(s) on '*' queue(s) with PID 9246
 ```
 
 &nbsp;  
@@ -94,3 +97,16 @@ Restart the server.
 ```bash
 rails s
 ```
+
+
+&nbsp;  
+
+
+## <a name="ui">User Interface</a>
+
+If the Media Conversion service is enabled, you can access the resque user interface at 'http://{ViSH_domain}/resque'. In development this path usually is '[http://localhost:3000/resque](http://localhost:3000/resque)'.  
+Take into account that to access this view, **the user must be an administrator**.  
+
+
+
+
