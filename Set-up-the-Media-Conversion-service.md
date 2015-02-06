@@ -1,1 +1,59 @@
-Coming soon...
+This section explains how to set up ViSH to provide the Media Conversion service.  
+
+1. <a href="#intro">Introduction</a>
+2. <a href="#installation">Installation</a>
+
+
+## <a name="intro">Introduction</a>
+
+* ViSH has a **Media Conversion service** which allows to:
+  * Convert multimedia files (audio and video) to HTML5 compliant formats. This way, any multimedia file will be displayed directly on the web browser and in all devices.  
+  * Generate thumbnails for some resources (e.g. videos).
+
+Since the process to convert multimedia files to HTML5 compliant formats takes too long to keep the user waiting, ViSH perform this processing on the background. To do that, ViSH uses **Resque** for background document processing.  
+The conversion is done using [**ffmpeg**](http://www.ffmpeg.org/).  
+
+
+## <a name="installation">Installation</a>
+
+## Install redis in UNIX
+
+Resque uses the Redis server. It is available as a package for Ubuntu:
+
+```bash
+sudo apt-get install redis-server
+```
+
+**Resque** is a Ruby on Rails gem which is installed by default when doing `bundle update` since it's included in ViSH.
+
+## Install the last ffmpeg version
+
+You also need ffmpeg for video conversion. There is also an Ubuntu package available.  
+Since ffmpeg has been removed from the repositories of the latest Ubuntu versions, you should add one of the repositories offered by http://ffmpeg.org/download.html.  
+
+For instance, the following:  
+```bash
+sudo add-apt-repository 'deb http://ppa.launchpad.net/jon-severinsson/ffmpeg/ubuntu '"$(cat /etc/*-release | grep "DISTRIB_CODENAME=" | cut -d "=" -f2)"' main' && sudo apt-get update
+sudo add-apt-repository ppa:jon-severinsson/ffmpeg
+```
+
+Install ffmpeg:
+
+```bash
+sudo apt-get install ffmpeg
+```
+
+Check ffmpeg version:
+```bash
+ffmpeg -version
+ffmpeg version 1.2.6-7:1.2.6-1~trusty1 
+```
+
+## Run resque workers
+
+There is a task `rake workers:start`, which creates 3 workers for '*' queue. You can customize it by adding some params `rake workers:start COUNT=X QUEUE=Y` creating X workers for Y queue.  
+
+For instance, to launch one worker execute the following command:  
+```bash
+bundle exec rake workers:start COUNT=1 QUEUE=* 
+```
