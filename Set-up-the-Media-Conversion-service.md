@@ -10,17 +10,17 @@ This section explains how to set up ViSH to provide the Media Conversion service
 
 * ViSH has a **Media Conversion service** which allows to:
   * Convert multimedia files (audio and video) to HTML5 compliant formats. This way, any multimedia file will be displayed directly on the web browser and in all devices.  
-  * Generate thumbnails for some resources (e.g. videos).
+  * Generate thumbnails for some resources (e.g. videos).  
 
-Since the process to convert multimedia files to HTML5 compliant formats takes too long to keep the user waiting, ViSH perform this processing on the background. To do that, ViSH uses **Resque** for background document processing.  
-The conversion is done using [**ffmpeg**](http://www.ffmpeg.org/).  
+Since the process to convert multimedia files to HTML5 compliant formats takes too long to keep the user waiting, ViSH perform this processing on the background. To do that, ViSH uses [Resque](https://github.com/resque/resque) for background document processing.  
+The conversion is done using [ffmpeg](http://www.ffmpeg.org/).  
 
 
 ## <a name="installation">Installation</a>
 
 ## Install redis in UNIX
 
-Resque uses the Redis server. It is available as a package for Ubuntu:
+Resque uses the [Redis](http://redis.io/) server. It is available as a package for Ubuntu:
 
 ```bash
 sudo apt-get install redis-server
@@ -30,7 +30,7 @@ sudo apt-get install redis-server
 
 ## Install the last ffmpeg version
 
-You also need ffmpeg for video conversion. There is also an Ubuntu package available.  
+You also need ffmpeg for multimedia conversion. There is also an Ubuntu package available.  
 Since ffmpeg has been removed from the repositories of the latest Ubuntu versions, you should add one of the repositories offered by http://ffmpeg.org/download.html.  
 
 For instance, the following:  
