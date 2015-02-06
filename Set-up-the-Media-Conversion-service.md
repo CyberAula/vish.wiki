@@ -107,6 +107,8 @@ rails s
 If the Media Conversion service is enabled, you can access the resque user interface at 'http://{ViSH_domain}/resque'. In development this path usually is '[http://localhost:3000/resque](http://localhost:3000/resque)'.  
 Take into account that to access this view, **the user must be an administrator**.  
 
+[[/images/resque_ui.png]]  
+
 
 
 
