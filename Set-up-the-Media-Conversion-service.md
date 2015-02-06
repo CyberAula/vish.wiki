@@ -119,6 +119,13 @@ export RAILS_ENV="development"
 sudo -E god -c config/resque.god -D
 ```
 
+To check if god is already running:  
+```bash
+$ ps -ef | grep resque.god
+
+sudo -E god -c config/resque.god -D
+```
+
 
 &nbsp;  
 
@@ -147,4 +154,3 @@ If the Media Conversion service is enabled, you can access the resque user inter
 Take into account that to access this view, **the user must be an administrator**.  
 
 [[/images/resque_ui.png]]  
-
