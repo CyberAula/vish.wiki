@@ -45,11 +45,13 @@ sudo apt-get install ffmpeg
 
 Check ffmpeg version:
 ```bash
-ffmpeg -version
+$ ffmpeg -version
 ffmpeg version 1.2.6-7:1.2.6-1~trusty1 
 ```
 
 ## Run resque workers
+
+A worker is a process that perform background jobs such as video or audio conversion. You can find detailed information on the page of the [Resque gem](https://github.com/resque/resque).  
 
 There is a task `rake workers:start`, which creates 3 workers for '*' queue. You can customize it by adding some params `rake workers:start COUNT=X QUEUE=Y` creating X workers for Y queue.  
 
@@ -57,3 +59,21 @@ For instance, to launch one worker execute the following command:
 ```bash
 bundle exec rake workers:start COUNT=1 QUEUE=* 
 ```
+
+&nbsp;  
+You can see the workers' processes through the following command:
+```bash
+$ ps -ef | grep resque
+
+resque-1.23.1: Waiting for *
+```
+
+&nbsp;  
+To stop all the active workers use this command:
+```bash
+$ bundle exec rake workers:killall
+
+Killed worker with PID 9246
+```
+
+
