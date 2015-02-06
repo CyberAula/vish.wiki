@@ -2,6 +2,10 @@ This section explains how to set up ViSH to provide the Media Conversion service
 
 1. <a href="#intro">Introduction</a>
 2. <a href="#installation">Installation</a>
+  1. <a href="#redis">Redis</a>
+  2. <a href="#ffmpeg">FFmpeg</a>
+  3. <a href="#workers">Resque</a>
+  4. <a href="#god">God</a>
 3. <a href="#enabling">Enabling</a>
 4. <a href="#ui">User Interface</a>
 
@@ -18,7 +22,7 @@ The conversion is done using [ffmpeg](http://www.ffmpeg.org/).
 
 ## <a name="installation">Installation</a>
 
-## Install redis in UNIX
+## <a name="redis">Install redis in UNIX</a>
 
 Resque uses the [Redis](http://redis.io/) server. It is available as a package for Ubuntu:
 
@@ -26,9 +30,7 @@ Resque uses the [Redis](http://redis.io/) server. It is available as a package f
 sudo apt-get install redis-server
 ```
 
-**Resque** is a Ruby on Rails gem which is installed by default when doing `bundle update` since it's included in ViSH.
-
-## Install the last ffmpeg version
+## <a name="ffmpeg">Install the last ffmpeg version</a>
 
 You also need ffmpeg for multimedia conversion. There is also an Ubuntu package available.  
 Since ffmpeg has been removed from the repositories of the latest Ubuntu versions, you should add one of the repositories offered by http://ffmpeg.org/download.html.  
@@ -51,7 +53,9 @@ $ ffmpeg -version
 ffmpeg version 1.2.6-7:1.2.6-1~trusty1 
 ```
 
-## Run resque workers
+## <a name="workers">Resque</a>
+
+**Resque** is a Ruby on Rails gem which is installed by default when doing `bundle update` since it's included in ViSH.  
 
 A worker is a process that perform background jobs such as video or audio conversion. You can find detailed information on the page of the [Resque gem](https://github.com/resque/resque).  
 
@@ -84,6 +88,41 @@ Killed worker with PID 9246
 &nbsp;  
 
 
+## <a name="god">Install God</a>
+
+[God](http://godrb.com/) is a monitoring framework written in Ruby, which is used in ViSH to monitorize, control and keep running the processes of the resque workers. It will restart the workers when any of them goes down, and it will control the amount of memory and resources used by the workers.  
+
+To install god:  
+```bash
+sudo gem install god
+```
+
+To start the monitoring of the ViSH workers using god:
+```bash
+sudo god -c {vish_folder}/config/resque.god
+```
+
+This script must be execute with sudo. The log is stored in '_/tmp/god.log_'.  
+
+
+Besides, you can see the traces of the command with the -D option:
+```bash
+sudo god -c {vish_folder}/config/resque.god -D
+```
+
+The root folder of the ViSH application and the environment should be provided as environment variables. If not, the "/u/apps/vish/current" and "production" values respectively are taken by default.  
+In development you can start god with your current user in the following way:  
+
+```bash
+export RAILS_ROOT="_#{your_folder}_"
+export RAILS_ENV="development"
+sudo -E god -c config/resque.god -D
+```
+
+
+&nbsp;  
+
+
 ## <a name="enabling">Enabling</a>
 
 After properly install all the requirements of the Media Conversion service, you should enable the service in the application_config.yml file.  
@@ -108,7 +147,4 @@ If the Media Conversion service is enabled, you can access the resque user inter
 Take into account that to access this view, **the user must be an administrator**.  
 
 [[/images/resque_ui.png]]  
-
-
-
 
