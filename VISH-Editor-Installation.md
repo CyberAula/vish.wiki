@@ -47,6 +47,8 @@ To start working with the new ViSH Editor version, you just have to start the Vi
 rails s
 ``` 
 
+If you modify the ViSH Editor source code, you will need to execute the ```bundle exec rake vish_editor:build``` command each time to apply the changes in ViSH.  
+
 
 # <a name="versions">ViSH and ViSH Editor versions</a>
 
