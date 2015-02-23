@@ -11,6 +11,7 @@ In the following table, all the possible settings are described:
 
 | Key           | Description |
 |:-------------:|:-------------|
+| name      | The name of the ViSH instance. The default value is 'ViSH'. |
 | domain      | The domain of the ViSH application. It's used to build absolute paths. Example of possible values: localhost:3000, vishub.org, etc. |
 | test_domain      | This value can be 'true' or 'false'. If true the ViSH application is considered to be for development purposes. Among other things, this value prevents the application to send mails to the users. For local or testing applications, it's strongly recommended to set this param to true.  |
 | code_domain | If this var is specified, ViSH will provide the web applications uploaded by the users (Webapps, SCORM Packages, etc.) from the specified domain. This is done due to security reasons. If this var is not specified, web applications will be treated as the rest of resources. If the code_domain is set up, the 'code_path' option should be also specified. To configure ViSH to provide web applications from a different domain, additional configuration steps should be performed. [This guide](https://github.com/ging/vish/wiki/How-to-set-up-a-different-domain-for-web-applications) describes the process. |
