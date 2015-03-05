@@ -66,6 +66,50 @@ Configure the Uservoice tool (http://www.uservoice.com) to get feedback from the
 
 
 &nbsp;  
+
+## <a name="ganalytics">Google Analytics</a>
+Activate Google Analytics on the ViSH instance.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+|ganalytics[trackingID]      | Google Analytics Tracking Identifier. You should get this id from http://www.google.es/intl/es/analytics. |
+
+
+&nbsp;  
+
+## <a name="facebook">Facebook</a>
+Enable sharing via Facebook.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+|facebook[appID]      | Facebook application identifier. You should register you application at http://facebook.com. |
+
+
+&nbsp;  
+
+
+## <a name="twitter">Twitter</a>
+Enable sharing via Twitter.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+|twitter[enabled]      | This value should be _true_ for enabling sharing via Twitter. |
+
+
+&nbsp;  
+
+
+## <a name="gplus">Google Plus</a>
+Enable sharing via Google Plus.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+|gplus[enabled]      | This value should be _true_ for enabling sharing via Google Plus. |
+
+
+&nbsp;  
+
+
 ## <a name="language_detection">Automatic Language Detection</a>
 ViSH can automatically detect resources language if the user don't specifies it. To do that, ViSH uses the service provided by http://detectlanguage.com. To enable this service, add the following param to the application_config.yml file.  
 
@@ -83,4 +127,3 @@ Enable SoundCloud in the ViSH Editor authoring tool. This way, users will be abl
 | Key           | Description |
 |:-------------:|:-------------|
 | soundCloudAPIKEY      | API Key from https://developers.soundcloud.com.|  
-
