@@ -45,14 +45,27 @@ Some of this additional settings are described in this same page, while others a
 
 # ViSH Services
 
- 1. <a href="#language_detection">Automatic Language Detection</a>
- 2. <a href="#sound_cloud">Sound Cloud</a>
- 3. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform">Learning Object Evaluation Platform</a>
- 4. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Tracking-System">How to set up the Tracking System</a>
+ 1. <a href="#uservoice">Uservoice</a>
+ 2. <a href="#ganalytics">Google Analytics</a>
+ 3. <a href="#facebook">Facebook</a>
+ 4. <a href="#twitter">Twitter</a>
+ 5. <a href="#gplus">Google Plus</a>
+ 6. <a href="#language_detection">Automatic Language Detection</a>
+ 7. <a href="#sound_cloud">Sound Cloud</a>
+ 8. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform">Learning Object Evaluation Platform</a>
+ 9. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Tracking-System">How to set up the Tracking System</a>
 
 **********************************************************************
 
+## <a name="uservoice">Uservoice</a>
+Configure the Uservoice tool (http://www.uservoice.com) to get feedback from the end users.  
 
+| Key           | Description |
+|:-------------:|:-------------|
+| uservoice[scriptURL]      | The URL of the uservoice javascript file. To obtain this URL you must create an account at http://www.uservoice.com. This URL should be like this _"//widget.uservoice.com/uservoiceKey.js"_.|
+
+
+&nbsp;  
 ## <a name="language_detection">Automatic Language Detection</a>
 ViSH can automatically detect resources language if the user don't specifies it. To do that, ViSH uses the service provided by http://detectlanguage.com. To enable this service, add the following param to the application_config.yml file.  
 
@@ -70,5 +83,4 @@ Enable SoundCloud in the ViSH Editor authoring tool. This way, users will be abl
 | Key           | Description |
 |:-------------:|:-------------|
 | soundCloudAPIKEY      | API Key from https://developers.soundcloud.com.|  
-
 
