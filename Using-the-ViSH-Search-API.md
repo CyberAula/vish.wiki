@@ -110,7 +110,7 @@ The data available for each type of entity are different. However, some fields a
 | _id_ | The global identifier of the entity. The attached example identifies the _Excursion_ with local id _560_ of the ViSH instance or node _vishub.org_ . | _Excursion:560@<br>vishub.org_ | All entities |
 | _type_ | The type of entity.  | _Excursion_ | All entities |
 | _created_at_ | Date of creation.  | _24-11-2013_ | All entities |
-| _title_ | The title of the entity (the name for users).  | _The Higgs Particle_ | - | All entities |
+| _title_ | The title of the entity (the name for users).  | _The Higgs Particle_ | All entities |
 | _description_ | A description of the entity.  | _A brief history of Higgs particle discovery through ideas and experiments_ | All entities |
 | _tags_ | A list of keywords or tags of the entity. Some tags are used to catalog the resources. See the [ViSH catalogue](http://vishub.org/catalogue) for more info. | _["Physics", "Higgs", "CERN", "LHC"]_ | All entities |
 | _url_ | Absolute URL to access the entity in the ViSH instance.  | _http://vishub.org/<br>excursions/560_ | All entities |
@@ -119,7 +119,7 @@ The data available for each type of entity are different. However, some fields a
 | _author_ | The author or owner name of the entity.  | _Margarett Klocko_ | All entities but User |
 | _author<br>_profile_url_ | The profile URL in the ViSH instance of the author of the entity.  | _http://vishub.org/<br>users/margarett-klocko_ | All entities but User |
 | _language_ | Language of the entity. It should be a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | _en_ | Any entity (resource, user, ...) with a specified language. |
-| _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/<br>pictures/2731.jpeg_ | Excursions and Users at this time. Resources in the future. |
+| _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/<br>pictures/2731.jpeg_ | Resources and Users. |
 | _visit_count_ | The number of visits.  | _1891_ | All entities but User |
 | _like_count_ | The number of likes/favorites given by the users in the ViSH instance.  | _126_ | All entities but User |
 | _download_count_ | The number of downloads of the resource.  | _2_ | All downloadable resources |
@@ -132,6 +132,7 @@ The data available for each type of entity are different. However, some fields a
 | _streaming_ | Boolean that indicates if the Event provides a streaming. | _true_ | Event |
 | _embed_ | Embed tag to insert the streaming of an event. | _\<embed\><br>...<br>\</embed\>_ | Events with streaming |
 | _sources_ | Additional sources for multimedia resources. Include the conversions to HTML5 formats performed by the ViSH instance. | _[{"type":"video/webm", "src":"http://vishub.org<br>/videos/86.webm"} , {"type":"video/mp4", "src":"http://vishub.org/<br>videos/86.mp4"}]_ | Video and Audio |
+| _age_range_ | The target age range of a resource. | _15-17_ | All resources |
 
 
 &nbsp;   
