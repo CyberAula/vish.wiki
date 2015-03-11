@@ -56,7 +56,9 @@ The root URL of the ViSH Search API is **/apis/search**. So, for the ViSH instan
 | _endDate_ | Search only for entities created before _endDate_.  | _-_ | _2-5-2014_ |
 | _language_ | Search resources by language. The param _language_ represents a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | _-_ | _en_ |
 | _qualityThreshold_ | Search resources rated higher than _qualityThreshold_ in a 0-10 scale. Non-evaluated resources have a preliminary quality score value of 5.  | _-_ | _7_ |
-
+| _tags_ | Search resources tagged with these specific tags or keywords.  | _-_ | _HTML,javascript_ |
+| _age_min_ | Search resources targeted for age ranges in which the higher age limit is higher than _age_min_.  | _-_ | _14_ |
+| _age_max_ | Search resources targeted for age ranges in which the lower age limit is lower than _age_max_. This filter can be combined with  _age_min_. If both filters are included, ViSH will search for resources whose age range overlaps with the [_age_min_,_age_max_] range.  | _-_ | _18_ |
 
 &nbsp;   
 
