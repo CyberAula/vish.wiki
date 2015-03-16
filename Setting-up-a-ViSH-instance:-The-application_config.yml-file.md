@@ -33,6 +33,9 @@ In the following table, all the possible settings are described:
 | services ["MediaConversion"] | The MediaConversion service allows to automatically convert multimedia files (audio and videos) to HTML5 compliant formats. This way, any multimedia file will be displayed directly on the web browser and in all devices. To use this service some additional installation steps are needed. [This tutorial](https://github.com/ging/vish/wiki/Set-up-the-Media-Conversion-service) explains how to set up the service. |
 | advanced_search  | Configuration of the Advanced Search service. This key is only used when "ASearch" is included in the services key. |
 | advanced_search [instances] | Specify the ViSH instances to look for with the federated search. |
+| catalogue  | Configuration of the Catalogue service. This key is only used when "Catalogue" is included in the services key. |
+| catalogue [mode] | Specify the criteria used by ViSH to include the resources in the catalogue. There are two possible values for this param: a) _matchtag_, that will include in the catalogue all the resources tagged with a catalogue tag, and b) _matchany_, that will include in the catalogue all the resources found when searching by the catalogue tags. |
+| catalogue [qualityThreshold] | Allows to specify the minimum quality that a resource should have to be included in the Catalogue. This value should be in a 0-10 scale. |
 
 
 &nbsp;  
