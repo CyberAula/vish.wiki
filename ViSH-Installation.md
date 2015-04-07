@@ -80,7 +80,40 @@ bundle install
  
  
 &nbsp;   
-  
+
+##<a name="set_up_vish">Set up the ViSH instance</a>
+To start the ViSH application you need to set up the ViSH instance.  
+First off, you must copy the file **/config/application_config.yml.example** to config/application_config.yml.  
+
+```bash
+cp config/application_config.yml.example config/application_config.yml
+``` 
+
+This file will look something like this:  
+
+```xml
+development:
+  domain: "localhost:3000"
+  test_domain: true
+  no_reply_mail: "no-reply@vishub.org"
+  main_mail: "virtual.science.hub@gmail.com"
+  models:
+    available: ["Excursion","Resource","Category","Event","Workshop"]
+    resources: ["Document","Webapp","Scormfile","Link","Embed", "Writing"]
+    home: ["Excursion"]
+    catalogue: ["Excursion"]
+  services: ["ARS","Catalogue","Competitions2013","ASearch", "MediaConversion"]
+  languages: ["en", "es", "de", "nl", "hu", "fr"]
+  register_policy: "REGISTER_ONLY"   #this can be 'REGISTER_ONLY', 'INVITATION_ONLY' or 'HYBRID'
+  advanced_search:
+    instances: ["http://vishub.org"]
+```  
+
+To set up a ViSH instance for development, this configuration should be enough and no changes should be needed.  
+If you are interested in the different options that can be specified in the application_config.yml file to customize and set up a ViSH instance, you can check the [Setting up a ViSH instance](https://github.com/ging/vish/wiki/Setting-up-a-ViSH-instance:-The-application_config.yml-file) section.  
+ 
+
+&nbsp;   
   
 ##<a name="database">Database</a>
 You can use either MySQL or PostgreSQL to set up the database.  
@@ -198,39 +231,7 @@ bundle exec rake db:migrate
 &nbsp;  
 
 
-##<a name="set_up_vish">Set up the ViSH instance</a>
-To start the ViSH application you need to set up the ViSH instance.  
-First off, you must copy the file **/config/application_config.yml.example** to config/application_config.yml.  
 
-```bash
-cp config/application_config.yml.example config/application_config.yml
-``` 
-
-This file will look something like this:  
-
-```xml
-development:
-  domain: "localhost:3000"
-  test_domain: true
-  no_reply_mail: "no-reply@vishub.org"
-  main_mail: "virtual.science.hub@gmail.com"
-  models:
-    available: ["Excursion","Resource","Category","Event","Workshop"]
-    resources: ["Document","Webapp","Scormfile","Link","Embed", "Writing"]
-    home: ["Excursion"]
-    catalogue: ["Excursion"]
-  services: ["ARS","Catalogue","Competitions2013","ASearch", "MediaConversion"]
-  languages: ["en", "es", "de", "nl", "hu", "fr"]
-  register_policy: "REGISTER_ONLY"   #this can be 'REGISTER_ONLY', 'INVITATION_ONLY' or 'HYBRID'
-  advanced_search:
-    instances: ["http://vishub.org"]
-```  
-
-To set up a ViSH instance for development, this configuration should be enough and no changes should be needed.  
-If you are interested in the different options that can be specified in the application_config.yml file to customize and set up a ViSH instance, you can check the [Setting up a ViSH instance](https://github.com/ging/vish/wiki/Setting-up-a-ViSH-instance:-The-application_config.yml-file) section.  
- 
-
-&nbsp;   
 
 
 ##<a name="search_engine">Install the search engine</a>  
