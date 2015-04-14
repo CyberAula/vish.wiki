@@ -189,12 +189,12 @@ sudo -u postgres createdb vish_development
 Then, you have to create a user in the postgreSQL console. To create a user 'postgres' with password 'password' execute the following commands:  
 ```bash
 sudo -u postgres psql (to enter in the postgreSQL console)  
-CREATE USER postgres WITH PASSWORD password;
+CREATE ROLE vish_development WITH CREATEDB LOGIN PASSWORD 'yourpassword';
 ``` 
 
 Now, execute the following command in the postgreSQL console to make your user superuser. This way, the 'postgres' user will have access rights to the databases.  
 ```bash
-ALTER USER postgres WITH superuser;
+ALTER USER vish_development WITH superuser;
 \q (exit from postgreSQL console)
 ``` 
 
