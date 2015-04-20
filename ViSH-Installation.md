@@ -211,8 +211,8 @@ development:
  adapter: postgresql
  encoding: unicode
  host: localhost
- username: postgres
- password: #{password}
+ username: vish_development
+ password: yourpassword
  database: vish_development
  pool: 5
 ```   
