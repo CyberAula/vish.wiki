@@ -181,23 +181,24 @@ First off, you have to install postgreSQL:
 sudo apt-get install postgresql postgresql-contrib
 ```  
 
-After that, you should create the database:  
-```bash
-sudo -u postgres createdb vish_development
-``` 
-
 Then, you have to create a user in the postgreSQL console. To create a user 'postgres' with password 'password' execute the following commands:  
 ```bash
 sudo -u postgres psql (to enter in the postgreSQL console)  
-CREATE ROLE vish_development WITH CREATEDB LOGIN PASSWORD 'yourpassword';
+CREATE ROLE vish_dev WITH CREATEDB LOGIN PASSWORD 'yourpassword';
 ``` 
 
-Now, execute the following command in the postgreSQL console to make your user superuser. This way, the 'postgres' user will have access rights to the databases.  
+Now, execute the following command in the postgreSQL console to make your user superuser. This way, the 'vish_dev' user will have access rights to the databases. 
 ```bash
 ALTER USER vish_development WITH superuser;
-\q (exit from postgreSQL console)
 ``` 
 
+Afterwards, we create the databases needed.
+```bash
+CREATE DATABASE vish_development OWNER vish_dev;
+CREATE DATABASE vish_test OWNER vish_dev;
+CREATE DATABASE vish_production OWNER vish_dev;
+\q (exit from postgreSQL console)
+``` 
 Copy the file **/config/database.yml.example** to config/database.yml.  
 
 ```bash
@@ -211,7 +212,7 @@ development:
  adapter: postgresql
  encoding: unicode
  host: localhost
- username: vish_development
+ username: vish_dev
  password: yourpassword
  database: vish_development
  pool: 5
