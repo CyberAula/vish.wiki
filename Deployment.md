@@ -208,11 +208,11 @@ Now we'll customize the deployment environment based on our development file in 
 After that, we'll download the latest master vish branch by executing:
 ```bash
 bundle exec cap deploy DEPLOY={environment}
-
+```
 ### <a name="notifications">Exception Notification Config</a>
 Next, to customize the administrator notifications in case of exceptions, we'll edit the file /u/apps/vish/shared/exception_notification.rb, inserting or modifying the following content as needed:
 
-```ruby
+```bash
 Vish::Application.config.middleware.use ExceptionNotifier,
     :email_prefix => "[ViSH] ",
     :sender_address => %{"Error Notifier" <{sender_mail_account@vishub.org}>},
