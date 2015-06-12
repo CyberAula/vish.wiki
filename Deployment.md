@@ -4,6 +4,7 @@
     1. <a href="#root">Gaining root access</a>
     2. <a href="#updating">Updating your system</a>
     3. <a href="#locale">Setting the default locale</a>
+
 2. <a href="#dev">Installing the development environment</a>
     1. <a href="#base">Installing base packages</a>
     2. <a href="#deps">Installing dependencies</a>
@@ -11,6 +12,7 @@
     4. <a href="#sphinx">Installing Sphinx</a>
     5. <a href="#postfix">Installing postfix and removing sendmail</a>
     6. <a href="#postgres">Installing postgres</a>
+
 3. <a href="#vish">Installing Vish</a>
     1. <a href="#folder">Creating the folder structure</a>
     2. <a href="#database">Configuring database access</a>
@@ -24,13 +26,14 @@
         7. <a href="#apacheaccess">Allowing Apache access</a>
         8. <a href="#apachemods">Enabling Apache mods</a>
         9. <a href="#sendfile">Installing x-sendfile apache mod</a>
-        10.<a href="#resque">Installing resque and workers</a>
-4.  <a href="#startup">Startup Scripts</a>
-        1. <a href="#startupvish">Startup For Vish</a>
-        2. <a href="#startupsphinx">Startup For Sphinx</a>
-        3. <a href="#dblog">Database and log Deployment</a>
-        4. <a href="#cron">Cron Task</a>
-        5. <a href="#symlink">Convenience Symlink</a>
+        10. <a href="#resque">Installing resque and workers</a>
+
+4. <a href="#startup">Startup Scripts</a>
+    1. <a href="#startupvish">Startup For Vish</a>
+    2. <a href="#startupsphinx">Startup For Sphinx</a>
+    3. <a href="#dblog">Database and log Deployment</a>
+    4. <a href="#cron">Cron Task</a>
+    5. <a href="#symlink">Convenience Symlink</a>
         
 ## <a name="requirements">Prerequisites</a>
 * A computer with:
