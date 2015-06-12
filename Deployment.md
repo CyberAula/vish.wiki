@@ -3,7 +3,7 @@
 1. <a href="#requirements">Prerequisites</a>
     1. <a href="#root">Gaining root access</a>
     2. <a href="#updating">Updating your system</a>
-    3. <a href="#locale">Setting the default locale/a>
+    3. <a href="#locale">Setting the default locale</a>
 2. <a href="#dev">Installing the development environment</a>
     1. <a href="#base">Installing base packages</a>
     2. <a href="#deps">Installing dependencies</a>
