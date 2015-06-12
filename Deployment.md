@@ -39,6 +39,7 @@
 * A computer with:
   * **Ubuntu 14.04** (also works with Ubuntu 12.04)
   * Internet connection
+
 ### <a name="root">Gaining root access</a>
 We will begin by ensuring our default user, from now on {username}, has root permission by adding her to the sudoers list:
 ```bash
@@ -73,7 +74,9 @@ Please follow the next instructions to install said environment:
 ###<a name="deps">Installing dependencies</a>
 The following packages are needed dependencies for our environment, and can be installed by executing:
 ```bash
-sudo apt-get install git-core libxml2-dev nodejs libxslt1-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev make apache2-threaded-dev apache2-mpm-worker libcurl4-openssl-dev
+sudo apt-get install git-core libxml2-dev nodejs libxslt1-dev libmagickcore-dev libmagickwand-dev\
+libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev make apache2-threaded-dev apache2-mpm-worker\
+libcurl4-openssl-dev
 ```
 ###<a name="ruby">Installing ruby</a>
 First, we'll import the ruby repo gpg key:
@@ -95,7 +98,7 @@ sudo apt-get install sphinxsearch
 ```
 
 ###<a name="postfix">Installing postfix and removing sendmail</a>
-Vish will use the postfix mail agent, so we'll disable the default sendmail install:
+Vish will use the postfix mail agent, so we'll start by installing it:
 ```bash
 sudo apt-get install postfix
 ```
