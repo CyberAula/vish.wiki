@@ -158,7 +158,7 @@ mkdir /u/apps/vish/shared/documents
 We will create the database file in /u/apps/vish/shared/database.yml , which will include the settings for accessing the postgre database previously configured.
 
 ```yaml
-  production:
+production:
   adapter: postgresql
   database: vish_production
   encoding: utf8
