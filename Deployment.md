@@ -3,18 +3,35 @@
 1. <a href="#requirements">Prerequisites</a>
     1. <a href="#root">Gaining root access</a>
     2. <a href="#updating">Updating your system</a>
-    3. <a href="#locale">Setting the default locale</a>
+    3. <a href="#locale">Setting the default locale/a>
 2. <a href="#dev">Installing the development environment</a>
-2. <a href="#base">Installing base packages</a>
-    1. <a href="#deps">Installing dependencies</a>
-    2. <a href="#ruby">Installing ruby</a>
-    3. <a href="#sphinx">Installing Sphinx</a>
-    4. <a href="#postfix">Installing postfix and removing sendmail</a>
-    5. <a href="#postgres">Installing postgres</a>
+    1. <a href="#base">Installing base packages</a>
+    2. <a href="#deps">Installing dependencies</a>
+    3. <a href="#ruby">Installing ruby</a>
+    4. <a href="#sphinx">Installing Sphinx</a>
+    5. <a href="#postfix">Installing postfix and removing sendmail</a>
+    6. <a href="#postgres">Installing postgres</a>
 3. <a href="#vish">Installing Vish</a>
     1. <a href="#folder">Creating the folder structure</a>
     2. <a href="#database">Configuring database access</a>
-    
+    3. <a href="#settings">Configuring vish settings</a>
+        1. <a href="#application">Application Config</a>
+        2. <a href="#depenv">Deployment Environment Config</a>
+        3. <a href="#notifications">Exception Notification Config</a>
+        4. <a href="#passenger">Passenger Install</a>
+        5. <a href="#apache">Apache Config</a>
+        6. <a href="#document">Creating Document Folder Structure</a>
+        7. <a href="#apacheaccess">Allowing Apache access</a>
+        8. <a href="#apachemods">Enabling Apache mods</a>
+        9. <a href="#sendfile">Installing x-sendfile apache mod</a>
+        10.<a href="#resque">Installing resque and workers</a>
+4.  <a href="#startup">Startup Scripts</a>
+        1. <a href="#startupvish">Startup For Vish</a>
+        2. <a href="#startupsphinx">Startup For Sphinx</a>
+        3. <a href="#dblog">Database and log Deployment</a>
+        4. <a href="#cron">Cron Task</a>
+        5. <a href="#symlink">Convenience Symlink</a>
+        
 ## <a name="requirements">Prerequisites</a>
 * A computer with:
   * **Ubuntu 14.04** (also works with Ubuntu 12.04)
@@ -189,7 +206,7 @@ bundle exec cap deploy DEPLOY={environment}
 ### <a name="notifications">Exception Notification Config</a>
 Next, to customize the administrator notifications in case of exceptions, we'll edit the file /u/apps/vish/shared/exception_notification.rb, inserting or modifying the following content as needed:
 
-```
+```ruby
 Vish::Application.config.middleware.use ExceptionNotifier,
     :email_prefix => "[ViSH] ",
     :sender_address => %{"Error Notifier" <{sender_mail_account@vishub.org}>},
