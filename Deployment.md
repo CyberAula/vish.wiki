@@ -12,21 +12,22 @@
     4. <a href="#sphinx">Installing Sphinx</a>
     5. <a href="#postfix">Installing postfix and removing sendmail</a>
     6. <a href="#postgres">Installing postgres</a>
-
+    7. <a href="#passenger">Passenger Install</a>
+    
 3. <a href="#vish">Installing Vish</a>
     1. <a href="#folder">Creating the folder structure</a>
-    2. <a href="#database">Configuring database access</a>
-    3. <a href="#settings">Configuring vish settings</a>
+    2. <a href="#production">Downloading Sources</a>
+    3. <a href="#database">Configuring database access</a>
+    4. <a href="#settings">Configuring vish settings</a>
         1. <a href="#application">Application Config</a>
         2. <a href="#depenv">Deployment Environment Config</a>
         3. <a href="#notifications">Exception Notification Config</a>
-        4. <a href="#passenger">Passenger Install</a>
         5. <a href="#apache">Apache Config</a>
-        6. <a href="#document">Creating Document Folder Structure</a>
-        7. <a href="#apacheaccess">Allowing Apache access</a>
-        8. <a href="#apachemods">Enabling Apache mods</a>
-        9. <a href="#sendfile">Installing x-sendfile apache mod</a>
-        10. <a href="#resque">Installing resque and workers</a>
+            1. <a href="#document">Creating Document Folder Structure</a>
+            2. <a href="#apacheaccess">Allowing Apache access</a>
+            3. <a href="#apachemods">Enabling Apache mods</a>
+            4. <a href="#sendfile">Installing x-sendfile apache mod</a>
+    5. <a href="#resque">Set up the Media Conversion service</a>
 
 4. <a href="#startup">Startup Scripts</a>
     1. <a href="#startupvish">Startup For Vish</a>
@@ -63,11 +64,6 @@ sudo locale-gen en_US.UTF-8
 sudo dpkg-reconfigure locales
 sudo update-locale LC_ALL="en_US.utf-8"
 ```
-
-## <a name="dev">Installing the development environment</a>
-The deployment environment is based on a previously working development environment.
-Please follow the next instructions to install said environment: 
-[Vish Development Environment Install](https://github.com/ging/vish/wiki/ViSH-Installation#development_install)
 
 ##<a name="base">Installing base packages</a>
 
@@ -132,10 +128,19 @@ To create the vish_production db:
 ```bash
 sudo -u postgres createdb vish_production
 ```
+### <a name="passenger">Passenger Install</a>
+To use the passenger app server for ruby, we'll install and configure it with the following commands:
+```bash
+gem install passenger
+passenger-install-apache2-module
+sudo a2enmod passenger
+sudo service apache2 restart
+```
 
 ## <a name="vish">Installing Vish</a>
-### <a name="folder">Creating the folder structure</a>
 
+### <a name="folder">Creating the folder structure</a>
+We will create the folder structure where our production environment will reside by executing the following bash commands:
 ```bash
 sudo mkdir /u
 sudo chown {username}:root /u
@@ -153,6 +158,14 @@ chmod -R 777 /u/apps/vish/shared/system/
 mkdir /u/apps/vish/shared/scripts
 mkdir /u/apps/vish/shared/documents
 ```
+
+## <a name="production">Downloading Sources</a>
+Next, we'll download the source code from git into /u/apps/vish by executing the following commands:  
+
+```bash
+cd /u/apps/vish
+git clone https://github.com/ging/vish.git
+```  
 
 ## <a name="database">Configuring database access</a>
 We will create the database file in /u/apps/vish/shared/database.yml , which will include the settings for accessing the postgre database previously configured.
@@ -205,10 +218,7 @@ production:
 ```
 ### <a name="depenv">Deployment Environment Config</a>
 Now we'll customize the deployment environment based on our development file in vish/config/deploy/{environment}.yml by inserting the location of our public github key, our github username and optionally the server ip and vish branch to clone. 
-After that, we'll download the latest master vish branch by executing:
-```bash
-bundle exec cap deploy DEPLOY={environment}
-```
+
 ### <a name="notifications">Exception Notification Config</a>
 Next, to customize the administrator notifications in case of exceptions, we'll edit the file /u/apps/vish/shared/exception_notification.rb, inserting or modifying the following content as needed:
 
@@ -217,15 +227,6 @@ Vish::Application.config.middleware.use ExceptionNotifier,
     :email_prefix => "[ViSH] ",
     :sender_address => %{"Error Notifier" <{sender_mail_account@vishub.org}>},
     :exception_recipients => %w{{admin_mail_account@where.com}}
-```
-
-### <a name="passenger">Passenger Install</a>
-To use the passenger app server for ruby, we'll install and configure it with the following commands:
-```bash
-gem install passenger
-passenger-install-apache2-module
-sudo a2enmod passenger
-sudo service apache2 restart
 ```
 
 ### <a name="apache">Apache Config</a>
@@ -266,7 +267,15 @@ To configure our site server, we need to create the file /etc/apache2/sites-avai
         CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 ```
-### <a name="document">Creating Document Folder Structure</a>
+
+Next, we will create symbolic links to the apache configuration files:
+```bash
+sudo rm /etc/apache2/sites-enabled/000-default.conf
+sudo ln -s /etc/apache2/sites-available/vishub.conf /etc/apache2/sites-enabled/vishub.conf
+sudo ln -s /etc/apache2/sites-available/vishubcode.conf /etc/apache2/sites-enabled/vishubcode.conf
+```
+
+#### <a name="document">Creating Document Folder Structure</a>
 With the following commands, we will create the needed document storage folder structure: 
 ```bash
 mkdir /u/apps/vish/shared/documents/code
@@ -283,7 +292,7 @@ mkdir /u/apps/vish/shared/documents/officedocs
 sudo chown www-data:www-data /u/apps/vish/shared/documents/*
 ```
 
-### <a name="apacheaccess">Allowing Apache access</a>
+#### <a name="apacheaccess">Allowing Apache access</a>
 To allow remote access to our server, we'll remove the deny all directives in /etc/apache2/apache2.conf by removing the following lines:
 ```bash
 <Directory />
@@ -301,41 +310,27 @@ To allow remote access to our server, we'll remove the deny all directives in /e
         Require all granted
 </Directory>
 ```
-### <a name="apachemods">Enabling Apache mods</a>
+
+#### <a name="apachemods">Enabling Apache mods</a>
 By executing the following two commands, we'll enable the needed Apache mods:
 ```bash
 sudo a2enmod expires
 sudo a2enmod headers
 ```
 
-### <a name="sendfile">Installing x-sendfile apache mod</a>
+#### <a name="sendfile">Installing x-sendfile apache mod</a>
 To install the required apache mod x-sendfile:
 ```bash
 wget https://raw.githubusercontent.com/nmaier/mod_xsendfile/master/mod_xsendfile.c
 sudo apt-get install apache2-dev
 sudo apxs -cia mod_xsendfile.c
-sudo rm /etc/apache2/sites-enabled/000-default.conf
-sudo ln -s /etc/apache2/sites-available/vishub.conf /etc/apache2/sites-enabled/vishub.conf
-sudo ln -s /etc/apache2/sites-available/vishubcode.conf /etc/apache2/sites-enabled/vishubcode.conf
 sudo service apache2 restart
 ```
-### <a name="resque">Installing resque and workers</a>
-The resque library and related workers are needed for background queue processing. We can install them with the following commands:
+### <a name="resque">Set up the Media Conversion service</a>
+There are separate instructions to install the media conversion system, which can be found here: 
+[Set up the Media Conversion service](https://github.com/ging/vish/wiki/Set-up-the-Media-Conversion-service)
 
-```bash
-sudo apt-get install redis-server
-sudo add-apt-repository 'deb http://ppa.launchpad.net/jon-severinsson/ffmpeg/ubuntu '"$(cat /etc/*-release | grep "DISTRIB_CODENAME=" | cut -d "=" -f2)"' main' && sudo apt-get update
-sudo add-apt-repository ppa:jon-severinsson/ffmpeg
-sudo apt-get install ffmpeg
-cd /u/apps/vish/current/
-sudo gem install god
-sudo god -c /u/apps/vish/current/config/resque.god
-sudo chown -R www-data:www-data /u/apps/vish/shared/pids/
-rvmsudo bundle exec rake ts:rebuild RAILS_ENV=production
-sudo chmod 777 /u/apps/vish/shared/log/searchd.production.pid
-```
-
-### <a name="startup">Startup Scripts</a>
+## <a name="startup">Startup Scripts</a>
 To enable automatic startup for vish and sphinx services we'll follow the next steps...
 
 #### <a name="startupvish">Startup For Vish</a>
