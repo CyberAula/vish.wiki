@@ -5,7 +5,7 @@
     2. <a href="#updating">Updating your system</a>
     3. <a href="#locale">Setting the default locale</a>
 
-2. <a href="#dev">Installing the development environment</a>
+2. <a href="#dev">Installing the production environment</a>
     1. <a href="#base">Installing base packages</a>
     2. <a href="#deps">Installing dependencies</a>
     3. <a href="#ruby">Installing ruby</a>
@@ -13,7 +13,10 @@
     5. <a href="#postfix">Installing postfix and removing sendmail</a>
     6. <a href="#postgres">Installing postgres</a>
     7. <a href="#passenger">Passenger Install</a>
-    
+    8. <a href="#apacheaccess">Allowing Apache access</a>
+    9. <a href="#apachemods">Enabling Apache mods</a>
+    10. <a href="#sendfile">Installing x-sendfile apache mod</a>
+
 3. <a href="#vish">Installing Vish</a>
     1. <a href="#folder">Creating the folder structure</a>
     2. <a href="#production">Downloading Sources</a>
@@ -22,11 +25,7 @@
         1. <a href="#application">Application Config</a>
         2. <a href="#depenv">Deployment Environment Config</a>
         3. <a href="#notifications">Exception Notification Config</a>
-        5. <a href="#apache">Apache Config</a>
-            1. <a href="#document">Creating Document Folder Structure</a>
-            2. <a href="#apacheaccess">Allowing Apache access</a>
-            3. <a href="#apachemods">Enabling Apache mods</a>
-            4. <a href="#sendfile">Installing x-sendfile apache mod</a>
+        4. <a href="#apache">Apache Config</a>
     5. <a href="#resque">Set up the Media Conversion service</a>
 
 4. <a href="#startup">Startup Scripts</a>
@@ -35,7 +34,8 @@
     3. <a href="#dblog">Database and log Deployment</a>
     4. <a href="#cron">Cron Task</a>
     5. <a href="#symlink">Convenience Symlink</a>
-        
+5. <a href="#deployment">Final Deployment</a>
+
 ## <a name="requirements">Prerequisites</a>
 * A computer with:
   * **Ubuntu 14.04** (also works with Ubuntu 12.04)
@@ -158,13 +158,28 @@ chmod -R 777 /u/apps/vish/shared/system/
 mkdir /u/apps/vish/shared/scripts
 mkdir /u/apps/vish/shared/documents
 ```
+With the following commands, we will create the needed document storage folder structure: 
+```bash
+mkdir /u/apps/vish/shared/documents/code
+mkdir /u/apps/vish/shared/documents/documents
+mkdir /u/apps/vish/shared/documents/videos
+mkdir /u/apps/vish/shared/documents/activity_objects
+mkdir /u/apps/vish/shared/documents/pictures
+mkdir /u/apps/vish/shared/documents/audios
+mkdir /u/apps/vish/shared/documents/webapps
+mkdir /u/apps/vish/shared/documents/zipfiles
+mkdir /u/apps/vish/shared/documents/swfs
+mkdir /u/apps/vish/shared/documents/scormfiles
+mkdir /u/apps/vish/shared/documents/officedocs
+sudo chown www-data:www-data /u/apps/vish/shared/documents/*
+```
 
 ## <a name="production">Downloading Sources</a>
 Next, we'll download the source code from git into /u/apps/vish by executing the following commands:  
 
 ```bash
 cd /u/apps/vish
-git clone https://github.com/ging/vish.git
+git clone https://github.com/ging/vish.git current
 ```  
 
 ## <a name="database">Configuring database access</a>
@@ -179,11 +194,50 @@ production:
   username: postgres
   password: {your_db_password}
 ```
+### <a name="apacheaccess">Allowing Apache access</a>
+To allow remote access to our server, we'll remove the deny all directives in /etc/apache2/apache2.conf by removing the following lines:
+```bash
+<Directory />
+        Options FollowSymLinks
+        AllowOverride None
+        Require all denied
+</Directory>
+<Directory /usr/share>
+        AllowOverride None
+        Require all granted
+</Directory>
+<Directory /var/www/>
+        Options Indexes FollowSymLinks
+        AllowOverride None
+        Require all granted
+</Directory>
+```
+
+### <a name="apachemods">Enabling Apache mods</a>
+By executing the following two commands, we'll enable the needed Apache mods:
+```bash
+sudo a2enmod expires
+sudo a2enmod headers
+```
+
+### <a name="sendfile">Installing x-sendfile apache mod</a>
+To install the required apache mod x-sendfile:
+```bash
+wget https://raw.githubusercontent.com/nmaier/mod_xsendfile/master/mod_xsendfile.c
+sudo apt-get install apache2-dev
+sudo apxs -cia mod_xsendfile.c
+sudo service apache2 restart
+```
 
 ## <a name="settings">Configuring vish settings</a>
 Here we'll set up the production environment by editing several setting files
 
 ### <a name="application">Application Config</a>
+We can base our baseline configuration in the provided application_config.
+```bash
+cp /u/apps/vish/current/application_config.yml.example /u/apps/vish/shared/application_config.yml
+```
+
 Edit the /u/apps/vish/shared/application_config.yml file to include the following settings.
 For more information on the behaviour of these settings, please check [Setting up a ViSH instance](https://github.com/ging/vish/wiki/Setting-up-a-ViSH-instance:-The-application_config.yml-file)
 
@@ -216,9 +270,6 @@ production:
       password: "your_password"
       enable_starttls_auto: true
 ```
-### <a name="depenv">Deployment Environment Config</a>
-Now we'll customize the deployment environment based on our development file in vish/config/deploy/{environment}.yml by inserting the location of our public github key, our github username and optionally the server ip and vish branch to clone. 
-
 ### <a name="notifications">Exception Notification Config</a>
 Next, to customize the administrator notifications in case of exceptions, we'll edit the file /u/apps/vish/shared/exception_notification.rb, inserting or modifying the following content as needed:
 
@@ -275,57 +326,6 @@ sudo ln -s /etc/apache2/sites-available/vishub.conf /etc/apache2/sites-enabled/v
 sudo ln -s /etc/apache2/sites-available/vishubcode.conf /etc/apache2/sites-enabled/vishubcode.conf
 ```
 
-#### <a name="document">Creating Document Folder Structure</a>
-With the following commands, we will create the needed document storage folder structure: 
-```bash
-mkdir /u/apps/vish/shared/documents/code
-mkdir /u/apps/vish/shared/documents/documents
-mkdir /u/apps/vish/shared/documents/videos
-mkdir /u/apps/vish/shared/documents/activity_objects
-mkdir /u/apps/vish/shared/documents/pictures
-mkdir /u/apps/vish/shared/documents/audios
-mkdir /u/apps/vish/shared/documents/webapps
-mkdir /u/apps/vish/shared/documents/zipfiles
-mkdir /u/apps/vish/shared/documents/swfs
-mkdir /u/apps/vish/shared/documents/scormfiles
-mkdir /u/apps/vish/shared/documents/officedocs
-sudo chown www-data:www-data /u/apps/vish/shared/documents/*
-```
-
-#### <a name="apacheaccess">Allowing Apache access</a>
-To allow remote access to our server, we'll remove the deny all directives in /etc/apache2/apache2.conf by removing the following lines:
-```bash
-<Directory />
-        Options FollowSymLinks
-        AllowOverride None
-        Require all denied
-</Directory>
-<Directory /usr/share>
-        AllowOverride None
-        Require all granted
-</Directory>
-<Directory /var/www/>
-        Options Indexes FollowSymLinks
-        AllowOverride None
-        Require all granted
-</Directory>
-```
-
-#### <a name="apachemods">Enabling Apache mods</a>
-By executing the following two commands, we'll enable the needed Apache mods:
-```bash
-sudo a2enmod expires
-sudo a2enmod headers
-```
-
-#### <a name="sendfile">Installing x-sendfile apache mod</a>
-To install the required apache mod x-sendfile:
-```bash
-wget https://raw.githubusercontent.com/nmaier/mod_xsendfile/master/mod_xsendfile.c
-sudo apt-get install apache2-dev
-sudo apxs -cia mod_xsendfile.c
-sudo service apache2 restart
-```
 ### <a name="resque">Set up the Media Conversion service</a>
 There are separate instructions to install the media conversion system, which can be found here: 
 [Set up the Media Conversion service](https://github.com/ging/vish/wiki/Set-up-the-Media-Conversion-service)
@@ -401,9 +401,20 @@ And add the following line
 ```bash
 09 * * * *      export CAP_USER=username && /u/apps/vish/shared/scripts/check_daemon.sh > /tmp/test.txt 2>&1
 ```
-## <a name="symlink">Convenience Symlink</a>
+### <a name="symlink">Convenience Symlink</a>
 Finally, for ease of use, we create the following symbolic link in our home directory:
 ```bash
 cd /home/{username}
 ln -s /u/apps/vish/current vish
+```
+
+## <a name="deployment">Final Deployment</a>
+The next steps are mainly taken in a development machine. To install a development environment you can read the following instructions:
+[Vish Development](https://github.com/ging/vish/wiki/Vish-Development)
+
+In the development machine, we'll customize the deployment environment based on our development file in vish/config/deploy/{environment}.yml by inserting the location of our public github key, our github username and optionally the server ip and vish branch to clone. 
+
+Finally, we deploy our vish application by executing:
+```bash
+bundle exec cap deploy DEPLOY={environment}
 ```
