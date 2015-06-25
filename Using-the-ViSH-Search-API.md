@@ -123,6 +123,7 @@ The data available for each type of entity are different. However, some fields a
 | _author_ | The author or owner name of the entity.  | _Margarett Klocko_ | All entities but User |
 | _author<br>_profile_url_ | The profile URL in the ViSH instance of the author of the entity.  | _http://vishub.org/<br>users/margarett-klocko_ | All entities but User |
 | _language_ | Language of the entity. It should be a language code as defined by [ISO-639:1988](http://wiki.xbmc.org/?title=List_of_language_codes_(ISO-639:1988)). | _en_ | Any entity (resource, user, ...) with a specified language. |
+| _license_ | License under which the resource was published ([see licenses supported by ViSH](https://github.com/ging/vish/wiki/ViSH-License-Keys)). | "Public Domain" | All resources but Links and Embeds |
 | _avatar_url_ | An image URL to represent the entity.  | _http://vishub.org/<br>pictures/2731.jpeg_ | Resources and Users. |
 | _visit_count_ | The number of visits.  | _1891_ | All entities but User |
 | _like_count_ | The number of likes/favorites given by the users in the ViSH instance.  | _126_ | All entities but User |
