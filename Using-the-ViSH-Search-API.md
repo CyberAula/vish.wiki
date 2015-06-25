@@ -13,17 +13,19 @@ The ViSH Search API allows to search for different types of resources. Only the 
 
 | Entity        | type          | Description |
 |:-------------:|:-------------:|:-----|
-| **Resource**      | _Resource_ | Search for any type of resource. This is the **default type**. Covers the following entities: 'Excursion', 'Link','Embed','SCORM Package','Web application','Picture','Video','Audio', 'Office document', 'Flash Object' and 'ZIP file'.|
-| Excursion      | _Excursion_ | Interactive HTML5 presentations created using the ViSH Editor e-Learning authoring tool ([https://github.com/ging/vish_editor](https://github.com/ging/vish_editor)). |
-| Link      | _Link_ | Links to external resources. |
-| Embed | _Embed_ | Embed tags or codes of external resources.  |
-| SCORM Package | _Scormfile_ | Educational contents provided as SCORM packages.  |
-| Web Application | _Webapp_ | Custom web applications.  |
-| Picture | _Picture_ | Pictures and photos.  |
-| Video | _Video_ | Video files. Including their conversions to HTML5 formats.    |
+| **Resource**      | _Resource_ | Search for any type of resource. This is the **default type**. Covers the following entities: 'Audio', 'Embed', 'Excursion', 'Flash Object', 'Link', 'Office document', 'Picture', 'SCORM Package', 'Video', 'Web application', 'Workshop', 'Writing' and 'ZIP file'.|
 | Audio | _Audio_ | Audio files. Including their conversions to HTML5 formats.    |
-| Office document | _Officedoc_ | Covers text documents (.doc, .docx, .odt), slideshows (.ppt, .pttx) and PDF files.  |
+| Embed | _Embed_ | Embed tags or codes of external resources.  |
+| Excursion      | _Excursion_ | Interactive HTML5 presentations created using the ViSH Editor e-Learning authoring tool ([https://github.com/ging/vish_editor](https://github.com/ging/vish_editor)). |
 | Flash Object | _Swf_ | Flash objects in SWF format.  |
+| Link      | _Link_ | Links to external resources. |
+| Office document | _Officedoc_ | Covers text documents (.doc, .docx, .odt), slideshows (.ppt, .pttx) and PDF files.  |
+| Picture | _Picture_ | Pictures and photos.  |
+| SCORM Package | _Scormfile_ | Educational contents provided as SCORM packages.  |
+| Video | _Video_ | Video files. Including their conversions to HTML5 formats.    |
+| Web Application | _Webapp_ | Custom web applications.  |
+| Workshop | _Workshop_ | Collections of resources and activities sequenced in a specific way.   |
+| Writing | _Writing_ | Paragraphs of text written using a HTML Text Editor.  |
 | ZIP file | _Zipfile_ | Files in ZIP format.  |
 
 &nbsp;   
@@ -31,9 +33,10 @@ Besides resources, more entities can be searched through the ViSH Search API. On
 
 | Entity        | type          | Description |
 |:-------------:|:-------------:|:-----|
-| User | _User_ | Users of the ViSH instance.  |
-| Event | _Event_ | Scheduled events.  |
 | Category | _Category_ | Collections of resources.  |
+| Event | _Event_ | Scheduled events.  |
+| User | _User_ | Users of the ViSH instance.  |
+
 
 &nbsp;   
 
