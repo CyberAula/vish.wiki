@@ -27,6 +27,10 @@ Go to the same folder where you cloned the ViSH repository, and execute the foll
 ```bash
 git clone https://github.com/ging/vish_editor.git
 ```  
+Make sure you have java installed:
+```bash
+sudo apt-get install default-jdk
+```
 
 In the current folder, you should have now these two folders:
 ```bash
