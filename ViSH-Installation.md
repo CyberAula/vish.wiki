@@ -116,7 +116,7 @@ If you are interested in the different options that can be specified in the appl
   
 ##<a name="database">Database</a>
 You can use either MySQL or PostgreSQL to set up the database.  
-Just follow the instructions of the corresponding section: <a href="#database_mysql">Database with MySQL</a> or <a href="#database_postgresql">Database with PostgreSQL</a>.  
+Just follow the instructions of the next section to install PostgreSQL <a href="#database_postgresql">Database with PostgreSQL</a>.  
 After that, remember to read the '<a href="#database_migrations">Set up the database</a>' section.  
 
 
