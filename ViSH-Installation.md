@@ -189,7 +189,7 @@ CREATE ROLE vish_dev WITH CREATEDB LOGIN PASSWORD 'yourpassword';
 
 Now, execute the following command in the postgreSQL console to make your user superuser. This way, the 'vish_dev' user will have access rights to the databases. 
 ```bash
-ALTER USER vish_development WITH superuser;
+ALTER USER vish_dev WITH superuser;
 ``` 
 
 Afterwards, we create the databases needed.
