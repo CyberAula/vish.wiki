@@ -68,7 +68,7 @@ git clone https://github.com/ging/vish.git
 
 The following packages should be installed.  
 ```bash
-sudo apt-get install ruby1.9.1-dev libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev
+sudo apt-get install ruby1.9.1-dev libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev nodejs
 ```
 
 Now enter in the folder ViSH and execute the following commands:  
