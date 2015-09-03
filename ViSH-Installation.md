@@ -5,8 +5,9 @@
  2. <a href="#development_install">Installation for development</a>
      1. <a href="#packages">Required packages</a>
      2. <a href="#database">Database</a>
-         1. <a href="#database_postgresql">PostgreSQL</a>
-         2. <a href="#database_migrations">Setting up</a>
+         1. <a href="#database_mysql">MySQL</a>
+         2. <a href="#database_postgresql">PostgreSQL</a>
+         3. <a href="#database_migrations">Setting up</a>
      3. <a href="#set_up_vish">Set up the ViSH instance</a>
      4. <a href="#search_engine">Install the search engine</a>
      5. <a href="#populate">Populate the database</a>
@@ -116,8 +117,58 @@ If you are interested in the different options that can be specified in the appl
   
 ##<a name="database">Database</a>
 You can use either MySQL or PostgreSQL to set up the database.  
-Just follow the instructions of the next section to install PostgreSQL <a href="#database_postgresql">Database with PostgreSQL</a>.  
+Just follow the instructions of the corresponding section: <a href="#database_mysql">Database with MySQL</a> or <a href="#database_postgresql">Database with PostgreSQL</a>.  
 After that, remember to read the '<a href="#database_migrations">Set up the database</a>' section.  
+ 
+
+##<a name="database_mysql">Database with MySQL</a>
+
+First off, you should install mysql and the mysql ruby library.
+```bash
+sudo apt-get install mysql-server libdbd-mysql-ruby
+```  
+
+Enter in mysql:  
+```bash
+mysql -u root -p (it will ask for the root password of the database)
+```  
+
+To create the database for development (vish_development) execute the following sentences in the mysql console:
+```bash
+create database vish_development;
+```
+
+If we do not use the root user we will have to give access rights for the user that will access the database. Replacing "user" by your user:
+```bash
+grant all privileges on vish_development.*
+to "user"@"localhost"
+identified by ""
+with grant option;
+```  
+
+Exit mysql
+```bash
+quit;
+```
+
+Copy the file **/config/database.yml.example** to config/database.yml.  
+```bash
+cp config/database.yml.example config/database.yml
+```
+
+The config/database.yml file will look like this:
+```xml
+development:
+  adapter: mysql2
+  database: vish_development
+  encoding: utf8
+  username: root
+  password:
+  socket: /var/run/mysqld/mysqld.sock
+``` 
+
+Now, edit the file to fit your configuration.  
+Check that the username corresponds to the user that you have configured (either root or your user) and enter the password (if any).  
 
 
 ##<a name="database_postgresql">Database with PostgreSQL</a>
