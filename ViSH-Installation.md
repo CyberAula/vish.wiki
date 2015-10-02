@@ -22,10 +22,10 @@
   * **Ubuntu 14.04** (also works with Ubuntu 12.04)
   * Internet connection  
 
-Install **ruby**  and **git**:
+Install **ruby2.x**  and **git**:
 
 ```bash
-sudo apt-get install ruby git-core
+sudo apt-get install ruby2.2 git-core
 ```
 
 ## <a name="sshkeys">Generate SSH keys for GitHub</a>  
@@ -68,7 +68,7 @@ git clone https://github.com/ging/vish.git
 
 The following packages should be installed.  
 ```bash
-sudo apt-get install ruby1.9.1-dev libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev nodejs
+sudo apt-get install ruby2.2-dev libxml2-dev libxslt-dev libmagickcore-dev libmagickwand-dev libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev nodejs
 ```
 
 Now enter in the folder ViSH and execute the following commands:  
