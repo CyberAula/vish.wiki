@@ -19,7 +19,7 @@
 ## <a name="requirements">Previous requirements</a>
 
 * A computer with:
-  * **Ubuntu 14.04** (also works with Ubuntu 12.04)
+  * **Mac OS X Lion** (also works with other versions)
   * Internet connection  
 
 Install **ruby2.x**  and **git**:
