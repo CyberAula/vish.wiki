@@ -22,6 +22,12 @@
   * **Mac OS X Lion** (also works with other versions)
   * Internet connection  
 
+Install **homebrew**:
+
+
+```bash
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
 Install **ruby2.x**  and **git**:
 
 ```bash
