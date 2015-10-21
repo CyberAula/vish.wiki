@@ -168,6 +168,7 @@ sudo apt-get install mysql-server libdbd-mysql-ruby
 
 Enter in mysql:  
 ```bash
+mysql.server start 
 mysql -u root -p (it will ask for the root password of the database)
 ```  
 
