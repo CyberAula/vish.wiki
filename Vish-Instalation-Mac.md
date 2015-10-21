@@ -62,12 +62,13 @@ To generate the ssh keys, you can check the [official github guide](https://help
 Execute the following command:
 
 ```bash
-ssh-keygen
+ssh-keygen -t rsa -C "YOUR@EMAIL.com"
 ```
 Accept the default name it proposes and do not introduce password (if you introduce one you will have to introduce it every time you access the repository).
 
 In /home/_{your_user}_/.ssh there will be two files: id_rsa and id_rsa.pub.  
 Now you have to add the public key (the one in id_rsa.pub) to your GitHub account.  
+Copy and paste the output of the following command and paste it <a href="https://github.com/settings/ssh" target="_blank">here</a>
 To do that, go to _Settings -> SSH keys -> Add SSH Key_ in your account, and save your public key.  
 
 To check that it has been added correctly execute the following command:  
