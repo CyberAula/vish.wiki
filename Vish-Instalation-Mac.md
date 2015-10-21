@@ -42,6 +42,17 @@ rbenv install 2.2.3
 rbenv global 2.2.3
 ruby -v
 ```
+Install **Git**:
+
+```bash
+# Install
+brew install git
+
+# Configure
+git config --global color.ui true
+git config --global user.name "YOUR NAME"
+git config --global user.email "YOUR@EMAIL.com"
+```
 
 ## <a name="sshkeys">Generate SSH keys for GitHub</a>  
 
