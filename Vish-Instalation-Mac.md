@@ -111,7 +111,8 @@ brew install nodejs
 Now enter in the folder ViSH and execute the following commands:  
 ```bash
 cd vish  
-gem install bundler  
+gem install bundler
+rbenv rehash  
 bundle install
 ```   
  
