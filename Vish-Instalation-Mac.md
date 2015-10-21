@@ -270,7 +270,7 @@ bundle exec rake db:migrate
 ViSH uses [Sphinx](http://sphinxsearch.com/) as search engine. Before start the ViSH application, we need to install it.  
 
 ```bash
-sudo apt-get install sphinxsearch
+brew install sphinx --mysql
 ``` 
 
 To set up the Sphinx configuration execute the following commands in the ViSH folder:  
