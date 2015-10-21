@@ -198,7 +198,7 @@ development:
   encoding: utf8
   username: root
   password:
-  socket: /var/run/mysqld/mysqld.sock
+  socket: /tmp/mysql.sock
 ``` 
 
 Now, edit the file to fit your configuration.  
