@@ -161,11 +161,6 @@ After that, remember to read the '<a href="#database_migrations">Set up the data
 
 ##<a name="database_mysql">Database with MySQL</a>
 
-First off, you should install mysql and the mysql ruby library.
-```bash
-sudo apt-get install mysql-server libdbd-mysql-ruby
-```  
-
 Enter in mysql:  
 ```bash
 mysql.server start 
