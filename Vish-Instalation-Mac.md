@@ -69,7 +69,10 @@ Accept the default name it proposes and do not introduce password (if you introd
 In /home/_{your_user}_/.ssh there will be two files: id_rsa and id_rsa.pub.  
 Now you have to add the public key (the one in id_rsa.pub) to your GitHub account.  
 Copy and paste the output of the following command and paste it <a href="https://github.com/settings/ssh" target="_blank">here</a>
-To do that, go to _Settings -> SSH keys -> Add SSH Key_ in your account, and save your public key.  
+
+```bash
+cat ~/.ssh/id_rsa.pub
+```  
 
 To check that it has been added correctly execute the following command:  
 ```bash
