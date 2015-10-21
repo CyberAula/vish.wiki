@@ -99,15 +99,13 @@ git clone https://github.com/ging/vish.git
 The following packages should be installed.  
 ```bash
 brew install ruby 
-libxml2-dev 
-libxslt-dev 
-libmagickcore-dev 
-libmagickwand-dev 
-libmysqlclient-dev 
-libsqlite3-dev 
-imagemagick 
-libpq-dev 
-nodejs
+brew install libxml2
+brew install libxslt
+brew install mysql 
+brew install sqlite 
+brew install imagemagick 
+brew install postgresql
+brew install nodejs
 ```
 
 Now enter in the folder ViSH and execute the following commands:  
