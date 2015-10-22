@@ -17,11 +17,11 @@
     9. <a href="#apachemods">Enabling Apache mods</a>
     10. <a href="#sendfile">Installing x-sendfile apache mod</a>
 
-3. <a href="#vish">Installing Vish</a>
+3. <a href="#vish">Installing ViSH</a>
     1. <a href="#folder">Creating the folder structure</a>
     2. <a href="#production">Downloading Sources</a>
     3. <a href="#database">Configuring database access</a>
-    4. <a href="#settings">Configuring vish settings</a>
+    4. <a href="#settings">Configuring ViSH settings</a>
         1. <a href="#application">Application Config</a>
         2. <a href="#depenv">Deployment Environment Config</a>
         3. <a href="#notifications">Exception Notification Config</a>
@@ -29,7 +29,7 @@
     5. <a href="#resque">Set up the Media Conversion service</a>
 
 4. <a href="#startup">Startup Scripts</a>
-    1. <a href="#startupvish">Startup For Vish</a>
+    1. <a href="#startupvish">Startup For ViSH</a>
     2. <a href="#startupsphinx">Startup For Sphinx</a>
     3. <a href="#dblog">Database and log Deployment</a>
     4. <a href="#cron">Cron Task</a>
@@ -94,7 +94,7 @@ sudo apt-get install sphinxsearch
 ```
 
 ###<a name="postfix">Installing postfix and removing sendmail</a>
-Vish will use the postfix mail agent, so we'll start by installing it:
+ViSH will use the postfix mail agent, so we'll start by installing it:
 ```bash
 sudo apt-get install postfix
 ```
@@ -114,7 +114,7 @@ echo "This is the message body" | mail -s "This is the subject" {test_mail_accou
 ```
 
 ###<a name="postgres">Installing postgres</a>
-Vish will use postgres as the default sql database. To install it:
+ViSH will use postgres as the default sql database. To install it:
 ```bash
 sudo apt-get install postgresql postgresql-contrib
 ```
@@ -137,7 +137,7 @@ sudo a2enmod passenger
 sudo service apache2 restart
 ```
 
-## <a name="vish">Installing Vish</a>
+## <a name="vish">Installing ViSH</a>
 
 ### <a name="folder">Creating the folder structure</a>
 We will create the folder structure where our production environment will reside by executing the following bash commands:
@@ -229,7 +229,7 @@ sudo apxs -cia mod_xsendfile.c
 sudo service apache2 restart
 ```
 
-## <a name="settings">Configuring vish settings</a>
+## <a name="settings">Configuring ViSH settings</a>
 Here we'll set up the production environment by editing several setting files
 
 ### <a name="application">Application Config</a>
@@ -331,9 +331,9 @@ There are separate instructions to install the media conversion system, which ca
 [Set up the Media Conversion service](https://github.com/ging/vish/wiki/Set-up-the-Media-Conversion-service)
 
 ## <a name="startup">Startup Scripts</a>
-To enable automatic startup for vish and sphinx services we'll follow the next steps...
+To enable automatic startup for ViSH and sphinx services we'll follow the next steps...
 
-#### <a name="startupvish">Startup For Vish</a>
+#### <a name="startupvish">Startup For ViSH</a>
 We'll edit the file /etc/init.d/vish, adding the following content:
 ```bash
 #! /bin/sh
@@ -412,9 +412,9 @@ ln -s /u/apps/vish/current vish
 The next steps are mainly taken in a development machine. To install a development environment you can read the following instructions:
 [Vish Development](https://github.com/ging/vish/wiki/Vish-Development)
 
-In the development machine, we'll customize the deployment environment based on our development file in vish/config/deploy/{environment}.yml by inserting the location of our public github key, our github username and optionally the server ip and vish branch to clone. 
+In the development machine, we'll customize the deployment environment based on our development file in vish/config/deploy/{environment}.yml by inserting the location of our public github key, our github username and optionally the server ip and ViSH branch to clone. 
 
-Finally, we deploy our vish application by executing:
+Finally, we deploy our ViSH application by executing:
 ```bash
 bundle exec cap deploy DEPLOY={environment}
 ```
