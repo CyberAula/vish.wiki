@@ -410,7 +410,7 @@ ln -s /u/apps/vish/current vish
 
 ## <a name="deployment">Final Deployment</a>
 The next steps are mainly taken in a development machine. To install a development environment you can read the following instructions:
-[Vish Development](https://github.com/ging/vish/wiki/Vish-Development)
+[ViSH Installation](https://github.com/ging/vish/wiki/ViSH-Installation-Linux)
 
 In the development machine, we'll customize the deployment environment based on our development file in vish/config/deploy/{environment}.yml by inserting the location of our public github key, our github username and optionally the server ip and ViSH branch to clone. 
 
