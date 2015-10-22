@@ -19,7 +19,7 @@ Thereby, **ViSH can provide ViSH Editor without any additional installation step
 
 # <a name="ve_install">ViSH Editor Installation</a>
 
-This guide assumes that you have properly installed and configured a ViSH application on Ubuntu. If not, follow the [ViSH Installation](https://github.com/ging/vish/wiki/ViSH-Installation) guide.  
+This guide assumes that you have properly installed and configured a ViSH application on Ubuntu. If not, follow the [ViSH Installation](https://github.com/ging/vish/wiki/ViSH-Installation-Linux) guide.  
   
 First off, you have to download the source code of the client side of ViSH Editor from git.  
 Go to the same folder where you cloned the ViSH repository, and execute the following command to clone the ViSH Editor repository:  
