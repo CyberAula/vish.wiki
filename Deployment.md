@@ -383,7 +383,7 @@ To finish the configuration steps, we configure database deployment and site.cur
 ```bash
 cp  /u/apps/vish/shared/database.yml /u/apps/vish/current/config/database.yml
 cp  /u/apps/vish/shared/application_config.yml /u/apps/vish/current/config/application_config.yml
-bundle install
+bundle install --without development test
 bundle exec rake db:install RAILS_ENV=production
 sudo chown {username}:www-data /u/apps/vish/shared/log/searchd.production.pid
 sudo chmod 777 /u/apps/vish/shared/log/searchd.production.pid
