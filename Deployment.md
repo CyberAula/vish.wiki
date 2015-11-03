@@ -121,7 +121,7 @@ sudo apt-get install postgresql postgresql-contrib
 To assign a password to the postgres user:
 ```bash
 sudo -u postgres psql postgres
-posgres#> password postgres {your_db_password}
+posgres#> ALTER USER postgres with password '{your_db_password';
 posgres#> \q
 ```
 To create the vish_production db:
