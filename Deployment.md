@@ -34,7 +34,9 @@
     3. <a href="#dblog">Database and log Deployment</a>
     4. <a href="#cron">Cron Task</a>
     5. <a href="#symlink">Convenience Symlink</a>
-5. <a href="#deployment">Final Deployment</a>
+
+5. <a href="#deployment">Set up development machine for deployment</a>
+
 
 ## <a name="requirements">Prerequisites</a>
 * A computer with:
@@ -411,13 +413,29 @@ cd /home/{username}
 ln -s /u/apps/vish/current vish
 ```
 
-## <a name="deployment">Final Deployment</a>
-The next steps are mainly taken in a development machine. To install a development environment you can read the following instructions:
-[ViSH Installation](https://github.com/ging/vish/wiki/ViSH-Installation-Linux)
+## <a name="deployment">Set up development machine for deployment</a>
+The next steps are taken in a development machine.
+To install a development environment you can read the following instructions: [ViSH Installation](https://github.com/ging/vish/wiki/ViSH-Installation-Linux).
 
-In the development machine, we'll customize the deployment environment based on our development file in vish/config/deploy/{environment}.yml by inserting the location of our public github key, our github username and optionally the server ip and ViSH branch to clone. 
+In the development machine, we'll customize the production environment based on our deployment file in vish/config/deploy/{environment}.yml. The vish/config/deploy/example.yml contains all the information that should be filled in:
 
-Finally, we deploy our ViSH application by executing:
+```yaml
+message: "Deploying to Example!"
+repository: git@github.com:ging/vish.git
+server_url: 127.0.0.1 #put here the server URL (e.g. example.com)
+username: ubuntu
+keys: /home/username/.ssh/ssh-keypair #empty or remove this line if you don't have any key
+branch: master
+with_workers: false  #true if this instance has workers, i.e. video and audio conversion to HTML5 (Media Conversion service)
+```
+
+Finally, we can deploy our ViSH application by executing:
 ```bash
 bundle exec cap deploy DEPLOY={environment}
 ```
+
+This way, if we define a production environment in vish/config/deploy/production.yml, we can deploy it with the following command:
+```bash
+bundle exec cap deploy DEPLOY=production
+```
+This way, we can specify several production environments for the same application in our development machine.
