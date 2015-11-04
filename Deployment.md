@@ -31,7 +31,7 @@
 4. <a href="#startup">Startup Scripts</a>
     1. <a href="#startupvish">Startup For ViSH</a>
     2. <a href="#startupsphinx">Startup For Sphinx</a>
-    3. <a href="#dblog">Database and log Deployment</a>
+    3. <a href="#dblog">Final steps in the production machine</a>
     4. <a href="#cron">Cron Task</a>
     5. <a href="#symlink">Convenience Symlink</a>
 
@@ -379,9 +379,9 @@ We automate the sphinx service startup by editing /etc/rc.local and adding the f
 ```bash
 /usr/bin/searchd --pidfile --config /u/apps/vish/current/config/production.sphinx.conf
 ```
-### <a name="dblog">Database and log Deployment</a>
+### <a name="dblog">Final steps in the production machine</a>
 
-To finish the configuration steps, we configure database deployment and site.current with:
+To finish the installation:  
 ```bash
 cp  /u/apps/vish/shared/database.yml /u/apps/vish/current/config/database.yml
 cp  /u/apps/vish/shared/application_config.yml /u/apps/vish/current/config/application_config.yml
