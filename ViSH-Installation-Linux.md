@@ -25,7 +25,10 @@
 Install **ruby2.x**  and **git**:
 
 ```bash
-sudo apt-get install ruby2.2 git-core
+sudo apt-get install git-core
+sudo apt-add-repository ppa:brightbox/ruby-ng
+sudo apt-get update
+sudo apt-get install ruby2.2
 ```
 
 ## <a name="sshkeys">Generate SSH keys for GitHub</a>  
