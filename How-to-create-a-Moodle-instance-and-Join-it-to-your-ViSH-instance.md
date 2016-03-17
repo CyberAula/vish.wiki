@@ -86,7 +86,7 @@ chown -R www-data theme
 chmod -R u+w theme
 ```
 
-
+If your apache server will only be serving this moodle you can remove /var/www/ move your moodle folder content to /var/www a
 
 
 ## <a name="configuration">Initial Moodle configuration</a>
