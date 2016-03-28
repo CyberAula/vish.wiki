@@ -22,7 +22,7 @@ In the following table, all the possible settings are described:
 | languages     | Available languages in the platform. Possible options: ["en", "es", "de", "nl", "hu", "fr"]. The default language is "en" (English). This language should be always included.  |
 | register_policy     | Possible values: "REGISTER ONLY", "INVITATION_ONLY" and "HYBRID". REGISTER ONLY: users can register freely in the ViSH platform, invitations are disabled. INVITATION_ONLY: users cannot freely register in the ViSH platform, they can only register by invitation. HYBRID: users can register freely in the platform and also they can invite other users. |
 | models     | Settings about the models (ViSH entities) that will be used in the application. Check each subkey for details.  |
-| models[available]     | An array with the name of the models that will be available in the application (eg: ["Excursion", "Resource", "Category", "Event", "Workshop"]).  For instance, if 'Workshop' is not included in the array, the ViSH application will not provide Workshops. The different type of resources that will be available are specified in the models[resources] key. The model 'User' is always available. |
+| models[available]     | An array with the name of the models that will be available in the application (eg: ["Excursion", "Resource", "Category", "Event", "Workshop", "Course"]).  For instance, if 'Workshop' is not included in the array, the ViSH application will not provide Workshops. The different type of resources that will be available are specified in the models[resources] key. The model 'User' is always available. |
 | models[resources]     | An array with the name of the resources that will be available in the application (eg: ["Document", "Webapp", "Scormfile", "Link", "Embed", "Writing"] ). If the "Resource" name is not included in models[available], no resource will be available regardless the ones specified on this key.  |
 | models[home]     | Determine the models that will be displayed on the home page.  |
 | models[catalogue]     | Determine the models that will be displayed on the catalogue. For instance, with a value of 'calogue: ["Excursion","Webapp"]', only excursions (interactive presentations) and web applications will be displayed on the catalogue. |
@@ -40,6 +40,7 @@ In the following table, all the possible settings are described:
 | tagsSettings[maxLength]  | Maximum length of a tag. Default value is _20_. |
 | tagsSettings[maxTags]  | Maximum tags that can be assigned to an entity. Default value is _8_. |
 | tagsSettings[triggerKeys]  | Array of keyboard keys that delimit the tags. Default value is _['enter', 'comma', 'tab', 'space']_. For instance, if we want to enable tags with whitespaces, we can remove the 'space' value from the array.   |
+| moodle_url  | The url of the Moodle instance that you want to use for the "courses"  |
 
 
 &nbsp;  
