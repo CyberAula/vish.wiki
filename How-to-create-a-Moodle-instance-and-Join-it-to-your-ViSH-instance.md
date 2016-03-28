@@ -97,13 +97,19 @@ At this point you should be able to see your moodle default home page if you vis
 For example you will have to choose a theme or install one. We recommend the essential theme that is based in Bootstrap [Link](https://moodle.org/plugins/theme_essential)
 
 In this section we expose the minimum configuration to start working with your Moodle instance.
-  * Administration > Site administration > Plugins > Message Outputs > Email: Set your smtp server and authentication if required (so your Moodle site can send emails). The support contact for your site is also set on this page.
-  * Administration > Site administration > Server > HTTP: If you are behind a firewall you may need to set your proxy credentials in the 'Web proxy' section.
-  * Administration > Site administration > Location > Update timezones: Run this to make sure your timezone information is up to date. (more info [Location](https://docs.moodle.org/29/en/Location))
+  * _Administration > Site administration > Plugins > Message Outputs > Email_: Set your smtp server and authentication if required (so your Moodle site can send emails). The support contact for your site is also set on this page.
+  * _Administration > Site administration > Server > HTTP_: If you are behind a firewall you may need to set your proxy credentials in the 'Web proxy' section.
+  * _Administration > Site administration > Location > Update timezones_: Run this to make sure your timezone information is up to date. (more info [Location](https://docs.moodle.org/29/en/Location))
 
   * Configure Cron: Moodle's background tasks (e.g. sending out forum emails and performing course backups) are performed by a script which you can set to execute at specific times of the day. This is known as a cron script. Please refer to the [Cron instructions](https://docs.moodle.org/29/en/Cron).
-  * Check mail works: Create a test user with a valid email address and send them a message. Do they receive an email copy of the message? If not, check the settings in Settings > Site administration > Plugins > Message outputs > Email. Don't be tempted to skip this step (clue: email is used to recover lost passwords, including the administrator password when you forget it!)
+  * Check mail works: Create a test user with a valid email address and send them a message. Do they receive an email copy of the message? If not, check the settings in _Settings > Site administration > Plugins > Message outputs > Email_. Don't be tempted to skip this step (clue: email is used to recover lost passwords, including the administrator password when you forget it!)
 
 After this Installation is complete :)
 
 ## <a name="join">2 Join your Moodle instance to ViSH and enable courses</a>
+To join a Moodle instance to your ViSH instance you will have to properly configure your application_config.yml.   
+For this you have to add "Course" to models[available]
+And add the option moodle_url with the URL of your moodle instance.
+
+If you need extra help please read [this page](https://github.com/ging/vish/wiki/Setting-up-a-ViSH-instance:-The-application_config.yml-file)
+You can see an example of configuration of this file in application_config.yml.example in the repository
