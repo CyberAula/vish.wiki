@@ -11,15 +11,16 @@ Steps:
 ## <a name="moodle">Install Moodle</a>
 
 To install Moodle we have used a server with:
-  **Ubuntu 15.04 server 64bits** (also works with Ubuntu 14.04 or previous editions)
-  **2GB RAM** (this will depend on the number of concurrent users you expect
-  **2GHz dual core**
+  * **Ubuntu 15.04 server 64bits** (also works with Ubuntu 14.04 or previous editions)
+  * **2GB RAM** (this will depend on the number of concurrent users you expect
+  * **2GHz dual core**
 
-Follow the official installation guide, depending on the version of Moodle you want to install. We recommend Moodle 2.9 https://docs.moodle.org/29/en/Installing_Moodle
+Follow the official installation guide, depending on the version of Moodle you want to install.   
+We recommend Moodle 2.9 https://docs.moodle.org/29/en/Installing_Moodle
 
 ## <a name="considerations">Special considerations</a>
-  This section presents the steps that we had to apply following the official instalation guide.
-  The instalation guide gives a lot of options for the server software (apache, Nginx, IIS, ...). We have chosen Apache2, postgresql, php5.6
+  This section presents the steps that we had to apply following the official instalation guide.    
+  The instalation guide gives a lot of options for the server software (apache, Nginx, IIS, ...). We have chosen Apache2, postgresql, php5.6.    
   These are the commands to install this software in Ubuntu 15.04 server:
 
 ```bash
@@ -36,7 +37,7 @@ upload_max_filesize = 20M
 
 At this point you should be able to see the apache default page if you go with a browser to the IP or hostname of your server.
 
-Download moodle from https://download.moodle.org/releases/latest/ or https://download.moodle.org/releases/supported/
+Download moodle from https://download.moodle.org/releases/latest/ or https://download.moodle.org/releases/supported/    
 Copy the downloaded moodle package to your server, so form your local machine exec something like (command will vary depending on your Moodle version and server IP):
 
 ```bash
