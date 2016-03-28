@@ -86,8 +86,10 @@ chown -R www-data theme
 chmod -R u+w theme
 ```
 
-If your apache server will only be serving this moodle you can remove /var/www/ move your moodle folder content to /var/www a
+If your apache server will only be serving this moodle site you can remove the apache default file /var/www/index.html and move your moodle folder content to /var/www
+if you are in an apache server that server multiple pages, you will have to add a new virtual host ([help](https://httpd.apache.org/docs/2.4/vhosts/examples.html))
 
+At this point you should be able to see your moodle default home page if you visit http://YOURSERVERIP
 
 ## <a name="configuration">Initial Moodle configuration</a>
   
