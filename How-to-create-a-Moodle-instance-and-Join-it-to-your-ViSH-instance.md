@@ -1,14 +1,14 @@
 The steps are easy to follow, you need a Moodle instance and if you already have one, go to step 2 directly.
 Steps:
  1. <a href="#moodle">Install Moodle </a>
-     1. <a href="#considerations">Special considerations</a>
+     1. <a href="#considerations">Steps</a>
      2. <a href="#configuration">Initial Moodle configuration</a>
  2. <a href="#join">Join your Moodle instance to ViSH and enable courses</a>
 
     
 **********************************************************************
 
-## <a name="moodle">Install Moodle</a>
+## <a name="moodle">1 Install Moodle</a>
 
 To install Moodle we have used a server with:
   * **Ubuntu 15.04 server 64bits** (also works with Ubuntu 14.04 or previous editions)
@@ -18,7 +18,7 @@ To install Moodle we have used a server with:
 Follow the official installation guide, depending on the version of Moodle you want to install.   
 We recommend Moodle 2.9 https://docs.moodle.org/29/en/Installing_Moodle
 
-## <a name="considerations">Special considerations</a>
+## <a name="considerations">Steps</a>
   This section presents the steps that we had to apply following the official instalation guide.    
   The instalation guide gives a lot of options for the server software (apache, Nginx, IIS, ...). We have chosen Apache2, postgresql, php5.6.    
   These are the commands to install this software in Ubuntu 15.04 server:
@@ -93,6 +93,17 @@ if you are in an apache server that server multiple pages, you will have to add 
 At this point you should be able to see your moodle default home page if you visit http://YOURSERVERIP
 
 ## <a name="configuration">Initial Moodle configuration</a>
-  
+  Moodle has a lot of options to configure. You can read a lot of documentation at http://moodle.org to properly customize your site.   
+For example you will have to choose a theme or install one. We recommend the essential theme that is based in Bootstrap [Link](https://moodle.org/plugins/theme_essential)
 
-## <a name="join">Install Moodle</a>
+In this section we expose the minimum configuration to start working with your Moodle instance.
+  * Administration > Site administration > Plugins > Message Outputs > Email: Set your smtp server and authentication if required (so your Moodle site can send emails). The support contact for your site is also set on this page.
+  * Administration > Site administration > Server > HTTP: If you are behind a firewall you may need to set your proxy credentials in the 'Web proxy' section.
+  * Administration > Site administration > Location > Update timezones: Run this to make sure your timezone information is up to date. (more info [Location](https://docs.moodle.org/29/en/Location))
+
+  * Configure Cron: Moodle's background tasks (e.g. sending out forum emails and performing course backups) are performed by a script which you can set to execute at specific times of the day. This is known as a cron script. Please refer to the [Cron instructions](https://docs.moodle.org/29/en/Cron).
+  * Check mail works: Create a test user with a valid email address and send them a message. Do they receive an email copy of the message? If not, check the settings in Settings > Site administration > Plugins > Message outputs > Email. Don't be tempted to skip this step (clue: email is used to recover lost passwords, including the administrator password when you forget it!)
+
+After this Installation is complete :)
+
+## <a name="join">2 Join your Moodle instance to ViSH and enable courses</a>
