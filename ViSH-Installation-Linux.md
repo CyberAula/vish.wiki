@@ -4,11 +4,11 @@
      1. <a href="#sshkeys">Generate SSH keys for GitHub</a>
  2. <a href="#development_install">Installation for development</a>
      1. <a href="#packages">Required packages</a>
-     2. <a href="#database">Database</a>
+     2. <a href="#set_up_vish">Set up the ViSH instance</a>
+     3. <a href="#database">Database</a>
          1. <a href="#database_mysql">MySQL</a>
          2. <a href="#database_postgresql">PostgreSQL</a>
          3. <a href="#database_migrations">Setting up</a>
-     3. <a href="#set_up_vish">Set up the ViSH instance</a>
      4. <a href="#search_engine">Install the search engine</a>
      5. <a href="#populate">Populate the database</a>
      6. <a href="#development_server">Start server</a>
