@@ -61,8 +61,9 @@ Some of this additional settings are described in this same page, while others a
  6. <a href="#language_detection">Automatic Language Detection</a>
  7. <a href="#youtube">YouTube</a>
  8. <a href="#sound_cloud">SoundCloud</a>
- 9. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform">Learning Object Evaluation Platform</a>
- 10. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Tracking-System">How to set up the Tracking System</a>
+ 9. <a href="#europeana">Europeana</a>
+ 10. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform">Learning Object Evaluation Platform</a>
+ 11. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Tracking-System">How to set up the Tracking System</a>
 
 **********************************************************************
 
@@ -147,3 +148,14 @@ Enable SoundCloud in the ViSH Editor authoring tool. This way, users will be abl
 | Key           | Description |
 |:-------------:|:-------------|
 | soundCloudAPIKEY      | API Key from https://developers.soundcloud.com.|  
+
+  
+&nbsp;  
+
+
+## <a name="europeana">Europeana</a>
+Enable [Europeana](http://www.europeana.eu/portal/) in the ViSH Editor authoring tool. This way, users will be able to search for resources in the Europeana repository and add them to their interactive presentations (excursions). To enable this service, you should get an API key from http://labs.europeana.eu and include the following param in the application_config.yml file.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+| EuropeanaAPIKEY      | API Key from http://labs.europeana.eu.|  
