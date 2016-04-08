@@ -59,9 +59,10 @@ Some of this additional settings are described in this same page, while others a
  4. <a href="#twitter">Twitter</a>
  5. <a href="#gplus">Google Plus</a>
  6. <a href="#language_detection">Automatic Language Detection</a>
- 7. <a href="#sound_cloud">Sound Cloud</a>
- 8. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform">Learning Object Evaluation Platform</a>
- 9. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Tracking-System">How to set up the Tracking System</a>
+ 7. <a href="#youtube">YouTube</a>
+ 8. <a href="#sound_cloud">SoundCloud</a>
+ 9. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Learning-Object-Evaluation-Platform">Learning Object Evaluation Platform</a>
+ 10. <a href="https://github.com/ging/vish/wiki/How-to-set-up-the-Tracking-System">How to set up the Tracking System</a>
 
 **********************************************************************
 
@@ -125,6 +126,17 @@ ViSH can automatically detect resources language if the user don't specifies it.
 |:-------------:|:-------------|
 | languageDetectionAPIKEY      | API Key from http://detectlanguage.com to allow automatic language detection.|
 
+
+&nbsp;  
+
+
+## <a name="youtube">YouTube</a>
+Enable YouTube in the ViSH Editor authoring tool. This way, users will be able to search for videos in YouTube and add them to their interactive presentations (excursions). To enable this service, you should get an API key from https://developers.google.com/youtube/v3/getting-started and include the following param in the application_config.yml file.  
+
+| Key           | Description |
+|:-------------:|:-------------|
+| YouTubeAPIKEY      | API Key from https://developers.google.com/youtube/v3/getting-started.|  
+  
 
 &nbsp;  
 
