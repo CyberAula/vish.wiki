@@ -277,10 +277,12 @@ production:
 Next, to customize the administrator notifications in case of exceptions, we'll edit the file /u/apps/vish/shared/exception_notification.rb, inserting or modifying the following content as needed:
 
 ```bash
-Vish::Application.config.middleware.use ExceptionNotifier,
+Vish::Application.config.middleware.use ExceptionNotification::Rack,
+  :email => {
     :email_prefix => "[ViSH] ",
     :sender_address => %{"Error Notifier" <{sender_mail_account@vishub.org}>},
     :exception_recipients => %w{{admin_mail_account@where.com}}
+  }
 ```
 
 ### <a name="apache">Apache Config</a>
