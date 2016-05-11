@@ -237,7 +237,7 @@ Here we'll set up the production environment by editing several setting files
 ### <a name="application">Application Config</a>
 We can base our baseline configuration in the provided application_config.
 ```bash
-cp /u/apps/vish/current/application_config.yml.example /u/apps/vish/shared/application_config.yml
+cp /u/apps/vish/current/config/application_config.yml.example /u/apps/vish/shared/application_config.yml
 ```
 
 Edit the /u/apps/vish/shared/application_config.yml file to include the following settings.
