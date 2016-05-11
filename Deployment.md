@@ -26,7 +26,8 @@
         2. <a href="#depenv">Deployment Environment Config</a>
         3. <a href="#notifications">Exception Notification Config</a>
         4. <a href="#apache">Apache Config</a>
-    5. <a href="#resque">Set up the Media Conversion service</a>
+    5. <a href="#ln">Create symbolic links</a>
+    6. <a href="#resque">Set up the Media Conversion service</a>
 
 4. <a href="#startup">Startup Scripts</a>
     1. <a href="#startupvish">Startup For ViSH</a>
@@ -328,6 +329,15 @@ sudo ln -s /etc/apache2/sites-available/vishub.conf /etc/apache2/sites-enabled/v
 sudo ln -s /etc/apache2/sites-available/vishubcode.conf /etc/apache2/sites-enabled/vishubcode.conf
 ```
 
+### <a name="ln">Create symbolic links</a>
+Now we will create symbolic links to the configuration files located in the shared folder.
+```bash
+ln -s /u/apps/vish/shared/application_config.yml /u/apps/vish/current/config/application_config.yml
+ln -s /u/apps/vish/shared/database.yml /u/apps/vish/current/config/database.yml
+ln -s /u/apps/vish/shared/exception_notification.rb /u/apps/vish/current/config/initializers/exception_notification.rb
+```
+
+
 ### <a name="resque">Set up the Media Conversion service</a>
 There are separate instructions to install the media conversion system, which can be found here: 
 [Set up the Media Conversion service](https://github.com/ging/vish/wiki/Set-up-the-Media-Conversion-service)
@@ -383,8 +393,6 @@ We automate the sphinx service startup by editing /etc/rc.local and adding the f
 
 To finish the installation:  
 ```bash
-cp  /u/apps/vish/shared/database.yml /u/apps/vish/current/config/database.yml
-cp  /u/apps/vish/shared/application_config.yml /u/apps/vish/current/config/application_config.yml
 bundle install --without development test
 bundle exec rake db:install RAILS_ENV=production
 sudo chown {username}:www-data /u/apps/vish/shared/log/searchd.production.pid
