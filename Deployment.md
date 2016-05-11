@@ -397,6 +397,7 @@ To finish the installation:
 ```bash
 bundle install --without development test
 bundle exec rake db:install RAILS_ENV=production
+rake assets:precompile RAILS_ENV=production
 sudo chown {username}:www-data /u/apps/vish/shared/log/searchd.production.pid
 sudo chmod 777 /u/apps/vish/shared/log/searchd.production.pid
 ```
