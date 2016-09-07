@@ -320,7 +320,12 @@ To configure our site server, we need to create the file /etc/apache2/sites-avai
         # alert, emerg.
         LogLevel warn
         CustomLog ${APACHE_LOG_DIR}/access.log combined
+        PassengerPoolIdleTime 500
+        PassengerMaxPoolSize 8
+        PassengerMinInstances 4
 </VirtualHost>
+PassengerPreStart http://XXXX.org
+
 ```
 
 Next, we will create symbolic links to the apache configuration files:
