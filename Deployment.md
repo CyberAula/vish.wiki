@@ -395,11 +395,11 @@ We automate the sphinx service startup by editing /etc/rc.local and adding the f
 
 To finish the installation:  
 ```bash
+sudo chown -R {username}:www-data /u/apps/vish/shared/log/
+sudo chmod 777 /u/apps/vish/shared/log/searchd.production.pid
 bundle install --without development test
 bundle exec rake db:install RAILS_ENV=production
 bundle exec rake assets:precompile RAILS_ENV=production
-sudo chown {username}:www-data /u/apps/vish/shared/log/searchd.production.pid
-sudo chmod 777 /u/apps/vish/shared/log/searchd.production.pid
 ```
 
 ### <a name="cron">Cron Task</a>
