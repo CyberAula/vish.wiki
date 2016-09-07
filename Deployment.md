@@ -248,7 +248,6 @@ For more information on the behaviour of these settings, please check [Setting u
 production:
   domain: "vishub.org"
   test_domain: false
-  code_domain: "vishubcode.global.dit.upm.es"
   code_path: "/home/isabel/vish-shared/documents/code"
   no_reply_mail: "no-reply@vishub.org"
   main_mail: "virtual.science.hub@gmail.com"
@@ -328,7 +327,6 @@ Next, we will create symbolic links to the apache configuration files:
 ```bash
 sudo rm /etc/apache2/sites-enabled/000-default.conf
 sudo ln -s /etc/apache2/sites-available/vishub.conf /etc/apache2/sites-enabled/vishub.conf
-sudo ln -s /etc/apache2/sites-available/vishubcode.conf /etc/apache2/sites-enabled/vishubcode.conf
 ```
 
 ### <a name="ln">Create symbolic links</a>
