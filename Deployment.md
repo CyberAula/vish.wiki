@@ -134,7 +134,8 @@ sudo -u postgres createdb vish_production
 ### <a name="passenger">Passenger Install</a>
 To use the passenger app server for ruby, we'll install and configure it with the following commands:
 ```bash
-gem install passenger
+gem install rack -v=1.6.4
+gem install passenger -v=4.0.59
 passenger-install-apache2-module
 sudo a2enmod passenger
 sudo service apache2 restart
