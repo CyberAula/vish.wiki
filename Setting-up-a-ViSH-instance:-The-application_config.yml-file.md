@@ -36,6 +36,9 @@ In the following table, all the possible settings are described:
 | catalogue  | Configuration of the Catalogue service. This key is only used when "Catalogue" is included in the services key. |
 | catalogue [mode] | Specifies the criteria used by ViSH to include the resources in the catalogue. There are two possible values for this param: a) _matchtag_, that will include in the catalogue all the resources tagged with a catalogue tag, and b) _matchany_, that will include in the catalogue all the resources found when searching by the catalogue tags. |
 | catalogue [qualityThreshold] | Allows to specify the minimum quality that a resource should have to be included in the Catalogue. This value should be in a 0-10 scale. |
+| catalogue [categories] | Categories of the catalogue defined by a string array. For example, a value of ["education","technology"] would add these two categories to the catalogue. |
+| catalogue [combined_categories] | Allow to combine categories. For example, the following entry 'technology: ["computerScience"]', would incorporate the "computerScience" category to the "technology" category. |
+| catalogue [extra_terms] | Add extra terms (i.e tags) to a category of the catalogue. For example, the following entry 'education: ["learning","teaching"]', would add the terms "learning" and "teaching" to the category "education". |
 | tagsSettings  | Customize the settings of the tags used in the platform. |
 | tagsSettings[maxLength]  | Maximum length of a tag. Default value is _20_. |
 | tagsSettings[maxTags]  | Maximum tags that can be assigned to an entity. Default value is _8_. |
