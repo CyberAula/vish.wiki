@@ -176,7 +176,7 @@ Enable [Europeana](http://www.europeana.eu/portal/) in the ViSH Editor authoring
 &nbsp;  
 
 
-## <a name="LRE">LRE (Learning Resource Exchange)</a>
+## <a name="lre">LRE (Learning Resource Exchange)</a>
 Enable [LRE (Learning Resource Exchange)](http://lreforschools.eun.org) in the ViSH Editor authoring tool. This way, users will be able to search for resources in the LRE repository and add them to their interactive presentations (excursions). To enable this service, you should include the following param in the application_config.yml file.  
 
 | Key           | Description |
