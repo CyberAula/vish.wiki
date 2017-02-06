@@ -162,6 +162,8 @@ Enable [Flickr](http://www.flickr.com/) in the ViSH Editor authoring tool. This 
 |:-------------:|:-------------|
 | Flickr      | "true" |
 
+&nbsp;  
+
 
 ## <a name="europeana">Europeana</a>
 Enable [Europeana](http://www.europeana.eu/portal/) in the ViSH Editor authoring tool. This way, users will be able to search for resources in the Europeana repository and add them to their interactive presentations (excursions). To enable this service, you should get an API key from http://labs.europeana.eu and include the following param in the application_config.yml file.  
@@ -169,6 +171,10 @@ Enable [Europeana](http://www.europeana.eu/portal/) in the ViSH Editor authoring
 | Key           | Description |
 |:-------------:|:-------------|
 | EuropeanaAPIKEY      | API Key from http://labs.europeana.eu.|  
+
+
+&nbsp;  
+
 
 ## <a name="LRE">LRE (Learning Resource Exchange)</a>
 Enable [LRE (Learning Resource Exchange)](http://lreforschools.eun.org) in the ViSH Editor authoring tool. This way, users will be able to search for resources in the LRE repository and add them to their interactive presentations (excursions). To enable this service, you should include the following param in the application_config.yml file.  
