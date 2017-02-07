@@ -51,7 +51,7 @@ All settings related to metrics should be included inside the _metrics_ key of t
 | relevance_ranking[rquery]     | Parameters of the metrics used by ViSH to calculate the relevance to the search queries. These weights do not need to sum to 1. | |
 | relevance_ranking[rquery][w_title]     | Weight of the 'title' metadata field. For users the 'name' metadata field is used instead of 'title'. | 50 |
 | relevance_ranking[rquery][w_description]     | Weight of the 'description' metadata field | 1 |
-| relevance_ranking[rquery][w_tags]     | Weight of the 'tags' metadata field (i.e. keywords) | 50 |
+| relevance_ranking[rquery][w_tags]     | Weight of the 'tags' metadata field (i.e. keywords) | 40 |
 
 
 &nbsp;  
