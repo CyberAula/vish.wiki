@@ -10,7 +10,7 @@ In the following table, all the possible settings are described:
 
 
 | Key           | Description |
-|:-------------:|:-------------|
+|:-------------|:-------------|
 | name      | The name of the ViSH instance. The default value is 'ViSH'. |
 | domain      | The domain of the ViSH application. It's used to build absolute paths. Example of possible values: localhost:3000, vishub.org, etc. |
 | test_domain      | This value can be 'true' or 'false'. If true the ViSH application is considered to be for development purposes. Among other things, this value prevents the application to send mails to the users. For local or testing applications, it's strongly recommended to set this param to true.  |
