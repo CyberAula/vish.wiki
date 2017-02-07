@@ -44,6 +44,7 @@ In the following table, all the possible settings are described:
 | tagsSettings[maxTags]  | Maximum tags that can be assigned to an entity. Default value is _8_. |
 | tagsSettings[triggerKeys]  | Array of keyboard keys that delimit the tags. Default value is _['enter', 'comma', 'tab', 'space']_. For instance, if we want to enable tags with whitespaces, we can remove the 'space' value from the array.   |
 | moodle_url  | The url of the Moodle instance that you want to use for the "courses"  |
+| metrics  | ViSH uses various metrics for different purposes such as calculating popularity scores, calculating quality scores and sorting search results by relevance to the search query. Different parameters of these metrics can be customized in this key. Read the page [How to customize the ViSH Metrics](https://github.com/ging/vish/wiki/How-to-customize-the-ViSH-Metrics) for  details. |
 
 
 &nbsp;  
