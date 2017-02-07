@@ -7,7 +7,7 @@ All settings related to metrics should be included inside the _metrics_ key of t
 
 | Key           | Description | Default value |
 |:-------------|:-------------|:-------------:|
-| popularity (metrics[popularity])     | Parameters of the metrics used by ViSH to calculate popularity scores. These are the scores used, among other things, to sort objects according to popularity. | |
+| **popularity (metrics[popularity])**     | Parameters of the metrics used by ViSH to calculate popularity scores. These are the scores used, among other things, to sort objects according to popularity. | |
 | popularity[resources]| Parameters of the metrics used to calculate popularity of resources that can be downloaded. All weights should sum to 1. | |
 | popularity[resources][w_fVisits] | Weight of the frequency of visits | 0.6 |
 | popularity[resources][w_fLikes] | Weight of the frequency of likes | 0.3 |
@@ -28,6 +28,30 @@ All settings related to metrics should be included inside the _metrics_ key of t
 | popularity[coefficients][user] | Coefficient to modify users popularity | 1 |
 | popularity[coefficients][event] | Coefficient to modify events popularity | 1 |
 | popularity[coefficients][category] | Coefficient to modify categories popularity | 1 |
+| | | |
+| **qscore (metrics[qscore])**     | Parameters of the metrics used by ViSH to calculate quality scores of the resources. All weights should sum to 1. | |
+| qscore[w_reviewers]     | Weight of the evaluations conducted by reviewers | 0.6 |
+| qscore[w_users]     | Weight of the evaluations conducted by end users | 0.3 |
+| qscore[w_teachers]     | Weight of the evaluations conducted by end users who are teachers | 0.1 |
+| | | |
+| **default_ranking (metrics[default_ranking])**     | Parameters of the metrics used by ViSH to sort objects by default. All weights should sum to 1. | |
+| default_ranking[w_popularity]     | Weight of popularity scores | 0.7 |
+| default_ranking[w_qscore]     | Weight of quality scores | 0.3 |
+| default_ranking[coefficients] | Coefficients to modify default ranking scores based on object type. Coefficients should be within the range [0,1] | |
+| default_ranking[coefficients][resource] | Coefficient to modify resources popularity | 1 |
+| default_ranking[coefficients][excursion] | Coefficient to modify excursions popularity | 1 |
+| default_ranking[coefficients][user] | Coefficient to modify users popularity | 1 |
+| default_ranking[coefficients][event] | Coefficient to modify events popularity | 1 |
+| default_ranking[coefficients][category] | Coefficient to modify categories popularity | 1 |
+| | | |
+| **relevance_ranking (metrics[relevance_ranking])**  | Parameters of the metrics used by ViSH to sort objects in the search services according to the relevance of the search query. Weights should sum to 1. | |
+| relevance_ranking[w_rquery]     | Weight of the relevance of the query | 0.8 |
+| relevance_ranking[w_popularity]     | Weight of popularity scores | 0.1 |
+| relevance_ranking[w_qscore]     | Weight of quality scores | 0.1 |
+| relevance_ranking[rquery]     | Parameters of the metrics used by ViSH to calculate the relevance of the search queries. These weights do not need to sum to 1. | |
+| relevance_ranking[rquery][w_title]     | Weight of the 'title' metadata field. For users the 'name' metadata field is used instead of 'title'. | 50 |
+| relevance_ranking[rquery][w_description]     | Weight of the 'description' metadata field | 1 |
+| relevance_ranking[rquery][w_tags]     | Weight of the 'tags' metadata field (i.e. keywords) | 50 |
 
 
 &nbsp;  
