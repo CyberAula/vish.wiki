@@ -37,20 +37,20 @@ Since ffmpeg has been removed from the repositories of the latest Ubuntu version
 
 For instance, the following:  
 ```bash
-sudo add-apt-repository 'deb http://ppa.launchpad.net/jon-severinsson/ffmpeg/ubuntu '"$(cat /etc/*-release | grep "DISTRIB_CODENAME=" | cut -d "=" -f2)"' main' && sudo apt-get update
-sudo add-apt-repository ppa:jon-severinsson/ffmpeg
+sudo add-apt-repository ppa:mc3man/trusty-media
 ```
 
 Install ffmpeg:
 
 ```bash
 sudo apt-get install ffmpeg
+sudo apt-get install libav-tools
 ```
 
 Check ffmpeg version:
 ```bash
 $ ffmpeg -version
-ffmpeg version 1.2.6-7:1.2.6-1~trusty1 
+ffmpeg version git-2017-01-22-f1214ad Copyright (c) 2000-2017 the FFmpeg developers
 ```
 
 ## <a name="workers">Resque</a>
