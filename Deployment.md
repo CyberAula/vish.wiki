@@ -87,7 +87,7 @@ Next, we'll install a local **ruby** version 2.2.1 by **rvm** method
 curl -L https://get.rvm.io | bash -s stable --ruby=2.2.0 --autolibs=enable --auto-dotfiles
 source /home/{username}/.rvm/scripts/rvm
 echo 'gem: --no-rdoc --no-ri' >> ~/.gemrc 
-gem install bundler
+gem install bundler -v "=1.8.0"
 echo "export rvmsudo_secure_path=1">> /home/{username}/.bashrc
 ```
 ###<a name="sphinx">Installing Sphinx</a>
