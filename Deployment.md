@@ -160,6 +160,7 @@ mkdir /u/apps/vish/shared/system/tmp
 mkdir /u/apps/vish/shared/system/pdfexes/attaches
 chmod -R 777 /u/apps/vish/shared/system/
 mkdir /u/apps/vish/shared/scripts
+mkdir /u/apps/vish/shared/sitemap
 mkdir /u/apps/vish/shared/documents
 ```
 With the following commands, we will create the needed document storage folder structure: 
