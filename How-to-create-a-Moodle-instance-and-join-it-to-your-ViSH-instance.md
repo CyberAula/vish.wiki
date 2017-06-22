@@ -11,7 +11,7 @@ Steps:
 ## <a name="moodle">1 Install Moodle</a>
 
 To install Moodle we have used a server with:
-  * **Ubuntu 15.04 server 64bits** (also works with Ubuntu 14.04 or previous editions)
+  * **Ubuntu 16.04 server 64bits** (also works with previous editions)
   * **2GB RAM** (this will depend on the number of concurrent users you expect
   * **2GHz dual core**
 
@@ -20,16 +20,16 @@ We recommend Moodle 2.9 https://docs.moodle.org/29/en/Installing_Moodle
 
 ## <a name="considerations">Steps</a>
   This section presents the steps that we had to apply following the official instalation guide.    
-  The instalation guide gives a lot of options for the server software (apache, Nginx, IIS, ...). We have chosen Apache2, postgresql, php5.6.    
-  These are the commands to install this software in Ubuntu 15.04 server:
+  The instalation guide gives a lot of options for the server software (apache, Nginx, IIS, ...). We have chosen Apache2, postgresql, php.    
+  These are the commands to install this software in Ubuntu 16.04 server:
 
 ```bash
 sudo apt-get update
-sudo apt-get install apache2 php5 postgresql postgresql-contrib
-sudo apt-get install libapache2-mod-php5 php5-pgsql php5-gd php5-curl graphviz aspell php5-pspell php5-intl php5-xmlrpc php5-ldap
+sudo apt-get install apache2 php postgresql postgresql-contrib
+sudo apt-get install libapache2-mod-php php-pgsql php-gd php-curl graphviz aspell php-pspell php-intl php-xmlrpc php-ldap
 ```
 
-Edit php.ini (usually located at /etc/php5/apache2/php.ini), and change the following:
+Edit php.ini (usually located at /etc/php/7.0/apache2/php.ini), and change the following:
 ```bash
 post_max_size = 20M
 upload_max_filesize = 20M
