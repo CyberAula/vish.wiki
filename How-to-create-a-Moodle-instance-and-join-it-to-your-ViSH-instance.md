@@ -41,12 +41,12 @@ Download moodle from https://download.moodle.org/releases/latest/ or https://dow
 Copy the downloaded moodle package to your server, so form your local machine exec something like (command will vary depending on your Moodle version and server IP):
 
 ```bash
-scp moodle-2.9.5.tgz root@YOURSERVERIP:.
+scp moodle-latest-33.tgz root@YOURSERVERIP:.
 ```
 
 In your server uncompress the package. This will create a "moodle" directory:
 ```bash
-tar -xvzf moodle-2.9.5.tgz
+tar -xvzf moodle-latest-33.tgz
 ```
 
 Now it is time to configure postgres
