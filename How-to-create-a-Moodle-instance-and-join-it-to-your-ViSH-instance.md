@@ -26,7 +26,7 @@ We recommend Moodle 2.9 https://docs.moodle.org/29/en/Installing_Moodle
 ```bash
 sudo apt-get update
 sudo apt-get install apache2 php postgresql postgresql-contrib
-sudo apt-get install libapache2-mod-php php-pgsql php-gd php-curl graphviz aspell php-pspell php-intl php-xmlrpc php-ldap
+sudo apt-get install libapache2-mod-php php-pgsql php-gd php-curl graphviz aspell php-pspell php-intl php-xmlrpc php-ldap php7.0-zip php7.0-xml
 ```
 
 Edit php.ini (usually located at /etc/php/7.0/apache2/php.ini), and change the following:
@@ -51,10 +51,9 @@ tar -xvzf moodle-latest-33.tgz
 
 Now it is time to configure postgres
 ```bash
-su - postgres
-psql
+sudo -u postgres psql postgres
 \password postgres
-ENTER YOUR PASSWORD
+Enter new password: ENTER_YOUR_PASSWORD
 
 CREATE USER moodleuser WITH PASSWORD 'yourpassword';
 CREATE DATABASE moodle WITH OWNER moodleuser;
@@ -73,18 +72,18 @@ sudo chown www-data .
 cd admin/cli
 sudo -u www-data /usr/bin/php install.php
 ```
-In this last command you will be asked a lot of questions, most of them you only have to hit enter, except for the database configuration, postgres uses port 5432, choose localhost for the database server. User and password the one you have chosen (usually moodledata and your password). 
+In this last command you will be asked a lot of questions, most of them you only have to hit enter, except for the database configuration, postgres uses port 5432, choose localhost for the database server. User and password the one you have chosen (usually moodleuser and your password). 
 
 And prepare the files with the adequate permissions:
 ```bash
 cd /path/to/moodle
-chown -R root .
-chmod -R 0755 .
-find . -type f -exec chmod 0644 {} \;
-chown -R www-data mod
-chmod -R u+w mod
-chown -R www-data theme
-chmod -R u+w theme
+sudo chown -R root .
+sudo chmod -R 0755 .
+sudo find . -type f -exec chmod 0644 {} \;
+sudo chown -R www-data mod
+sudo chmod -R u+w mod
+sudo chown -R www-data theme
+sudo chmod -R u+w theme
 ```
 
 If your apache server will only be serving this moodle site you can remove the apache default file /var/www/index.html and move your moodle folder content to /var/www
