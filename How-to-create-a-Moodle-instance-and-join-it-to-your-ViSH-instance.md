@@ -103,8 +103,6 @@ In this section we expose the minimum configuration to start working with your M
   * Configure Cron: Moodle's background tasks (e.g. sending out forum emails and performing course backups) are performed by a script which you can set to execute at specific times of the day. This is known as a cron script. Please refer to the [Cron instructions](https://docs.moodle.org/29/en/Cron).
   * Check mail works: Create a test user with a valid email address and send them a message. Do they receive an email copy of the message? If not, check the settings in _Settings > Site administration > Plugins > Message outputs > Email_. Don't be tempted to skip this step (clue: email is used to recover lost passwords, including the administrator password when you forget it!)
 
-After this Installation is complete :)
-
 ## <a name="join">2 Join your Moodle instance to ViSH and enable courses</a>
 To join a Moodle instance to your ViSH instance you will have to properly configure your application_config.yml.   
 For this you have to add "Course" to models[available]
@@ -112,3 +110,32 @@ And add the option moodle_url with the URL of your moodle instance.
 
 If you need extra help please read [this page](https://github.com/ging/vish/wiki/Setting-up-a-ViSH-instance:-The-application_config.yml-file)
 You can see an example of configuration of this file in application_config.yml.example in the repository
+
+## <a name="cas">3 Set up CAS to allow single sign on and out</a>
+If you want your users to sign on your Moodle instance with the same username and password than in your ViSH instance you need a CAS server.
+
+### <a name="casserver">3.1 CAS Server</a>
+The first step is to set up a CAS server. For this purpose we have used http://casino.rbcas.com/ but you can use any other compatible CAS server. In our case, this cas server uses directly the ViSH database to access user and password (really we are using a SQL VIEW for this table). This is because we already had registered users, but if you are just starting your instance, the CAS server can use its own database and ViSH can be enhanced to support CAS protocol.
+
+## <a name="casmoodle">3.2 Configure Moodle to sign in with CAS</a>
+The second step is to set up your Moodle instance. The Moodle instance comes with CAS loggin support but user attributes are only captured if this CAS is done through LDAP. In our case we are doing it through CAS directly and so we need an extra plugin to get the user attributes and skip a initial user config screen where the user has to enter his/her same data again and can make mistakes and have problems.
+For that we are using this plugin https://github.com/middlebury/Moodle-auth_casattras
+To install the plugin follow the instructions at the github page and after that in the route
+_Site Administration -> Plugins -> Authentication -> CAS server (SSO) with user-attribute release_ you can configure the CAS access with the following data:
+hostname: http://cas_server_domain.com
+Base URI: cas/cas
+port: 443
+Cas protocol: 2.0
+Proxy mode: no
+Logout option: yes
+Multiautentication: yes #change to no when everything is working, but in a first step keep yes to be able to login as admin to set up CAS again
+Server validation: no
+Certificate path: URL of your server certificate
+Alternative logout return URL: url to return when logging out
+
+Data mapping:
+name: name
+surname: surname
+email: email
+
+
