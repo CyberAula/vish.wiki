@@ -4,8 +4,9 @@ Steps:
      1. <a href="#considerations">Steps</a>
      2. <a href="#configuration">Initial Moodle configuration</a>
  2. <a href="#join">Join your Moodle instance to ViSH and enable courses</a>
-
-    
+ 3. <a href="#cas">Set up CAS to allow single sign on and out</a>
+    1. <a href="#casserver">CAS Server</a>
+    2. <a href="#casmoodle">Configure Moodle to sign in with CAS</a>
 **********************************************************************
 
 ## <a name="moodle">1 Install Moodle</a>
