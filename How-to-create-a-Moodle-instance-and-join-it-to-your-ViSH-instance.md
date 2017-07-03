@@ -108,6 +108,7 @@ In this section we expose the minimum configuration to start working with your M
 
 ## <a name="style">Setting up a style/theme</a>
 For the style of your site you can use any theme that you like. We recommend using essential theme for Moodle 2.9 as it is open source and you can set up it.
+Important, remember to use the BRANCH MOODLE_29
 Even you can modify it by forking as we did: https://github.com/ging/moodle-theme_essential
 
 
