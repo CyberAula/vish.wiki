@@ -110,7 +110,7 @@ In this section we expose the minimum configuration to start working with your M
 For the style of your site you can use any theme that you like. We recommend using essential theme for Moodle 2.9 as it is open source and you can set up it.
 Important, remember to use the BRANCH MOODLE_29
 Even you can modify it by forking as we did: https://github.com/ging/moodle-theme_essential
-
+If you fork and modify the theme essential, remember that if you change any less file you have to exec "grunt compile -build=p" and upload the result to see the changes in your Moodle instance
 
 ## <a name="join">2 Join your Moodle instance to ViSH and enable courses</a>
 To join a Moodle instance to your ViSH instance you will have to properly configure your application_config.yml.   
