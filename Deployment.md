@@ -68,16 +68,16 @@ sudo dpkg-reconfigure locales
 sudo update-locale LC_ALL="en_US.utf-8"
 ```
 
-##<a name="base">Installing base packages</a>
+## <a name="base">Installing base packages</a>
 
-###<a name="deps">Installing dependencies</a>
+### <a name="deps">Installing dependencies</a>
 The following packages are needed dependencies for our environment, and can be installed by executing:
 ```bash
 sudo apt-get install git-core libxml2-dev nodejs libxslt1-dev libmagickcore-dev libmagickwand-dev\
 libmysqlclient-dev libsqlite3-dev imagemagick libpq-dev make apache2-threaded-dev apache2-mpm-worker\
 libcurl4-openssl-dev
 ```
-###<a name="ruby">Installing ruby</a>
+### <a name="ruby">Installing ruby</a>
 First, we'll import the ruby repo gpg key:
 ```bash
 gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
@@ -90,13 +90,13 @@ echo 'gem: --no-rdoc --no-ri' >> ~/.gemrc
 gem install bundler -v "=1.8.0"
 echo "export rvmsudo_secure_path=1">> /home/{username}/.bashrc
 ```
-###<a name="sphinx">Installing Sphinx</a>
+### <a name="sphinx">Installing Sphinx</a>
 The sphinx search engine installation is as simple as typing:
 ```bash
 sudo apt-get install sphinxsearch
 ```
 
-###<a name="postfix">Installing postfix and removing sendmail</a>
+### <a name="postfix">Installing postfix and removing sendmail</a>
 ViSH will use the postfix mail agent, so we'll start by installing it:
 ```bash
 sudo apt-get install postfix
@@ -116,7 +116,7 @@ sudo apt-get install mailutils
 echo "This is the message body" | mail -s "This is the subject" {test_mail_account_user@test_mail_account_domain}
 ```
 
-###<a name="postgres">Installing postgres</a>
+### <a name="postgres">Installing postgres</a>
 ViSH will use postgres as the default sql database. To install it:
 ```bash
 sudo apt-get install postgresql postgresql-contrib
