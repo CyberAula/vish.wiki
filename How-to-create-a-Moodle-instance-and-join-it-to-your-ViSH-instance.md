@@ -3,6 +3,7 @@ Steps:
  1. <a href="#moodle">Install Moodle </a>
      1. <a href="#considerations">Steps</a>
      2. <a href="#configuration">Initial Moodle configuration</a>
+     3. <a href="#style">Setting up a style/theme</a>
  2. <a href="#join">Join your Moodle instance to ViSH and enable courses</a>
  3. <a href="#cas">Set up CAS to allow single sign on and out</a>
     1. <a href="#casserver">CAS Server</a>
@@ -27,7 +28,8 @@ We recommend Moodle 2.9 https://docs.moodle.org/29/en/Installing_Moodle
 ```bash
 sudo apt-get update
 sudo apt-get install apache2 php postgresql postgresql-contrib
-sudo apt-get install libapache2-mod-php php-pgsql php-gd php-curl graphviz aspell php-pspell php-intl php-xmlrpc php-ldap php7.0-zip php7.0-xml
+sudo add-apt-repository ppa:ondrej/php
+sudo apt-get install libapache2-mod-php5.6 php5.6-pgsql php5.6-gd php5.6-curl graphviz aspell php5.6-pspell php5.6-intl php5.6-xmlrpc php5.6-ldap php5.6-zip php5.6-xml php5.6-soap php5.6-mbstring
 ```
 
 Edit php.ini (usually located at /etc/php/7.0/apache2/php.ini), and change the following:
@@ -103,6 +105,11 @@ In this section we expose the minimum configuration to start working with your M
 
   * Configure Cron: Moodle's background tasks (e.g. sending out forum emails and performing course backups) are performed by a script which you can set to execute at specific times of the day. This is known as a cron script. Please refer to the [Cron instructions](https://docs.moodle.org/29/en/Cron).
   * Check mail works: Create a test user with a valid email address and send them a message. Do they receive an email copy of the message? If not, check the settings in _Settings > Site administration > Plugins > Message outputs > Email_. Don't be tempted to skip this step (clue: email is used to recover lost passwords, including the administrator password when you forget it!)
+
+## <a name="style">Setting up a style/theme</a>
+For the style of your site you can use any theme that you like. We recommend using essential theme for Moodle 2.9 as it is open source and you can set up it.
+Even you can modify it by forking as we did: https://github.com/ging/moodle-theme_essential
+
 
 ## <a name="join">2 Join your Moodle instance to ViSH and enable courses</a>
 To join a Moodle instance to your ViSH instance you will have to properly configure your application_config.yml.   
