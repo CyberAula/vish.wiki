@@ -131,6 +131,8 @@ The second step is to set up your Moodle instance. The Moodle instance comes wit
 For that we are using this plugin https://github.com/middlebury/Moodle-auth_casattras
 To install the plugin follow the instructions at the github page and after that in the route
 _Site Administration -> Plugins -> Authentication -> CAS server (SSO) with user-attribute release_ you can configure the CAS access with the following data:
+
+
 | Param           | Value | 
 |:-------------|:-------------|
 | hostname     | http://cas_server_domain.com |
@@ -145,6 +147,8 @@ _Site Administration -> Plugins -> Authentication -> CAS server (SSO) with user-
 |Alternative logout return URL | url to return when logging out |
 
 Data mapping:
+
+
 | Data           | Value | 
 |:-------------|:-------------|
 |name|name|
