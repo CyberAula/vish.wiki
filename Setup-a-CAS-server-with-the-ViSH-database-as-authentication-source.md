@@ -1,8 +1,11 @@
 ## <a name="intro">What we are going to do:</a>
 
 This page explains how to install a CAS server to authenticate with CAS protocol against ViSH. So the CAS server will use the ViSH database to authenticate users.
+
 The registration will continue as always in the ViSH platform.
+
 Moodle users will be able to authenticate with this CAS server as well as ViSH users, so we will get single sign on and single sign off.
+
 You can read more in the official CAS server documentation (the one that we have used): http://casino.rbcas.com/docs/
 
 ## <a name="requirements">Previous requirements</a>
@@ -11,6 +14,59 @@ You can read more in the official CAS server documentation (the one that we have
 *Software: we will use this CAS server app: https://github.com/rbCAS/CASinoApp. This is because it is done in Ruby and we can install it together with ViSH easily but surely other CAS server will also work. We have created a fork of that app to customize the interface, our repo is: https://github.com/ging/CASinoApp
 
 
-## <a name="requirements">Previous requirements</a>
-
-
+## <a name="install">Installation</a>
+The first step is to log in in your ViSH instance.
+In that machine, we will configure the database, creating a database called vish_cas for the CAS server to migrate it and a new view, where the CAS server will authenticate.
+```bash
+sudo -u postgres psql
+CREATE DATABASE vish_cas OWNER postgres;
+\c vish_production;
+create view moodle_users as select users.encrypted_password, actors.name, actors.email from users inner join actors on (users.actor_id=actors.id);
+\q
+```
+Now change directory to where you have your server apps. In that directory we clone the CASinoApp project and configure the database.yml file:
+```bash
+cd /u/apps
+git clone https://github.com/ging/CASinoApp.git
+cd CASinoApp
+vi config/database.yml
+```
+In the database.yml file we change the following lines (replacing YOUR_PASSWORD for your real postgres password):
+```bash
+production:
+  adapter: postgresql
+  encoding: utf8
+  database: vish_cas
+  pool: 5
+  username: postgres
+  password: YOUR_PASSWORD
+```
+Now we install CASinoAPP:
+```bash
+./script/install postgres
+```
+The next step is to edit cas.yml, with your server configuration. This file contains the database table where you want to authenticate with CAS (remember to replace YOUR_PASSWORD for your real postgres password):
+```bash
+production:
+  frontend:
+    sso_name: 'ViSH Login'
+    footer_text: 'Haz login y estarás autenticado en ViSH'
+  authenticators:
+    my_company_sql_database:
+      authenticator: "ActiveRecord"
+      options:
+        connection:
+          adapter: "postgresql"
+          host: "localhost"
+          username: "postgres"
+          password: YOUR_PASSWORD
+          database: "vish_production"
+        table: "moodle_users"
+        username_column: "email"
+        password_column: "encrypted_password"
+        extra_attributes:
+          email: "email"
+          name: "name"
+  two_factor_authenticator:
+    enable: false
+```
