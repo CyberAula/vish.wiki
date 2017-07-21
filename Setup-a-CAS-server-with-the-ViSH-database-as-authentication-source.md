@@ -70,3 +70,15 @@ production:
   two_factor_authenticator:
     enable: false
 ```
+Now we have to configure our ViSH instance to use this CAS server.
+XXX
+
+Finally we have to edit our apache2 sites-available config files (both, the regular and the ssl one) to add this new app inside our domain.
+So we edit that file, in our case it is done with "sudo vi /etc/apache2/sites-available/vishub.conf" and "sudo vi /etc/apache2/sites-available/vishub-ssl.conf". In that files we add the following lines inside the virtualhost:
+```bash
+        Alias /cas /u/apps/CASinoApp
+        <Location /cas>
+                PassengerBaseURI /cas
+                PassengerAppRoot /u/apps/CASinoApp
+        </Location>
+```
