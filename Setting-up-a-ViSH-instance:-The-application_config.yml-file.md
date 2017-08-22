@@ -21,7 +21,15 @@ In the following table, all the possible settings are described:
 | mail[no_reply_mail]      | The email address that will be displayed  on the mails sent by the server on which a response is not expected. |
 | languages     | Available languages in the platform. Possible options: ["en", "es", "de", "nl", "hu", "fr"]. The default language is "en" (English). This language should be always included.  |
 | register_policy     | Possible values: "REGISTER ONLY", "INVITATION_ONLY" and "HYBRID". REGISTER ONLY: users can register freely in the ViSH platform, invitations are disabled. INVITATION_ONLY: users cannot freely register in the ViSH platform, they can only register by invitation. HYBRID: users can register freely in the platform and also they can invite other users. |
-| login_policy     | Possible values: "LOCAL" or "CAS" or "HYBRID". LOCAL: if users can only login with the VISH database. CAS: if users login with the CAS system. HYBRID: users in VISH can login both local or CAS, in this case in ViSH the link will point to login with local database but CAS will also be available, so you can have a Moodle instance.  |
+| login_policy     | Possible values: "LOCAL" or "CAS" or "HYBRID". LOCAL: if users can only login with the VISH database. CAS: if users login with the CAS system. HYBRID: users in VISH can login both local or CAS, in this case in ViSH the link will point to login with local database but CAS will also be available, so you can have a Moodle instance. For CAS and HYBRID configs you will need extra configuration for CAS system in this same file |
+| CAS  | CAS configuration params |
+| CAS["cas_base_url"]  | "https://your_vish_instance.com/cas/cas" |
+| CAS["cas_create_user"]  | false (creating users in CAS has not been tested) |
+| CAS["cas_username_column"]  | "email" |
+| CAS["cas_logout_url_param"]  | "destination" |
+| CAS["cas_destination_url"]  | http://your_vish_instance.com |
+| CAS["cas_destination_logout_param_name"]  | "service" |
+| CAS["cas_enable_single_sign_out"]  | true if you want also single sign out |  
 | models     | Settings about the models (ViSH entities) that will be used in the application. Check each subkey for details.  |
 | models[available]     | An array with the name of the models that will be available in the application (eg: ["Excursion", "Resource", "Category", "Event", "Workshop", "Course"]).  For instance, if 'Workshop' is not included in the array, the ViSH application will not provide Workshops. The different type of resources that will be available are specified in the models[resources] key. The model 'User' is always available. |
 | models[resources]     | An array with the name of the resources that will be available in the application (eg: ["Document", "Webapp", "Scormfile", "Link", "Embed", "Writing"] ). If the "Resource" name is not included in models[available], no resource will be available regardless the ones specified on this key.  |
