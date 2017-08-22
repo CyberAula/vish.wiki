@@ -70,8 +70,9 @@ production:
   two_factor_authenticator:
     enable: false
 ```
-Now we have to configure our ViSH instance to use this CAS server.
-XXX
+Now we have to configure our ViSH instance to use this CAS server. In the config/application_config.yml file we will have to configure our CAS system. (Detailed instructions for this file possibilities can be found here https://github.com/ging/vish/wiki/Setting-up-a-ViSH-instance:-The-application_config.yml-file). 
+We will choose either CAS or HYBRID as login_policy and add the CAS configuration.
+
 
 Finally we have to edit our apache2 sites-available config files (both, the regular and the ssl one) to add this new app inside our domain.
 So we edit that file, in our case it is done with "sudo vi /etc/apache2/sites-available/vishub.conf" and "sudo vi /etc/apache2/sites-available/vishub-ssl.conf". In that files we add the following lines inside the virtualhost:
