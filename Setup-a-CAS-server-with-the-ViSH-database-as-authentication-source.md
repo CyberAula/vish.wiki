@@ -17,6 +17,8 @@ You can read more in the official CAS server documentation (the one that we have
 Single Sign Out will not work unless you configure a server session store, such as redis store.
 See this [github issue for more info](https://github.com/nbudin/devise_cas_authenticatable/issues/69).
 
+Language is taken from the HTTP_ACCEPT_LANGUAGE header of the requests. This is done in the CASinoApp. If you want to keep the same language that the user has in ViSH this should be enhanced to pass an extra param in the first login request url and get that param in the set_locale method.
+
 
 ## <a name="install">Installation</a>
 The first step is to log in in your ViSH instance.
