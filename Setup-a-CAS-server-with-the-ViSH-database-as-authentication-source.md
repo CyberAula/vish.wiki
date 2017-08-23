@@ -83,3 +83,23 @@ So we edit that file, in our case it is done with "sudo vi /etc/apache2/sites-av
                 PassengerAppRoot /u/apps/CASinoApp
         </Location>
 ```
+## <a name="logrotate">Optionally rotate the logs</a>
+To rotate the log files (production and search logs) and avoid them becoming really huge we recommend using logrotate. 
+Edit the file /etc/logrotate.d/cas with the following content, replacing username for your ubuntu username:
+```bash
+/u/apps/CASinoApp/log/production.log {
+  weekly
+  missingok
+  rotate 12
+  maxage 84
+  notifempty
+  create 0660 username www-data
+  sharedscripts
+  compress
+  delaycompress
+  su username www-data
+  postrotate
+    touch  /u/apps/CASinoApp/tmp/restart.txt
+  endscript
+}
+```
