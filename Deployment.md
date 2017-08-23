@@ -430,7 +430,7 @@ ln -s /u/apps/vish/current vish
 ```
 
 ### <a name="logrotate">Optionally add logrotate to rotate the logs</a>
-You can find how to do this here: https://github.com/ging/vish/wiki/Configure-logrotate
+You can find how to do this here: [Configure Logrotate](https://github.com/ging/vish/wiki/Configure-logrotate)
 
 ## <a name="deployment">Set up development machine for deployment</a>
 The next steps are taken in a development machine.
