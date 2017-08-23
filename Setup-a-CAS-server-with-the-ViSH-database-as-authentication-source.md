@@ -13,6 +13,10 @@ You can read more in the official CAS server documentation (the one that we have
 *We have a Ubuntu 14.04 machine with ViSH installed and we have access to that machine throgh ssh.
 *Software: we will use this CAS server app: https://github.com/rbCAS/CASinoApp. This is because it is done in Ruby and we can install it together with ViSH easily but surely other CAS server will also work. We have created a fork of that app to customize the interface, our repo is: https://github.com/ging/CASinoApp
 
+## <a name="limitations">Limitations</a>
+Single Sign Out will not work unless you configure a server session store, such as redis store.
+See this [github issue for more info](https://github.com/nbudin/devise_cas_authenticatable/issues/69).
+
 
 ## <a name="install">Installation</a>
 The first step is to log in in your ViSH instance.
