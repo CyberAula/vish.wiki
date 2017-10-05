@@ -116,6 +116,9 @@ cd vish
 gem install bundler
 rbenv rehash  
 bundle install
+
+# With macOS Sierra (10.12.6)
+Comment mysql2 gem at Gemfile before bundle install.
 ```   
  
  
