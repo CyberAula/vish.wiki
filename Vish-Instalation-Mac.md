@@ -111,7 +111,7 @@ brew install https://gist.githubusercontent.com/leesheppard/69a283ee4af484e20298
 ```
 
 Now enter in the folder ViSH and execute the following commands: 
-With macOS Sierra (10.12.6) comment mysql2 gem at Gemfile before bundle install. 
+**With macOS Sierra (10.12.6) comment mysql2 gem at Gemfile before bundle install.** 
 ```bash
 cd vish  
 gem install bundler
