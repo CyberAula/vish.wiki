@@ -110,15 +110,14 @@ brew install nodejs
 brew install https://gist.githubusercontent.com/leesheppard/69a283ee4af484e2029809a0f5e09932/raw/88bc116b515a456a2e1bad476b6124d28ce2f6f6/imagemagick.rb
 ```
 
-Now enter in the folder ViSH and execute the following commands:  
+Now enter in the folder ViSH and execute the following commands: 
+# With macOS Sierra (10.12.6)
+Comment mysql2 gem at Gemfile before bundle install. 
 ```bash
 cd vish  
 gem install bundler
 rbenv rehash  
 bundle install
-
-# With macOS Sierra (10.12.6)
-Comment mysql2 gem at Gemfile before bundle install.
 ```   
  
  
