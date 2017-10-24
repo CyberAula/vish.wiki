@@ -217,7 +217,7 @@ sudo apt-get install postgresql postgresql-contrib
 
 Then, you have to create a user in the postgreSQL console. To create a user 'postgres' with password 'password' execute the following commands:  
 ```bash
-sudo -u postgres psql (to enter in the postgreSQL console)  
+psql postgres -U YOURUSERNAME (to enter in the postgreSQL console)  
 CREATE ROLE vish_dev WITH CREATEDB LOGIN PASSWORD 'yourpassword';
 ``` 
 
