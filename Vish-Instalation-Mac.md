@@ -287,7 +287,10 @@ Finally, to initiate the search engine execute one of the followings commands:
 a) bundle exec rake ts:rebuild (stop, index and start)
 b) bundle exec rake ts:start (just start)
 ``` 
+#MAC OS X SIERRA special steps
 
+- Remove lines "sql_attr_uint = id" from the file development.sphinx.conf   
+- Start Sphinx with the command: bundle exec rake ts:index INDEX_ONLY=true
 
 &nbsp;  
 
