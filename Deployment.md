@@ -426,7 +426,7 @@ And add the following line
 Finally, for ease of use, we create the following symbolic link in our home directory:
 ```bash
 cd /home/{username}
-ln -s /u/apps/vish/current vish
+ln -s /u/apps/vish/current/ vish
 ```
 
 ### <a name="logrotate">Optionally add logrotate to rotate the logs</a>
