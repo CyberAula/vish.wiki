@@ -98,7 +98,6 @@ git clone https://github.com/ging/vish.git
 
 The following packages should be installed.  
 ```bash
-brew install ruby 
 brew install libxml2
 brew install libxslt
 brew install mysql 
@@ -273,7 +272,7 @@ bundle exec rake db:migrate
 ViSH uses [Sphinx](http://sphinxsearch.com/) as search engine. Before start the ViSH application, we need to install it.  
 
 ```bash
-brew install sphinx --mysql
+Install version 2.1.5 from source http://sphinxsearch.com/downloads/archive/ . (configure, make, make install)
 ``` 
 
 To set up the Sphinx configuration execute the following commands in the ViSH folder:  
