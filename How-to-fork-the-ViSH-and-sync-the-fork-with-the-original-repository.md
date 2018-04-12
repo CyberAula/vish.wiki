@@ -7,7 +7,7 @@ and
 1. Go to the ViSH repository https://github.com/ging/vish , and fork it with your GitHub user using the web interface.
 
 2. Open a terminal and clone the fork in your working directory.  
-**git clone git@github.com:ging/vish.git**
+**git clone git@github.com:agordillo/vish.git**
 
 3. Enter in the fork and add a remote pointing to the original ViSH repository.  
 **cd vish/**  
