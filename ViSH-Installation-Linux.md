@@ -77,7 +77,7 @@ sudo apt-get install ruby2.2-dev libxml2-dev libxslt-dev libmagickcore-dev libma
 Now enter in the folder ViSH and execute the following commands:  
 ```bash
 cd vish  
-gem install bundler -v '~> 1.0.0'  
+gem install bundler -v "=1.8.0" 
 bundle install
 ```   
  
